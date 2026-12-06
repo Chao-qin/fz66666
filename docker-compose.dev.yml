@@ -89,6 +89,10 @@ services:
       SPRING_REDIS_HOST: redis
       SPRING_REDIS_PORT: "6379"
       QDRANT_URL: http://qdrant:6333
+      # ---- AI（可选；未配置时 health 显示 UNKNOWN，不判 DOWN）----
+      DEEPSEEK_API_KEY: "${DEEPSEEK_API_KEY:-}"
+      AI_EMBEDDING_API_KEY: "${AI_EMBEDDING_API_KEY:-}"
+      VISION_API_KEY: "${VISION_API_KEY:-}"
       # ---- 启动变量：本地开发开关 ----
       SPRING_PROFILES_ACTIVE: "${SPRING_PROFILES_ACTIVE}"
       APP_AUTH_JWT_SECRET: "${APP_AUTH_JWT_SECRET}"

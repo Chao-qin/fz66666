@@ -62,7 +62,7 @@ start_backend() {
     return 0
   fi
 
-  (cd "$ROOT_DIR/backend" && exec mvn spring-boot:run -Dspring-boot.run.arguments=--server.port="$BACKEND_PORT" >>"$BACKEND_LOG" 2>&1) &
+  (cd "$ROOT_DIR/backend" && exec mvn -s "$ROOT_DIR/backend/maven-settings.xml" spring-boot:run -Dspring-boot.run.arguments=--server.port="$BACKEND_PORT" >>"$BACKEND_LOG" 2>&1) &
   echo "$!" > "$BACKEND_PID_FILE"
 }
 
