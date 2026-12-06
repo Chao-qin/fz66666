@@ -13,16 +13,12 @@ export * from './core/constants';
 export * from './core/types';
 export * from './core/helpers';
 
+// 开发环境判断改为 Vite 的 DEV 标记，不再依赖端口号 5173
+// （端口统一由仓库根目录 .env 的 FRONTEND_PORT 控制）
 const isViteDevServerRequest = (): boolean => {
   try {
     const env = (import.meta as unknown as { env?: { DEV?: boolean } })?.env;
-    if (env?.DEV) {
-      return true;
-    }
-    if (typeof window === 'undefined') {
-      return false;
-    }
-    return window.location.port === '5173';
+    return Boolean(env?.DEV);
   } catch {
     return false;
   }

@@ -4,7 +4,7 @@
 # 流程：仓库指令 → 采购 → 入库 → 对账
 # 每种面料100米真实数据
 
-BASE_URL="http://localhost:8088"
+BASE_URL="http://localhost:${BACKEND_PORT:-6667}"
 TIMESTAMP=$(date +%Y%m%d%H%M%S)
 
 count_non_empty() {

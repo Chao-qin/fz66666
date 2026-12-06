@@ -5,7 +5,7 @@
 # ==========================================================================
 set -e
 
-API="http://localhost:8088"
+API="http://localhost:${BACKEND_PORT:-6667}"
 PASS=0
 FAIL=0
 TOTAL=0
@@ -30,7 +30,7 @@ log_section "前置环境检查"
 # 检查后端是否运行
 HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" "$API/actuator/health" 2>/dev/null || echo "000")
 if [ "$HTTP_CODE" = "200" ]; then
-    log_pass "后端服务运行正常 (port 8088)"
+    log_pass "后端服务运行正常 (port 6667)"
 else
     log_fail "后端服务未运行 (HTTP $HTTP_CODE)"
     echo "请先运行: ./dev-public.sh"

@@ -11,7 +11,7 @@
 
 set -e
 
-BASE_URL="${BASE_URL:-http://localhost:8088}"
+BASE_URL="${BASE_URL:-http://localhost:${BACKEND_PORT:-6667}}"
 TIMESTAMP=$(date +%Y%m%d%H%M%S)
 TEST_PREFIX="PP-${TIMESTAMP}"
 

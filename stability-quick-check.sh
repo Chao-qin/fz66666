@@ -4,8 +4,11 @@
 # 功能：验证 Redis、Token、API 可用性
 # 执行：bash stability-quick-check.sh
 
-API_HOST="http://localhost:5173"
-BACKEND_HOST="http://localhost:8088"
+ROOT_DIR="$(cd "$(dirname "$0")" && pwd)"
+. "$ROOT_DIR/scripts/load-dev-env.sh"
+
+API_HOST="http://localhost:${FRONTEND_PORT:-6666}"
+BACKEND_HOST="http://localhost:${BACKEND_PORT:-6667}"
 LOGIN_USER="admin"
 LOGIN_PASS="admin123"
 

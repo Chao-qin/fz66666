@@ -20,7 +20,7 @@ BLUE='\033[0;34m'
 NC='\033[0m' # No Color
 
 # 配置参数
-BACKEND_URL="http://localhost:8088"
+BACKEND_URL="http://localhost:${BACKEND_PORT:-6667}"
 DB_CONTAINER="fashion-mysql-simple"
 DB_PASSWORD="changeme"
 DB_NAME="fashion_supplychain"

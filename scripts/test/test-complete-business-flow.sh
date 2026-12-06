@@ -7,7 +7,7 @@
 # 不要立即退出，记录所有错误
 # set -e
 
-BASE_URL="http://localhost:8088"
+BASE_URL="http://localhost:${BACKEND_PORT:-6667}"
 TIMESTAMP=$(date +%Y%m%d%H%M%S)
 TEST_PREFIX="E2E-${TIMESTAMP}"
 

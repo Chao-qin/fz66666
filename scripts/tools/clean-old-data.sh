@@ -12,14 +12,14 @@ echo ""
 
 # 1. 停止所有旧的前端服务
 echo "1️⃣  检查并停止旧的前端服务..."
-OLD_VITE_PIDS=$(lsof -ti :5173 2>/dev/null || true)
+OLD_VITE_PIDS=$(lsof -ti :${FRONTEND_PORT:-6666} 2>/dev/null || true)
 if [ -n "$OLD_VITE_PIDS" ]; then
-  echo "   发现端口5173上的服务，PID: $OLD_VITE_PIDS"
+  echo "   发现端口${FRONTEND_PORT:-6666}上的服务，PID: $OLD_VITE_PIDS"
   kill $OLD_VITE_PIDS 2>/dev/null || true
   sleep 2
-  echo "   ✅ 已停止5173端口服务"
+  echo "   ✅ 已停止${FRONTEND_PORT:-6666}端口服务"
 else
-  echo "   ✅ 没有发现5173端口服务"
+  echo "   ✅ 没有发现${FRONTEND_PORT:-6666}端口服务"
 fi
 
 # 检查当前运行的Vite服务

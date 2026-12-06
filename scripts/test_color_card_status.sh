@@ -4,7 +4,7 @@ echo "=== 色卡管理功能测试 ==="
 
 # 检查后端状态
 echo -e "\n1. 检查后端状态..."
-HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8088/api/common/health)
+HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:${BACKEND_PORT:-6667}/api/common/health)
 echo "   HTTP状态码: $HTTP_CODE"
 
 if [ "$HTTP_CODE" != "200" ]; then

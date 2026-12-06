@@ -4,7 +4,7 @@
 
 set +e  # 允许错误继续执行
 
-API="http://localhost:8088"
+API="http://localhost:${BACKEND_PORT:-6667}"
 PASS=0
 FAIL=0
 WARN=0

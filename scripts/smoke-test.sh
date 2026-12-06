@@ -2,7 +2,7 @@
 # P0 终极冒烟测试脚本
 set -euo pipefail
 
-BASE="http://localhost:8088"
+BASE="http://localhost:${BACKEND_PORT:-6667}"
 PASS=0
 FAIL=0
 RESULTS=""

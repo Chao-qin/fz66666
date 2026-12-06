@@ -9,15 +9,8 @@ RUN_DIR="$ROOT_DIR/.run"
 
 mkdir -p "$RUN_DIR"
 
-ENV_FILE="$RUN_DIR/backend.env"
-if [[ -f "$ENV_FILE" ]]; then
-  set -a
-  . "$ENV_FILE"
-  set +a
-fi
-
-FRONTEND_PORT="${FRONTEND_PORT:-5173}"
-BACKEND_PORT="${BACKEND_PORT:-8088}"
+# 本地开发唯一配置源：仓库根目录 .env
+. "$ROOT_DIR/scripts/load-dev-env.sh"
 
 FRONTEND_LOG="$RUN_DIR/frontend.log"
 BACKEND_LOG="$RUN_DIR/backend.log"

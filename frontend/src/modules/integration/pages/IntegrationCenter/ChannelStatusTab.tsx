@@ -13,6 +13,9 @@ import api from '@/utils/api';
 import ChannelConfigModal from './ChannelConfigModal';
 import { message } from '@/utils/antdStatic';
 
+// 后端端口来自仓库根目录 .env 的 BACKEND_PORT（构建时由 vite.config.ts 注入）
+declare const __BACKEND_PORT__: string;
+
 interface ChannelInfo {
   name: string;
   category: 'PAYMENT' | 'LOGISTICS';
@@ -55,7 +58,8 @@ const MODE_CONFIG = {
   NOT_CONFIGURED:  { color: 'warning', icon: <WarningOutlined />,     text: '未配置密钥',        tagColor: 'orange' },
 } as const;
 
-const WEBHOOK_BASE = typeof window !== 'undefined' ? `${window.location.protocol}//${window.location.hostname}:8088` : '';
+const BACKEND_PORT = typeof __BACKEND_PORT__ === 'string' ? __BACKEND_PORT__ : '6667';
+const WEBHOOK_BASE = typeof window !== 'undefined' ? `${window.location.protocol}//${window.location.hostname}:${BACKEND_PORT}` : '';
 
 const ChannelStatusTab: React.FC<Props> = ({ active }) => {
   const [loading, setLoading] = useState(false);

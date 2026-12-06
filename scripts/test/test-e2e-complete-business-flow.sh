@@ -26,7 +26,7 @@ WARNINGS=0
 ISSUES=()
 
 # 测试环境配置
-BACKEND_URL="http://localhost:8088"
+BACKEND_URL="http://localhost:${BACKEND_PORT:-6667}"
 API_PREFIX="/api"
 TIMESTAMP=$(date +%s)
 TEST_PREFIX="E2E_$(printf '%06d' $RANDOM)"

@@ -176,7 +176,7 @@ cat > "$GUIDE_FILE" << 'EOF'
    ```
 
 4. **前端功能测试**
-   - 打开 http://localhost:5173
+   - 打开 http://localhost:${FRONTEND_PORT:-6666}
    - 测试所有主要功能
    - 检查浏览器 Console 无错误
 

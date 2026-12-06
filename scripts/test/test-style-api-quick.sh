@@ -6,7 +6,7 @@ echo "=== 测试款式列表API ==="
 
 # 登录
 echo "1. 登录admin..."
-LOGIN_RESP=$(curl -s -X POST "http://localhost:8088/api/system/user/login" \
+LOGIN_RESP=$(curl -s -X POST "http://localhost:${BACKEND_PORT:-6667}/api/system/user/login" \
   -H "Content-Type: application/json" \
   -d '{"username":"admin","password":"123456"}')
 
@@ -23,7 +23,7 @@ echo "✓ 登录成功"
 # 查询款式 - 测试正确的API路径
 echo "2. 查询款式列表..."
 echo "   尝试 GET /api/style/info/list..."
-STYLE_RESP=$(curl -s -X GET "http://localhost:8088/api/style/info/list?current=1&size=20" \
+STYLE_RESP=$(curl -s -X GET "http://localhost:${BACKEND_PORT:-6667}/api/style/info/list?current=1&size=20" \
   -H "Authorization: Bearer $TOKEN")
 
 TOTAL=$(echo "$STYLE_RESP" | jq -r '.data.total')
