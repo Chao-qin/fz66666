@@ -67,6 +67,9 @@
    `__BACKEND_PORT__` 在构建时注入业务代码。
 5. 前端去掉端口启发式：`fileUrl.ts` / `api/core.ts` 改用 `import.meta.env.DEV`。
 6. **默认端口改为前端 6666、后端 6667**；生产配置保持 8088 不变。
+7. 顺带修掉实测暴露的 `QdrantService` `@PostConstruct` 顺序问题：
+   `restTemplate` 可能尚未初始化，启动探测恒失败 → `health` 恒 DEGRADED；
+   在 `validateCollectionDimension()` 首部补惰性初始化。
 
 ### 验证
 

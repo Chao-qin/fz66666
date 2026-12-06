@@ -384,6 +384,11 @@ public class QdrantService {
             log.info("[Qdrant] 已禁用（intelligence.qdrant.enabled=false），跳过向量库初始化。如需要启用请配置 QDRANT_URL 并设 intelligence.qdrant.enabled=true");
             return;
         }
+        // @PostConstruct 之间没有执行顺序保证：initRestTemplate 可能尚未执行（实测 JVM 反射顺序不保证），
+        // restTemplate 为 null 会让启动探测直接失败 → qdrantReady=false → /actuator/health 恒 DEGRADED。
+        if (restTemplate == null) {
+            initRestTemplate();
+        }
         try {
             ResponseEntity<String> resp = restTemplate.getForEntity(
                     qdrantUrl + "/collections/" + collectionName, String.class);
