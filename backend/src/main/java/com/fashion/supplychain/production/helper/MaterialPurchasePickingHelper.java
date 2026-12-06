@@ -128,24 +128,79 @@ public class MaterialPurchasePickingHelper {
 
         int outboundCount = 0;
         int purchaseCount = 0;
+        int coveredCount = 0;
+        int awaitingCount = 0;
         List<Map<String, Object>> details = new ArrayList<>();
 
         java.util.Map<String, List<MaterialStock>> stockCache = batchQueryStockByPurchases(pendingPurchases);
+
+        // D-923：在途要从「该订单所有采购行」算，不能只看 pending 行——
+        // 已经下过单（采购中/部分到货）的量正是要用来抵扣本次缺口的。
+        java.util.Map<String, MaterialInTransitHelper.InTransit> inTransitMap = MaterialInTransitHelper.compute(
+                materialPurchaseService.lambdaQuery()
+                        .eq(MaterialPurchase::getOrderNo, orderNo)
+                        .eq(MaterialPurchase::getDeleteFlag, 0)
+                        .list());
+        // D-926：已提交仓库、还没确认出库的量（外发领用走两步流）。这部分物料已经"名花有主"，
+        // 不能当可领量再领一次；但也不能把采购单锁死（用户说「不卡」），
+        // 所以只从可领量里扣掉，剩余部分仍然可以继续领。
+        java.util.Map<String, BigDecimal> pendingOutboundMap = buildPendingOutboundMapByOrderNo(orderNo);
 
         for (MaterialPurchase purchase : pendingPurchases) {
             BigDecimal requiredQty = purchase.getPurchaseQuantity() != null ? purchase.getPurchaseQuantity() : BigDecimal.ZERO;
             String stockKey = stockCacheKey(purchase.getMaterialCode(), purchase.getColor(), purchase.getSize());
             List<MaterialStock> stockList = stockCache.getOrDefault(stockKey, java.util.Collections.emptyList());
             BigDecimal availableStock = calcAvailableStock(stockList);
+            BigDecimal inTransitQty = MaterialInTransitHelper.qtyOf(inTransitMap, stockKey);
 
             Map<String, Object> detail = buildDetailBase(purchase, requiredQty, availableStock);
-            dispatchPurchase(purchase, receiverId, receiverName, stockList, requiredQty, availableStock, detail);
+            detail.put("inTransitQty", inTransitQty);
+            detail.put("inTransitEta", formatEta(MaterialInTransitHelper.etaOf(inTransitMap, stockKey)));
+
+            // 可领量 = 采购量 − 已出库 − 已提交待确认，下限 0
+            BigDecimal usedQty = purchase.getUsedQuantity() != null ? purchase.getUsedQuantity() : BigDecimal.ZERO;
+            BigDecimal pendingOutbound = pendingOutboundMap.getOrDefault(purchase.getId(), BigDecimal.ZERO);
+            BigDecimal remainingQty = requiredQty.subtract(usedQty).subtract(pendingOutbound).max(BigDecimal.ZERO);
+            detail.put("pendingOutboundQty", pendingOutbound);
+            detail.put("remainingPickupQty", remainingQty);
+
+            if (remainingQty.compareTo(BigDecimal.ZERO) <= 0 && pendingOutbound.compareTo(BigDecimal.ZERO) > 0) {
+                // 已经全部提交给仓库了，这次不用再动，但要说清楚原因，别让人以为漏处理
+                detail.put("action", "awaiting_warehouse");
+                detail.put("status", "awaiting_warehouse");
+                detail.put("deficitQty", BigDecimal.ZERO);
+                detail.put("message", String.format("已提交仓库出库 %s%s，等待仓库确认，无需重复提交",
+                        pendingOutbound.stripTrailingZeros().toPlainString(),
+                        purchase.getUnit() != null ? purchase.getUnit() : ""));
+                awaitingCount++;
+                details.add(detail);
+                continue;
+            }
+            if (remainingQty.compareTo(BigDecimal.ZERO) <= 0) {
+                detail.put("action", "covered");
+                detail.put("status", "covered");
+                detail.put("deficitQty", BigDecimal.ZERO);
+                detail.put("message", "该采购任务已领取完毕，无需重复领取");
+                coveredCount++;
+                details.add(detail);
+                continue;
+            }
+
+            dispatchPurchase(purchase, receiverId, receiverName, stockList, remainingQty, availableStock, inTransitQty, detail);
 
             if ("outbound".equals(detail.get("action")) || "partial".equals(detail.get("action"))) {
                 outboundCount++;
             }
-            if ("purchase".equals(detail.get("action")) || "partial".equals(detail.get("action"))) {
+            // D-923：partial 只有真的产生了补采缺口才算「走采购」，
+            // 缺口被在途覆盖时不建补采单，计数也不能算进去（否则提示"N 项走采购"但实际一张单都没建）
+            boolean hasDeficit = detail.get("deficitQty") instanceof BigDecimal
+                    && ((BigDecimal) detail.get("deficitQty")).compareTo(BigDecimal.ZERO) > 0;
+            if ("purchase".equals(detail.get("action")) || ("partial".equals(detail.get("action")) && hasDeficit)) {
                 purchaseCount++;
+            }
+            // D-923：已被在途覆盖、本次无需下单的项单独计数，避免用户以为"漏处理了"
+            if ("covered".equals(detail.get("action"))) {
+                coveredCount++;
             }
             details.add(detail);
         }
@@ -153,11 +208,15 @@ public class MaterialPurchasePickingHelper {
         Map<String, Object> result = new java.util.LinkedHashMap<>();
         result.put("outboundCount", outboundCount);
         result.put("purchaseCount", purchaseCount);
+        result.put("coveredCount", coveredCount);
+        result.put("awaitingCount", awaitingCount);
         result.put("totalCount", pendingPurchases.size());
-        result.put("message", String.format("处理完成：%d项走出库，%d项走采购", outboundCount, purchaseCount));
+        result.put("message", String.format("处理完成：%d项走出库，%d项走采购，%d项已有在途无需下单，%d项等待仓库确认",
+                outboundCount, purchaseCount, coveredCount, awaitingCount));
         result.put("details", details);
 
-        log.info("✅ 智能一键领取完成: orderNo={}, 出库={}, 采购={}", orderNo, outboundCount, purchaseCount);
+        log.info("✅ 智能一键领取完成: orderNo={}, 出库={}, 采购={}, 在途覆盖={}, 待仓库确认={}",
+                orderNo, outboundCount, purchaseCount, coveredCount, awaitingCount);
         try {
             logAppendHelper.appendSmartReceiveByOrderNo(orderNo, outboundCount + purchaseCount);
         } catch (Exception e) {
@@ -221,15 +280,34 @@ public class MaterialPurchasePickingHelper {
 
     private void dispatchPurchase(MaterialPurchase purchase, String receiverId, String receiverName,
                                    List<MaterialStock> stockList, BigDecimal requiredQty, BigDecimal availableStock,
-                                   Map<String, Object> detail) {
+                                   BigDecimal inTransitQty, Map<String, Object> detail) {
+        BigDecimal inTransit = inTransitQty == null ? BigDecimal.ZERO : inTransitQty;
         if (availableStock.compareTo(requiredQty) >= 0 && !stockList.isEmpty()) {
             dispatchFullOutbound(purchase, receiverId, receiverName, stockList, detail);
         } else if (availableStock.compareTo(BigDecimal.ZERO) > 0 && !stockList.isEmpty()) {
-            dispatchPartialOutbound(purchase, receiverId, receiverName, stockList, requiredQty, availableStock, detail);
+            dispatchPartialOutbound(purchase, receiverId, receiverName, stockList, requiredQty, availableStock, inTransit, detail);
         } else {
-            detail.put("action", "purchase");
-            detail.put("status", "pending");
-            detail.put("message", "库存不足，等待采购");
+            // D-923：库存为 0 时先看有没有在途——已有在途覆盖就不该再下一单
+            BigDecimal netShortage = requiredQty.subtract(inTransit).max(BigDecimal.ZERO);
+            if (netShortage.compareTo(BigDecimal.ZERO) <= 0) {
+                detail.put("action", "covered");
+                detail.put("status", "covered");
+                detail.put("deficitQty", BigDecimal.ZERO);
+                detail.put("message", String.format("已有在途 %s%s，无需重复采购",
+                        inTransit.stripTrailingZeros().toPlainString(),
+                        purchase.getUnit() != null ? purchase.getUnit() : ""));
+            } else {
+                detail.put("action", "purchase");
+                detail.put("status", "pending");
+                detail.put("deficitQty", netShortage);
+                detail.put("message", inTransit.compareTo(BigDecimal.ZERO) > 0
+                        ? String.format("库存不足，已有在途 %s%s，仍需采购 %s%s",
+                            inTransit.stripTrailingZeros().toPlainString(),
+                            purchase.getUnit() != null ? purchase.getUnit() : "",
+                            netShortage.stripTrailingZeros().toPlainString(),
+                            purchase.getUnit() != null ? purchase.getUnit() : "")
+                        : "库存不足，等待采购");
+            }
         }
     }
 
@@ -249,19 +327,27 @@ public class MaterialPurchasePickingHelper {
 
     private void dispatchPartialOutbound(MaterialPurchase purchase, String receiverId, String receiverName,
                                           List<MaterialStock> stockList, BigDecimal requiredQty, BigDecimal availableStock,
-                                          Map<String, Object> detail) {
+                                          BigDecimal inTransitQty, Map<String, Object> detail) {
         try {
             createOutboundPicking(purchase, receiverId, receiverName, stockList, availableStock);
             // D-414：缺口按小数计算，375.5 - 375.2 = 0.3，不再被抹成 0
-            BigDecimal deficitQty = requiredQty.subtract(availableStock);
-            createDeficitPurchase(purchase, deficitQty, receiverId);
+            // D-923：缺口要扣掉在途，已在路上的量不再重复下单
+            BigDecimal inTransit = inTransitQty == null ? BigDecimal.ZERO : inTransitQty;
+            BigDecimal deficitQty = requiredQty.subtract(availableStock).subtract(inTransit).max(BigDecimal.ZERO);
+            if (deficitQty.compareTo(BigDecimal.ZERO) > 0) {
+                createDeficitPurchase(purchase, deficitQty, receiverId);
+            }
             detail.put("action", "partial");
             detail.put("pickedQty", availableStock);
             detail.put("deficitQty", deficitQty);
             detail.put("status", "partial");
-            detail.put("message", String.format("部分出库 %s%s，缺口 %s%s 已创建采购任务",
-                availableStock.stripTrailingZeros().toPlainString(), purchase.getUnit() != null ? purchase.getUnit() : "",
-                deficitQty.stripTrailingZeros().toPlainString(), purchase.getUnit() != null ? purchase.getUnit() : ""));
+            detail.put("message", deficitQty.compareTo(BigDecimal.ZERO) > 0
+                ? String.format("部分出库 %s%s，缺口 %s%s 已创建采购任务",
+                    availableStock.stripTrailingZeros().toPlainString(), purchase.getUnit() != null ? purchase.getUnit() : "",
+                    deficitQty.stripTrailingZeros().toPlainString(), purchase.getUnit() != null ? purchase.getUnit() : "")
+                : String.format("部分出库 %s%s，剩余缺口已由在途 %s%s 覆盖，无需重复采购",
+                    availableStock.stripTrailingZeros().toPlainString(), purchase.getUnit() != null ? purchase.getUnit() : "",
+                    inTransit.stripTrailingZeros().toPlainString(), purchase.getUnit() != null ? purchase.getUnit() : ""));
         } catch (Exception e) {
             log.error("创建部分出库单失败: materialCode={}, error={}", purchase.getMaterialCode(), e.getMessage());
             detail.put("action", "purchase");
@@ -418,8 +504,15 @@ public class MaterialPurchasePickingHelper {
         List<Map<String, Object>> items = new ArrayList<>();
         int pendingCount = 0;
         java.util.Map<String, List<MaterialStock>> stockCache = batchQueryStockByPurchases(allPurchases);
+        // D-923：已采购在途（已下单未到货）——同一订单/款号下该物料所有「已下单」行的未到量之和。
+        // 缺货判定必须把在途算进去，否则「已经下过单了」还会被提示再采购一遍。
+        java.util.Map<String, MaterialInTransitHelper.InTransit> inTransitMap = MaterialInTransitHelper.compute(allPurchases);
+        // D-926：已提交仓库、待确认出库的量，从可领量里扣掉（不锁死采购单，剩余仍可继续领）
+        java.util.Map<String, BigDecimal> pendingOutboundMap = byOrderNo
+                ? buildPendingOutboundMapByOrderNo(orderNo.trim())
+                : buildPendingOutboundMapByStyleNo(styleNo.trim());
         for (MaterialPurchase purchase : allPurchases) {
-            Map<String, Object> item = buildPurchasePreviewItem(purchase, stockCache);
+            Map<String, Object> item = buildPurchasePreviewItem(purchase, stockCache, inTransitMap, pendingOutboundMap);
             items.add(item);
             String status = purchase.getStatus() != null ? purchase.getStatus() : "";
             if (MaterialConstants.STATUS_PENDING.equals(status) || MaterialConstants.STATUS_WAREHOUSE_PENDING.equals(status)) {
@@ -457,6 +550,7 @@ public class MaterialPurchasePickingHelper {
                 MaterialPurchase::getPurchaseQuantity, MaterialPurchase::getStatus, MaterialPurchase::getUnit,
                 MaterialPurchase::getArrivedQuantity, MaterialPurchase::getSourceType,
                 MaterialPurchase::getUsedQuantity,
+                MaterialPurchase::getExpectedArrivalDate, MaterialPurchase::getExpectedShipDate,
                 MaterialPurchase::getOrderNo, MaterialPurchase::getStyleNo);
         if (byOrderNo) {
             purchaseWrapper.eq(MaterialPurchase::getOrderNo, orderNo.trim());
@@ -467,8 +561,82 @@ public class MaterialPurchasePickingHelper {
         return purchaseWrapper;
     }
 
+    /**
+     * D-923：统计「已采购在途」——同一物料（编码+颜色+尺码）所有已下单行的未到货量之和。
+     *
+     * <p>口径：状态属于「已下单未到齐」的才计入 = purchaseQuantity − arrivedQuantity（下限 0）。
+     * 排除 pending（还没下单）、completed（已到齐）、cancelled（已取消）——
+     * pending 行本身就是要不要下单的那一行，把它算进在途会让缺口恒为 0。
+     */
+    /**
+     * D-926：已提交仓库、待确认出库的领料量，按 purchaseId 汇总。
+     *
+     * <p>外发领用是两步流：先建 pending 领料单、仓库确认后才扣库存并累加 usedQuantity。
+     * 这段时间里物料已经"名花有主"，若仍按全额可领，就会出现同一笔采购被领两次。
+     * 但也不能把采购单锁死（用户明确要求「不卡」），所以只从可领量里扣掉这部分。
+     */
+    private java.util.Map<String, BigDecimal> buildPendingOutboundMapByOrderNo(String orderNo) {
+        if (!StringUtils.hasText(orderNo)) {
+            return java.util.Collections.emptyMap();
+        }
+        return buildPendingOutboundMap(materialPickingService.lambdaQuery()
+                .eq(MaterialPicking::getOrderNo, orderNo)
+                .eq(MaterialPicking::getDeleteFlag, 0)
+                .eq(MaterialPicking::getStatus, "pending")
+                .list());
+    }
+
+    private java.util.Map<String, BigDecimal> buildPendingOutboundMapByStyleNo(String styleNo) {
+        if (!StringUtils.hasText(styleNo)) {
+            return java.util.Collections.emptyMap();
+        }
+        return buildPendingOutboundMap(materialPickingService.lambdaQuery()
+                .eq(MaterialPicking::getStyleNo, styleNo)
+                .eq(MaterialPicking::getDeleteFlag, 0)
+                .eq(MaterialPicking::getStatus, "pending")
+                .list());
+    }
+
+    private java.util.Map<String, BigDecimal> buildPendingOutboundMap(List<MaterialPicking> pickings) {
+        if (pickings == null || pickings.isEmpty()) {
+            return java.util.Collections.emptyMap();
+        }
+        java.util.Map<String, String> pickingToPurchase = new java.util.HashMap<>();
+        for (MaterialPicking p : pickings) {
+            if (p == null || !StringUtils.hasText(p.getPurchaseId())) {
+                continue;
+            }
+            pickingToPurchase.put(p.getId(), p.getPurchaseId());
+        }
+        if (pickingToPurchase.isEmpty()) {
+            return java.util.Collections.emptyMap();
+        }
+        List<MaterialPickingItem> items = materialPickingItemMapper.selectList(
+                new LambdaQueryWrapper<MaterialPickingItem>()
+                        .in(MaterialPickingItem::getPickingId, pickingToPurchase.keySet()));
+        java.util.Map<String, BigDecimal> map = new java.util.HashMap<>();
+        for (MaterialPickingItem it : items) {
+            if (it == null || it.getQuantity() == null) {
+                continue;
+            }
+            String purchaseId = pickingToPurchase.get(it.getPickingId());
+            if (!StringUtils.hasText(purchaseId)) {
+                continue;
+            }
+            map.merge(purchaseId, it.getQuantity(), BigDecimal::add);
+        }
+        return map;
+    }
+
+    /** 预计到货日展示格式：yyyy-MM-dd，空值返回空串（前端据此决定是否显示）。 */
+    private String formatEta(java.time.LocalDate eta) {
+        return eta == null ? "" : eta.toString();
+    }
+
     private Map<String, Object> buildPurchasePreviewItem(MaterialPurchase purchase,
-            java.util.Map<String, List<MaterialStock>> stockCache) {
+            java.util.Map<String, List<MaterialStock>> stockCache,
+            java.util.Map<String, MaterialInTransitHelper.InTransit> inTransitMap,
+            java.util.Map<String, BigDecimal> pendingOutboundMap) {
         String materialCode = purchase.getMaterialCode();
         String color = purchase.getColor();
         String size = purchase.getSize();
@@ -478,8 +646,19 @@ public class MaterialPurchasePickingHelper {
         String stockKey = stockCacheKey(materialCode, color, size);
         BigDecimal availableStock = calcAvailableStock(stockCache.getOrDefault(stockKey, java.util.Collections.emptyList()));
         boolean isPending = MaterialConstants.STATUS_PENDING.equals(status);
-        BigDecimal canPickQty = isPending ? requiredQty.min(availableStock) : BigDecimal.ZERO;
-        BigDecimal needPurchaseQty = isPending ? requiredQty.subtract(canPickQty).max(BigDecimal.ZERO) : BigDecimal.ZERO;
+        // D-923：在途 = 该物料已下单未到货的合计（不含本行 pending 身份）
+        BigDecimal inTransitQty = MaterialInTransitHelper.qtyOf(inTransitMap, stockKey);
+        String inTransitEta = formatEta(MaterialInTransitHelper.etaOf(inTransitMap, stockKey));
+        // D-926：已提交仓库待确认的量，从可领量里扣掉（不锁死采购单，剩余仍可继续领）
+        BigDecimal usedQty = purchase.getUsedQuantity() != null ? purchase.getUsedQuantity() : BigDecimal.ZERO;
+        BigDecimal pendingOutboundQty = pendingOutboundMap == null
+                ? BigDecimal.ZERO
+                : pendingOutboundMap.getOrDefault(purchase.getId(), BigDecimal.ZERO);
+        BigDecimal remainingPickupQty = requiredQty.subtract(usedQty).subtract(pendingOutboundQty).max(BigDecimal.ZERO);
+        BigDecimal canPickQty = isPending ? remainingPickupQty.min(availableStock) : BigDecimal.ZERO;
+        // 净缺口 = 剩余可领 − 可用库存 − 在途；这才是真正还需要下单的数量
+        BigDecimal netShortageQty = remainingPickupQty.subtract(availableStock).subtract(inTransitQty).max(BigDecimal.ZERO);
+        BigDecimal needPurchaseQty = isPending ? netShortageQty : BigDecimal.ZERO;
 
         Map<String, Object> item = new java.util.LinkedHashMap<>();
         item.put("purchaseId", purchase.getId());
@@ -490,15 +669,17 @@ public class MaterialPurchasePickingHelper {
         item.put("size", size != null ? size : "");
         item.put("requiredQty", requiredQty);
         item.put("availableStock", availableStock);
+        item.put("inTransitQty", inTransitQty);
+        item.put("inTransitEta", inTransitEta);
+        item.put("netShortageQty", netShortageQty);
         item.put("purchaseStatus", status);
         item.put("canPickQty", canPickQty);
         item.put("needPurchaseQty", needPurchaseQty);
         item.put("unit", purchase.getUnit());
         item.put("arrivedQuantity", purchase.getArrivedQuantity() != null ? purchase.getArrivedQuantity() : BigDecimal.ZERO);
-        // D-363b：领取终点口径——剩余可领 = 采购量 - 已领取出库量(usedQuantity，仓库确认出库时累加)
-        BigDecimal usedQty = purchase.getUsedQuantity() != null ? purchase.getUsedQuantity() : BigDecimal.ZERO;
-        BigDecimal remainingPickupQty = requiredQty.subtract(usedQty).max(BigDecimal.ZERO);
+        // D-363b：领取终点口径——剩余可领 = 采购量 - 已领取出库量 - 已提交待确认
         item.put("usedQuantity", usedQty);
+        item.put("pendingOutboundQty", pendingOutboundQty);
         item.put("remainingPickupQty", remainingPickupQty);
         return item;
     }
@@ -788,6 +969,12 @@ public class MaterialPurchasePickingHelper {
                 // 到货率口径 eff = min(pq, max(arrived, used))，仓库路径（自由入库+领料出库）
                 // 不再导致到货率恒 0、订单卡在采购阶段。不动 arrivedQuantity（入库侧事实）。
                 // D-414：已领用数量按小数累加（1.32 米不再只记 1）
+                //
+                // D-920：这里**保持**无条件置 awaiting_confirm，不做「按数量改 partial_arrival」。
+                // 原因：awaiting_confirm 被 MaterialPurchaseQueryHelper 的「全部到货」分桶
+                // 和 MaterialPurchaseStatusHelper 的阶段推进直接依赖，改成 partial_arrival
+                // 会让部分领用的采购单掉出「已到货」口径、订单阶段回退，副作用面不可控。
+                // 已知不精确：只领一部分也会显示「待确认」。这是既有行为，改动需先梳理上述两处消费方。
                 if (pickedTotalQty != null && pickedTotalQty.compareTo(java.math.BigDecimal.ZERO) > 0) {
                     java.math.BigDecimal used = purchase.getUsedQuantity() != null
                             ? purchase.getUsedQuantity() : java.math.BigDecimal.ZERO;
@@ -939,7 +1126,9 @@ public class MaterialPurchasePickingHelper {
                 .eq(MaterialPurchase::getOrderNo, orderNo)
                 .in(MaterialPurchase::getMaterialCode, materialCodes)
                 .eq(MaterialPurchase::getDeleteFlag, 0)
-                .in(MaterialPurchase::getStatus, MaterialConstants.STATUS_COMPLETED, MaterialConstants.STATUS_AWAITING_CONFIRM, MaterialConstants.STATUS_PARTIAL, MaterialConstants.STATUS_WAREHOUSE_PENDING)
+                .in(MaterialPurchase::getStatus, MaterialConstants.STATUS_COMPLETED, MaterialConstants.STATUS_AWAITING_CONFIRM,
+                        MaterialConstants.STATUS_PARTIAL, MaterialConstants.STATUS_PARTIAL_ARRIVAL,
+                        MaterialConstants.STATUS_WAREHOUSE_PENDING)
                 .set(MaterialPurchase::getStatus, MaterialConstants.STATUS_PENDING)
                 .set(MaterialPurchase::getReceivedTime, null)
                 .set(MaterialPurchase::getReceiverId, null)

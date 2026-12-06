@@ -122,6 +122,31 @@ public class MaterialPickingOrchestrator {
             picking.setPickupType("INTERNAL");
         }
         boolean external = "EXTERNAL".equalsIgnoreCase(picking.getPickupType());
+        // D-925：防重复提交。前端虽有 loading，但双击/网关超时重试仍可能把同一笔领料发两次。
+        // 库存是原子扣减，够扣就静默扣两遍 —— 这种重复扣减事后很难发现。
+        // 同锚点 + 同领取人 + 同物料明细 15 秒内已建单，直接复用原单（幂等返回）。
+        String duplicateId = findRecentDuplicatePicking(picking, items);
+        if (duplicateId != null) {
+            log.warn("[Picking] 检测到 15 秒内重复提交，复用原领料单: pickingId={}, orderNo={}, styleNo={}",
+                    duplicateId, picking.getOrderNo(), picking.getStyleNo());
+            return Result.success(duplicateId);
+        }
+        // D-920：补采购单关联。此前只有「智能领取」路径会显式 setPurchaseId，
+        // 物料采购页的快捷「领取」（MaterialPickupModal）不带 purchaseId →
+        // confirmPickingOutbound 里 updatePurchaseAfterOutbound 直接跳过 →
+        // 采购单 usedQuantity 永不累加、状态不变、「已领完」判断失效、订单到料率不重算。
+        // 这里按「订单 + 物料编码(色/码)」反查唯一采购单回填，所有入口一次性打通。
+        if (!StringUtils.hasText(picking.getPurchaseId())) {
+            String inferred = inferPurchaseId(picking, items);
+            if (StringUtils.hasText(inferred)) {
+                picking.setPurchaseId(inferred);
+                log.info("[Picking] 自动关联采购单: pickingNo={}, purchaseId={}", picking.getPickingNo(), inferred);
+            }
+        }
+        // D-926：按「剩余可领」校验，不锁采购单状态（用户要求「不卡」）——
+        // 已提交仓库待确认的量只是占用，不禁止继续领剩余部分；
+        // 只有真的领超了才拦，并说清楚还剩多少。
+        assertPickupWithinRemaining(picking, items);
         if (!external) {
             // D-099：内部领料领取即出库（同事务：建单+扣库存+出库日志+采购单联动），
             // 库存不足会整体回滚并报错，杜绝"只建单不扣库存"
@@ -138,9 +163,228 @@ public class MaterialPickingOrchestrator {
         return Result.success(pickingId);
     }
 
+    /**
+     * D-926：领料量不得超过「剩余可领」。
+     *
+     * <p>剩余可领 = 采购量 − 已出库(usedQuantity) − 已提交待确认(pending 领料单)。
+     * 没有关联采购单或采购量为 0（历史脏数据）时跳过校验，避免把正常领料挡住。
+     */
+    private void assertPickupWithinRemaining(MaterialPicking picking, List<MaterialPickingItem> items) {
+        if (!StringUtils.hasText(picking.getPurchaseId()) || items == null || items.isEmpty()) {
+            return;
+        }
+        MaterialPurchase purchase = materialPurchaseService.lambdaQuery()
+                .eq(MaterialPurchase::getId, picking.getPurchaseId())
+                .eq(MaterialPurchase::getDeleteFlag, 0)
+                .last("LIMIT 1")
+                .one();
+        if (purchase == null) {
+            return;
+        }
+        java.math.BigDecimal pq = purchase.getPurchaseQuantity();
+        if (pq == null || pq.compareTo(java.math.BigDecimal.ZERO) <= 0) {
+            return;
+        }
+        java.math.BigDecimal used = purchase.getUsedQuantity() == null
+                ? java.math.BigDecimal.ZERO : purchase.getUsedQuantity();
+        java.math.BigDecimal pending = sumPendingOutbound(purchase.getId());
+        java.math.BigDecimal remaining = pq.subtract(used).subtract(pending).max(java.math.BigDecimal.ZERO);
+        java.math.BigDecimal requested = items.stream()
+                .map(it -> it == null || it.getQuantity() == null ? java.math.BigDecimal.ZERO : it.getQuantity())
+                .reduce(java.math.BigDecimal.ZERO, java.math.BigDecimal::add);
+        String unit = purchase.getUnit() == null ? "" : purchase.getUnit();
+        if (remaining.compareTo(java.math.BigDecimal.ZERO) <= 0) {
+            throw new IllegalStateException(String.format(
+                    "该采购任务已无剩余可领数量（已出库 %s%s，待仓库确认 %s%s）",
+                    used.stripTrailingZeros().toPlainString(), unit,
+                    pending.stripTrailingZeros().toPlainString(), unit));
+        }
+        if (requested.compareTo(remaining) > 0) {
+            throw new IllegalArgumentException(String.format(
+                    "超出可领数量：剩余可领 %s%s，本次申请 %s%s",
+                    remaining.stripTrailingZeros().toPlainString(), unit,
+                    requested.stripTrailingZeros().toPlainString(), unit));
+        }
+    }
+
+    /** 该采购单下所有「已提交、待仓库确认」的领料量合计。 */
+    private java.math.BigDecimal sumPendingOutbound(String purchaseId) {
+        List<MaterialPicking> pendingPickings = materialPickingService.lambdaQuery()
+                .eq(MaterialPicking::getPurchaseId, purchaseId)
+                .eq(MaterialPicking::getDeleteFlag, 0)
+                .eq(MaterialPicking::getStatus, "pending")
+                .list();
+        if (pendingPickings == null || pendingPickings.isEmpty()) {
+            return java.math.BigDecimal.ZERO;
+        }
+        List<String> ids = pendingPickings.stream().map(MaterialPicking::getId).toList();
+        List<MaterialPickingItem> pendingItems = materialPickingItemMapper.selectList(
+                new LambdaQueryWrapper<MaterialPickingItem>().in(MaterialPickingItem::getPickingId, ids));
+        if (pendingItems == null || pendingItems.isEmpty()) {
+            return java.math.BigDecimal.ZERO;
+        }
+        return pendingItems.stream()
+                .map(it -> it == null || it.getQuantity() == null ? java.math.BigDecimal.ZERO : it.getQuantity())
+                .reduce(java.math.BigDecimal.ZERO, java.math.BigDecimal::add);
+    }
+
     /** 领料单明细。 */
     public List<MaterialPickingItem> getItems(String pickingId) {
         return materialPickingService.getItemsByPickingId(pickingId);
+    }
+
+    /**
+     * D-925：重复提交检测。返回可复用的既有领料单 id，没有重复则返回 null。
+     *
+     * <p>判定条件（全部满足才算重复）：同一归属锚点、同一领取人、物料明细完全一致、
+     * 15 秒内创建、且未取消。窗口刻意取短 —— 双击和网关重试都在秒级，
+     * 取太宽会把「同一卷料分两次领」这种正常操作误判成重复。
+     */
+    private String findRecentDuplicatePicking(MaterialPicking picking, List<MaterialPickingItem> items) {
+        String signature = buildItemSignature(items);
+        if (!StringUtils.hasText(signature)) {
+            return null;
+        }
+        LambdaQueryWrapper<MaterialPicking> q = new LambdaQueryWrapper<MaterialPicking>()
+                .eq(MaterialPicking::getDeleteFlag, 0)
+                .ge(MaterialPicking::getCreateTime, java.time.LocalDateTime.now().minusSeconds(15))
+                .ne(MaterialPicking::getStatus, com.fashion.supplychain.common.constant.MaterialConstants.STATUS_CANCELLED);
+        if (StringUtils.hasText(picking.getOrderId())) {
+            q.eq(MaterialPicking::getOrderId, picking.getOrderId());
+        } else if (StringUtils.hasText(picking.getOrderNo())) {
+            q.eq(MaterialPicking::getOrderNo, picking.getOrderNo());
+        } else if (StringUtils.hasText(picking.getPatternProductionId())) {
+            q.eq(MaterialPicking::getPatternProductionId, picking.getPatternProductionId());
+        } else if (StringUtils.hasText(picking.getStyleNo())) {
+            q.eq(MaterialPicking::getStyleNo, picking.getStyleNo());
+        } else {
+            return null;
+        }
+        if (StringUtils.hasText(picking.getPickerId())) {
+            q.eq(MaterialPicking::getPickerId, picking.getPickerId());
+        }
+        q.orderByDesc(MaterialPicking::getCreateTime).last("LIMIT 5");
+        List<MaterialPicking> recent = materialPickingService.list(q);
+        if (recent == null || recent.isEmpty()) {
+            return null;
+        }
+        for (MaterialPicking p : recent) {
+            List<MaterialPickingItem> existItems = materialPickingService.getItemsByPickingId(p.getId());
+            if (signature.equals(buildItemSignature(existItems))) {
+                return p.getId();
+            }
+        }
+        return null;
+    }
+
+    /** 物料明细签名：编码|颜色|尺码|数量|单位，按字符串排序后拼接，与明细顺序无关。 */
+    private String buildItemSignature(List<MaterialPickingItem> items) {
+        if (items == null || items.isEmpty()) {
+            return null;
+        }
+        List<String> parts = new java.util.ArrayList<>(items.size());
+        for (MaterialPickingItem it : items) {
+            if (it == null) {
+                continue;
+            }
+            java.math.BigDecimal qty = it.getQuantity() == null ? java.math.BigDecimal.ZERO : it.getQuantity();
+            parts.add(String.join("|",
+                    nullToEmpty(it.getMaterialCode()),
+                    nullToEmpty(it.getColor()),
+                    nullToEmpty(it.getSize()),
+                    qty.stripTrailingZeros().toPlainString(),
+                    nullToEmpty(it.getUnit())));
+        }
+        if (parts.isEmpty()) {
+            return null;
+        }
+        java.util.Collections.sort(parts);
+        return String.join(";", parts);
+    }
+
+    private String nullToEmpty(String v) {
+        return v == null ? "" : v.trim();
+    }
+
+    /**
+     * D-920 / D-922：按归属锚点 + 物料编码（+颜色/尺码）反查该笔领料对应的采购单。
+     *
+     * <p>锚点优先级：orderId → orderNo → patternProductionId → styleNo。
+     * 大货领料带订单号，样衣领料只带款号（BOM 页直接领取），
+     * 原来只认订单号 → 样衣的领取永远关联不上样衣采购单，usedQuantity 恒 0。
+     *
+     * <p>按款号兜底时必须用 sourceType 区分「样衣采购 / 大货采购」，否则同一款号下
+     * 两种来源的采购单会互相命中，造成歧义。
+     *
+     * <p>只在**能唯一确定**时返回，任何歧义（多张采购单、多物料指向不同采购单）一律返回 null，
+     * 宁可不断言关联，也不把领料量记到错的采购单上。
+     *
+     * <p>排除终态（completed / cancelled）：已完成的采购单不再接受新的领用累加。
+     */
+    private String inferPurchaseId(MaterialPicking picking, List<MaterialPickingItem> items) {
+        if (items == null || items.isEmpty()) {
+            return null;
+        }
+        boolean byOrderId = StringUtils.hasText(picking.getOrderId());
+        boolean byOrderNo = !byOrderId && StringUtils.hasText(picking.getOrderNo());
+        boolean byPattern = !byOrderId && !byOrderNo && StringUtils.hasText(picking.getPatternProductionId());
+        boolean byStyleNo = !byOrderId && !byOrderNo && !byPattern && StringUtils.hasText(picking.getStyleNo());
+        if (!byOrderId && !byOrderNo && !byPattern && !byStyleNo) {
+            return null;
+        }
+        boolean sample = "SAMPLE".equalsIgnoreCase(picking.getUsageType());
+        java.util.Set<String> candidates = new java.util.LinkedHashSet<>();
+        for (MaterialPickingItem item : items) {
+            if (!StringUtils.hasText(item.getMaterialCode())) {
+                continue;
+            }
+            LambdaQueryWrapper<MaterialPurchase> q = new LambdaQueryWrapper<MaterialPurchase>()
+                    .eq(MaterialPurchase::getDeleteFlag, 0)
+                    .eq(MaterialPurchase::getMaterialCode, item.getMaterialCode())
+                    .notIn(MaterialPurchase::getStatus,
+                            com.fashion.supplychain.common.constant.MaterialConstants.STATUS_COMPLETED,
+                            com.fashion.supplychain.common.constant.MaterialConstants.STATUS_CANCELLED);
+            if (byOrderId) {
+                q.eq(MaterialPurchase::getOrderId, picking.getOrderId());
+            } else if (byOrderNo) {
+                q.eq(MaterialPurchase::getOrderNo, picking.getOrderNo());
+            } else if (byPattern) {
+                q.eq(MaterialPurchase::getPatternProductionId, picking.getPatternProductionId());
+            } else {
+                // 按款号兜底：必须用来源区分样衣/大货，否则同款两种采购单会互相污染
+                q.eq(MaterialPurchase::getStyleNo, picking.getStyleNo());
+                if (sample) {
+                    q.eq(MaterialPurchase::getSourceType, "sample");
+                } else {
+                    // ⚠️ 不能只写 ne(sourceType,'sample')：历史数据 source_type 可能为 NULL，
+                    // SQL 里 NULL <> 'sample' 结果是 NULL，会把大货采购行整批漏掉。
+                    q.and(w -> w.isNull(MaterialPurchase::getSourceType)
+                            .or().ne(MaterialPurchase::getSourceType, "sample"));
+                }
+            }
+            if (StringUtils.hasText(item.getColor())) {
+                q.eq(MaterialPurchase::getColor, item.getColor());
+            }
+            if (StringUtils.hasText(item.getSize())) {
+                q.eq(MaterialPurchase::getSize, item.getSize());
+            }
+            q.last("LIMIT 5");
+            List<MaterialPurchase> matched = materialPurchaseService.list(q);
+            if (matched == null || matched.isEmpty()) {
+                continue;
+            }
+            if (matched.size() > 1) {
+                log.warn("[Picking] 采购单关联存在歧义，跳过自动关联: materialCode={}, orderId={}, orderNo={}, patternId={}, styleNo={}, 命中={}",
+                        item.getMaterialCode(), picking.getOrderId(), picking.getOrderNo(),
+                        picking.getPatternProductionId(), picking.getStyleNo(), matched.size());
+                return null;
+            }
+            candidates.add(matched.get(0).getId());
+        }
+        if (candidates.size() == 1) {
+            return candidates.iterator().next();
+        }
+        return null;
     }
 
     /**

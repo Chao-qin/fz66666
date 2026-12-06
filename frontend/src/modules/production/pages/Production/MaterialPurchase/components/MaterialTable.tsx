@@ -152,6 +152,8 @@ const MaterialTable: React.FC<MaterialTableProps> = ({
   // 由当前点击的采购行构造领取弹窗所需数据
   const pickupRecord: MaterialPickupRecord | null = pickupTarget
     ? {
+        // D-920：把来源采购单带上，出库后采购单才能回写已领用量/状态
+        purchaseId: pickupTarget.id,
         materialId: pickupTarget.materialId,
         materialCode: pickupTarget.materialCode,
         materialName: pickupTarget.materialName,
@@ -161,6 +163,12 @@ const MaterialTable: React.FC<MaterialTableProps> = ({
         defaultQuantity: pickupTarget.purchaseQuantity,
         availableStock: pickupTarget.availableStock,
         stockStatus: pickupTarget.stockStatus,
+        // D-926：无库存时把在途与预计到货带进去，避免用户以为还得再下一单
+        inTransitQty: Number(pickupTarget.inTransitQty || 0),
+        inTransitEta: String(pickupTarget.inTransitEta || ''),
+        remainingPickupQty: pickupTarget.remainingPickupQty != null
+          ? Number(pickupTarget.remainingPickupQty)
+          : undefined,
       }
     : null;
 
