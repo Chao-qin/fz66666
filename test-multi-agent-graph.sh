@@ -3,7 +3,7 @@
 # 用法：./test-multi-agent-graph.sh [BASE_URL] [JWT_TOKEN]
 #
 # 示例（本地）：
-#   ./test-multi-agent-graph.sh http://localhost:8088 "Bearer eyJxxxx"
+#   ./test-multi-agent-graph.sh http://localhost:${BACKEND_PORT:-6667} "Bearer eyJxxxx"
 # 示例（线上，2026-09-17 起为自建轻量服务器）：
 #   ./test-multi-agent-graph.sh https://api.webyszl.cn "Bearer eyJxxxx"
 # 示例（历史，微信云托管已停用）：
@@ -11,7 +11,7 @@
 
 set -euo pipefail
 
-BASE="${1:-http://localhost:8088}"
+BASE="${1:-http://localhost:${BACKEND_PORT:-6667}}"
 TOKEN="${2:-Bearer please-set-your-jwt-token}"
 URL="$BASE/api/intelligence/multi-agent-graph/run"
 

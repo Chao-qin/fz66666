@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-BASE="${1:-http://localhost:8088}"
+BASE="${1:-http://localhost:${BACKEND_PORT:-6667}}"
 USERNAME="${SMOKE_USER:-admin}"
 PASSWORD="${SMOKE_PASS:-admin123}"
 

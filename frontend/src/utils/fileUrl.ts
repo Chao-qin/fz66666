@@ -8,13 +8,20 @@
  * 需要在 URL 上附加 ?token=xxx 让后端 TokenAuthFilter 识别身份。
  */
 
-const isViteDevServerRequest = (): boolean => {
+declare const __BACKEND_PORT__: string;
+
+// 开发环境判断改为 Vite 的 DEV 标记，不再依赖端口号 5173
+// （端口统一由仓库根目录 .env 的 FRONTEND_PORT 控制）
+const isDevMode = (): boolean => {
   try {
-    return window.location.port === '5173';
+    const env = (import.meta as unknown as { env?: { DEV?: boolean } }).env;
+    return Boolean(env?.DEV);
   } catch {
     return false;
   }
 };
+
+const backendPort = (): string => (typeof __BACKEND_PORT__ === 'string' ? __BACKEND_PORT__ : '6667');
 
 let _cachedToken: string | null = null;
 let _tokenCacheTs = 0;
@@ -112,15 +119,16 @@ export function getFullAuthedFileUrl(fileUrl: string | undefined | null): string
 
   // 以 /api/ 开头的优先走当前站点代理
   const authedUrl = getAuthedFileUrl(url);
-  if (isViteDevServerRequest()) {
+  if (isDevMode()) {
     return authedUrl;
   }
 
-  // 只有内网 IP（192.168.x.x / 10.x.x.x / 172.16-31.x.x）才需要直连后端 8088
+  // 只有内网 IP（192.168.x.x / 10.x.x.x / 172.16-31.x.x）才需要直连后端
+  // 后端端口来自仓库根目录 .env 的 BACKEND_PORT（构建时注入 __BACKEND_PORT__）
   // 云托管公网域名和 localhost 均通过 nginx/Vite proxy 转发，使用相对路径即可
   const isPrivateIp = /^(192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(window.location.hostname);
   if (isPrivateIp) {
-    return `${window.location.protocol}//${window.location.hostname}:8088${authedUrl}`;
+    return `${window.location.protocol}//${window.location.hostname}:${backendPort()}${authedUrl}`;
   }
 
   return authedUrl;

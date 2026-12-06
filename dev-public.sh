@@ -4,33 +4,8 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "$0")" && pwd)"
 RUN_DIR="$ROOT_DIR/.run"
 
-ENV_FILE="$RUN_DIR/backend.env"
-
-# ⭐ 如果环境变量文件不存在，自动创建
-if [[ ! -f "$ENV_FILE" ]]; then
-  echo "📝 创建环境变量文件: $ENV_FILE"
-  mkdir -p "$RUN_DIR"
-  cat > "$ENV_FILE" << 'EOF'
-# 开发环境配置 (自动生成)
-APP_AUTH_JWT_SECRET=ThisIsA_LocalJwtSecret_OnlyForDev_0123456789
-SPRING_DATASOURCE_URL=jdbc:mysql://localhost:3308/fashion_supplychain
-SPRING_DATASOURCE_USERNAME=root
-SPRING_DATASOURCE_PASSWORD=changeme
-WECHAT_MINI_PROGRAM_MOCK_ENABLED=true
-FLYWAY_ENABLED=true
-EOF
-  echo "✅ 环境变量文件已创建"
-else
-  echo "📋 使用现有环境变量: $ENV_FILE"
-fi
-
-# 加载环境变量
-if [[ -f "$ENV_FILE" ]]; then
-  set -a
-  . "$ENV_FILE"
-  set +a
-  echo "✅ 环境变量已加载"
-fi
+# ⭐ 本地开发唯一配置源：仓库根目录 .env（与 Compose / Vite / 其他本地脚本共用）
+. "$ROOT_DIR/scripts/load-dev-env.sh"
 
 mkdir -p "$RUN_DIR"
 
@@ -125,11 +100,11 @@ else
 fi
 
 echo "[1/3] 启动后端 (Spring Boot) ..."
-# 固定 Java 17（Lombok 不兼容 Java 25）
+# 固定 Java 21（Lombok 不兼容 Java 25）
 export JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home
 export PATH="$JAVA_HOME/bin:/opt/homebrew/bin:$PATH"
-if is_listening 8088; then
-  echo "- 后端 8088 已在运行，跳过启动"
+if is_listening "$BACKEND_PORT"; then
+  echo "- 后端 ${BACKEND_PORT} 已在运行，跳过启动"
   BACKEND_PID=""
 else
   if [[ "$MYSQL_READY" -eq 1 ]]; then
@@ -141,13 +116,12 @@ else
 fi
 
 echo "[2/3] 启动前端 (Vite) ..."
-if is_listening 5173; then
-  echo "- 前端 5173 已在运行，跳过启动"
+if is_listening "$FRONTEND_PORT"; then
+  echo "- 前端 ${FRONTEND_PORT} 已在运行，跳过启动"
 else
   # ⚠️ 【禁止修改】--host 0.0.0.0 为内网访问固定配置
-  # 配合 vite.config.ts 中 hmr.host='192.168.2.215' 使用
-  # 访问地址: http://192.168.2.215:5173/
-  (cd "$ROOT_DIR/frontend" && npm run dev -- --host 0.0.0.0 --port 5173) >"$FRONTEND_LOG" 2>&1 &
+  # 端口来自 .env 的 FRONTEND_PORT
+  (cd "$ROOT_DIR/frontend" && npm run dev -- --host 0.0.0.0 --port "$FRONTEND_PORT") >"$FRONTEND_LOG" 2>&1 &
   FRONTEND_PID=$!
 fi
 
@@ -158,14 +132,14 @@ if [[ -z "$LAN_IP" ]]; then
 fi
 
 echo "本机/LAN 访问："
-echo "- 前端：http://${LAN_IP:-127.0.0.1}:5173"
-echo "- 后端：http://${LAN_IP:-127.0.0.1}:8088"
+echo "- 前端：http://${LAN_IP:-127.0.0.1}:${FRONTEND_PORT}"
+echo "- 后端：http://${LAN_IP:-127.0.0.1}:${BACKEND_PORT}"
 
 echo "等待服务就绪..."
 FRONTEND_READY=0
 BACKEND_READY=0
 
-if wait_http "http://127.0.0.1:5173/" 120; then
+if wait_http "http://127.0.0.1:${FRONTEND_PORT}/" 120; then
   FRONTEND_READY=1
   echo "- 前端就绪"
 else
@@ -175,7 +149,7 @@ else
   exit 1
 fi
 
-if wait_http "http://127.0.0.1:8088/" 240; then
+if wait_http "http://127.0.0.1:${BACKEND_PORT}/" 240; then
   BACKEND_READY=1
   echo "- 后端就绪"
 else
@@ -193,11 +167,11 @@ if command -v cloudflared >/dev/null 2>&1; then
   : >"$TUNNEL_API_LOG"
 
   # --protocol http2：本机网络封禁 UDP/QUIC(7844 端口)，不强制回退则隧道一直重连失败(530)
-  (cloudflared tunnel --no-autoupdate --protocol http2 --url http://127.0.0.1:5173 2>&1 | tee -a "$TUNNEL_WEB_LOG") &
+  (cloudflared tunnel --no-autoupdate --protocol http2 --url "http://127.0.0.1:${FRONTEND_PORT}" 2>&1 | tee -a "$TUNNEL_WEB_LOG") &
   TUNNEL_WEB_PID=$!
 
   if [[ "$BACKEND_READY" -eq 1 ]]; then
-    (cloudflared tunnel --no-autoupdate --protocol http2 --url http://127.0.0.1:8088 2>&1 | tee -a "$TUNNEL_API_LOG") &
+    (cloudflared tunnel --no-autoupdate --protocol http2 --url "http://127.0.0.1:${BACKEND_PORT}" 2>&1 | tee -a "$TUNNEL_API_LOG") &
     TUNNEL_API_PID=$!
   fi
 

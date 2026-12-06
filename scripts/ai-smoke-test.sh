@@ -2,7 +2,7 @@
 # D-762：小云部署后冒烟测试——每次 AI 相关发版后跑一遍，不通过不算部署完成。
 # 用法 A（服务器内网直测，推荐）：
 #   服务器上铸临时 JWT（uid/tenantId 用真实租户管理员）后：
-#   SMOKE_TOKEN=<token> BASE_URL=http://172.18.0.x:8088 /tmp/ai-smoke-test.sh
+#   SMOKE_TOKEN=<token> BASE_URL=http://172.18.0.x:6667 /tmp/ai-smoke-test.sh
 #   铸币要点：hutool JWT 的 iat/exp 数值必须用【秒】（毫秒会被判失效）；HS256，密钥=容器 env APP_AUTH_JWT_SECRET
 # 用法 B（外网+账号密码）：./scripts/ai-smoke-test.sh [BASE_URL] [用户名] [密码]
 # 断言口径：回答非空 && 不含已知故障文案（无法给出回答/次数已消耗/超出单次预算/推理不可用）&& 预期关键词。

@@ -7,7 +7,7 @@
 # 不使用 set -e，避免提前退出
 # set -e
 
-API="http://localhost:8088"
+API="http://localhost:${BACKEND_PORT:-6667}"
 RED='\033[0;31m'
 GREEN='\033[0;32m'
 YELLOW='\033[1;33m'

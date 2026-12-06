@@ -4,8 +4,8 @@
 
 set -e
 
-BASE_URL="http://localhost:8088/api"
-FRONTEND_URL="http://localhost:5173"
+BASE_URL="http://localhost:${BACKEND_PORT:-6667}/api"
+FRONTEND_URL="http://localhost:${FRONTEND_PORT:-6666}"
 
 # 颜色代码
 GREEN='\033[0;32m'

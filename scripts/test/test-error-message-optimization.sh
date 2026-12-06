@@ -3,7 +3,7 @@
 # 错误提示优化验证脚本
 # 测试质检/入库流程的友好提示
 
-API_BASE="http://localhost:8088/api"
+API_BASE="http://localhost:${BACKEND_PORT:-6667}/api"
 TOKEN=""
 
 echo "=================="

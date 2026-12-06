@@ -1,5 +1,9 @@
 import { defineConfig, devices } from '@playwright/test';
 
+// 前端端口来自仓库根目录 .env（FRONTEND_PORT），默认 6666
+const frontendPort = process.env.FRONTEND_PORT || process.env.VITE_DEV_PORT || '6666';
+const frontendUrl = process.env.E2E_BASE_URL || `http://localhost:${frontendPort}`;
+
 export default defineConfig({
   testDir: './e2e',
   fullyParallel: false,
@@ -11,7 +15,7 @@ export default defineConfig({
   expect: { timeout: 10000 },
 
   use: {
-    baseURL: process.env.E2E_BASE_URL || 'http://localhost:5173',
+    baseURL: frontendUrl,
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
@@ -27,7 +31,7 @@ export default defineConfig({
   webServer: process.env.CI
     ? {
         command: 'npm run dev',
-        url: 'http://localhost:5173',
+        url: frontendUrl,
         reuseExistingServer: !process.env.CI,
         timeout: 60000,
       }

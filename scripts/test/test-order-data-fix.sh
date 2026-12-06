@@ -24,8 +24,8 @@ echo -e "${BLUE}步骤1：检查服务状态${NC}"
 echo "----------------------------------------"
 
 # 检查后端
-if curl -s http://localhost:8088/actuator/health > /dev/null 2>&1; then
-    echo -e "${GREEN}✓${NC} 后端服务运行中 (http://localhost:8088)"
+if curl -s http://localhost:${BACKEND_PORT:-6667}/actuator/health > /dev/null 2>&1; then
+    echo -e "${GREEN}✓${NC} 后端服务运行中 (http://localhost:${BACKEND_PORT:-6667})"
 else
     echo -e "${RED}✗${NC} 后端服务未运行"
     echo -e "${YELLOW}请先运行：./dev-public.sh${NC}"
@@ -33,8 +33,8 @@ else
 fi
 
 # 检查前端
-if curl -s http://localhost:5173 > /dev/null 2>&1; then
-    echo -e "${GREEN}✓${NC} 前端服务运行中 (http://localhost:5173)"
+if curl -s http://localhost:${FRONTEND_PORT:-6666} > /dev/null 2>&1; then
+    echo -e "${GREEN}✓${NC} 前端服务运行中 (http://localhost:${FRONTEND_PORT:-6666})"
 else
     echo -e "${YELLOW}⚠${NC} 前端服务可能未运行（非致命错误）"
 fi
@@ -157,7 +157,7 @@ echo ""
 echo "请按以下步骤进行手动测试："
 echo ""
 echo -e "${GREEN}测试A：完整字段测试${NC}"
-echo "  1. 访问：http://localhost:5173"
+echo "  1. 访问：http://localhost:${FRONTEND_PORT:-6666}"
 echo "  2. 进入「基础数据管理」→「下单管理」"
 echo "  3. 创建新订单，${YELLOW}填写所有字段${NC}："
 echo "     - 款式编号：选择款式"

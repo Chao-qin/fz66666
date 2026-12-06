@@ -19,11 +19,11 @@ export default defineConfig({
     port: 5174,
     proxy: {
       '/api': {
-        target: process.env.VITE_DEV_API_TARGET || 'http://localhost:8088',
+        target: process.env.VITE_DEV_API_TARGET || 'http://localhost:6667',
         changeOrigin: true,
       },
       '/ws': {
-        target: (process.env.VITE_DEV_API_TARGET || 'http://localhost:8088').replace(/^http/, 'ws'),
+        target: (process.env.VITE_DEV_API_TARGET || 'http://localhost:6667').replace(/^http/, 'ws'),
         ws: true,
         changeOrigin: true,
       },

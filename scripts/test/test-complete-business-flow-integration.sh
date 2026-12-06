@@ -17,7 +17,7 @@
 
 set -e
 
-API="http://localhost:8088"
+API="http://localhost:${BACKEND_PORT:-6667}"
 PASS=0
 FAIL=0
 SKIP=0
@@ -51,7 +51,7 @@ if [ "$HTTP_CODE" != "200" ]; then
     echo -e "${RED}后端服务未运行${NC}"
     exit 1
 fi
-log_pass "后端服务正常 (port 8088)"
+log_pass "后端服务正常 (port 6667)"
 
 # 准备租户和用户数据
 log_info "获取现有租户和用户信息..."

@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import path from 'path'
 import { fileURLToPath } from 'url'
@@ -14,11 +14,26 @@ const resolveGitCommit = () => {
   }
 }
 
-const env = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env || {}
-const buildCommit = env.VITE_BUILD_COMMIT || resolveGitCommit()
-const buildTime = env.VITE_BUILD_TIME || new Date().toISOString()
+const PROJECT_ROOT = path.resolve(__dirname, '..')
 
-export default defineConfig({
+export default defineConfig(({ mode }) => {
+  // 本地开发的唯一配置源：仓库根目录 .env（模板见 dev.env.example）。
+  // 进程环境变量优先，便于 Docker Compose / CI 临时覆盖。
+  const fileEnv = loadEnv(mode, PROJECT_ROOT, '')
+  const env = { ...fileEnv, ...(process.env as Record<string, string | undefined>) }
+
+  const buildCommit = env.VITE_BUILD_COMMIT || resolveGitCommit()
+  const buildTime = env.VITE_BUILD_TIME || new Date().toISOString()
+
+  // 端口与后端代理目标统一来自 .env：FRONTEND_PORT / BACKEND_PORT
+  const devServerPort = Number(env.VITE_DEV_PORT || env.FRONTEND_PORT || 6666)
+  const devHmrPort = Number(env.VITE_DEV_HMR_PORT || devServerPort)
+  const backendPort = String(env.BACKEND_PORT || 6667)
+  const devProxyTarget = env.VITE_DEV_PROXY_TARGET || `http://localhost:${backendPort}`
+  // Docker Desktop / 虚拟机共享目录下文件事件可能丢失，可开启轮询
+  const devWatchUsePolling = env.CHOKIDAR_USEPOLLING === 'true'
+
+  return {
   esbuild: {
     drop: ['debugger'],
     pure: ['console.log'],
@@ -26,7 +41,11 @@ export default defineConfig({
   define: {
     __BUILD_COMMIT__: JSON.stringify(buildCommit),
     __BUILD_TIME__: JSON.stringify(buildTime),
+    // 业务代码（fileUrl / webhook 地址）需要后端端口，避免再写字面量
+    __BACKEND_PORT__: JSON.stringify(backendPort),
   },
+  // 让 Vite 从仓库根目录加载 .env（与 Compose / dev-public.sh 共用同一份配置）
+  envDir: PROJECT_ROOT,
   plugins: [react()],
   resolve: {
     alias: {
@@ -102,8 +121,11 @@ export default defineConfig({
     // 自动适配本地开发与云端容器环境
     // ================================================
     host: '0.0.0.0',  // 监听所有网络接口
-    port: 5173,       // 开发端口
+    port: devServerPort,  // 开发端口（VITE_DEV_PORT 可覆盖）
     strictPort: false,
+    watch: {
+      usePolling: devWatchUsePolling,
+    },
     headers: {
       // CSP: unsafe-eval 供 ECharts v6 / Three.js (new Function) 使用
       // unsafe-inline 供 Ant Design 内联样式使用
@@ -114,17 +136,17 @@ export default defineConfig({
     // 注意：不要设置 host 字段，否则 Vite 会把 WebSocket 地址硬编码为固定 IP，
     // 导致内网 IP 访问时动态模块 import() 收到 text/html 而非 JS 文件
     hmr: {
-      port: 5173,
+      port: devHmrPort,
     },
 
     proxy: {
       '/api': {
-        target: 'http://localhost:8088',
+        target: devProxyTarget,
         changeOrigin: true,
         rewrite: (path) => path
       },
       '/ws': {
-        target: 'http://localhost:8088',
+        target: devProxyTarget,
         changeOrigin: true,
         ws: true,
       }
@@ -136,5 +158,6 @@ export default defineConfig({
       Pragma: 'no-cache',
       Expires: '0'
     }
+  }
   }
 })

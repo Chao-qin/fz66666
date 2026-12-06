@@ -2,12 +2,15 @@
 
 # 系统状态快速检查脚本
 
+ROOT_DIR="$(cd "$(dirname "$0")" && pwd)"
+. "$ROOT_DIR/scripts/load-dev-env.sh"
+
 echo "=========================================="
 echo "🔍 系统状态快速检查"
 echo "=========================================="
 echo ""
 
-DB_CMD="docker exec fashion-mysql-simple mysql -uroot -pchangeme fashion_supplychain --default-character-set=utf8mb4 -e"
+DB_CMD="docker exec fashion-mysql-dev mysql -uroot -p${MYSQL_ROOT_PASSWORD} ${MYSQL_DATABASE} --default-character-set=utf8mb4 -e"
 
 # 1. 订单统计
 echo "📦 1. 订单统计"
@@ -91,19 +94,19 @@ echo ""
 
 # 7. 系统健康状态
 echo "🏥 7. 系统服务状态"
-if curl -s http://localhost:8088/actuator/health > /dev/null 2>&1; then
-  echo "✅ 后端服务: 运行正常 (http://localhost:8088)"
+if curl -s http://localhost:${BACKEND_PORT:-6667}/actuator/health > /dev/null 2>&1; then
+  echo "✅ 后端服务: 运行正常 (http://localhost:${BACKEND_PORT:-6667})"
 else
   echo "❌ 后端服务: 未运行"
 fi
 
-if lsof -i :5173 > /dev/null 2>&1; then
-  echo "✅ 前端服务: 运行正常 (http://localhost:5173)"
+if lsof -i :"${FRONTEND_PORT}" > /dev/null 2>&1; then
+  echo "✅ 前端服务: 运行正常 (http://localhost:${FRONTEND_PORT:-6666})"
 else
   echo "❌ 前端服务: 未运行"
 fi
 
-if docker ps | grep fashion-mysql-simple > /dev/null 2>&1; then
+if docker ps | grep fashion-mysql-dev > /dev/null 2>&1; then
   echo "✅ 数据库: 运行正常"
 else
   echo "❌ 数据库: 未运行"

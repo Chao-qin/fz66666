@@ -22,7 +22,7 @@ read -p "请输入JWT token（按Enter跳过手动测试）: " TOKEN
 
 if [ -n "$TOKEN" ]; then
   echo -e "${GREEN}✅ Token已设置${NC}"
-  BASE_URL="http://192.168.1.17:8088"
+  BASE_URL="http://192.168.1.17:${BACKEND_PORT:-6667}"
 
   echo ""
   echo -e "${YELLOW}步骤2：测试样衣库存API${NC}"
@@ -99,7 +99,7 @@ echo "  - 检查是否成功加载SKU列表"
 echo ""
 
 echo "💻 PC端："
-echo "1. 打开浏览器访问 http://localhost:5173"
+echo "1. 打开浏览器访问 http://localhost:${FRONTEND_PORT:-6666}"
 echo "2. 登录后打开浏览器开发者工具 (F12)"
 echo "3. 切换到 Network 面板"
 echo ""

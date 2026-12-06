@@ -8,30 +8,43 @@
 
 ## 🚀 快速启动
 
-**必须使用脚本启动**（否则缺少环境变量导致 403 错误）
+### 方式一：本地脚本启动（推荐日常开发）
 
 ```bash
+cp dev.env.example .env   # 首次启动；端口/数据库/密钥都在这里
 ./dev-public.sh
 ```
 
-该脚本自动完成：启动 MySQL（端口 3308）→ 加载环境变量 → 启动后端（8088）→ 启动前端（5173）
+脚本会自动：加载根目录 `.env` → 启动 MySQL（3308）→ 启动后端（6667）→ 启动前端（6666）。
 
 **访问地址**：
 
-- PC 后台：http://localhost:5173
-- 后端 API：http://localhost:8088
+- PC 后台：http://localhost:6666
+- 后端 API：http://localhost:6667
 - 小程序：微信开发者工具打开 `miniprogram/` 目录
-- H5：http://localhost:5173/h5
+- H5：http://localhost:6666/h5
 
-**首次启动**，先创建 `.run/backend.env`（参考注释填写）：
+**改端口/密码/密钥**：只改根目录 `.env` 的 `FRONTEND_PORT`、`BACKEND_PORT`、`MYSQL_*`、`APP_AUTH_JWT_SECRET` 等。
 
+> 兼容旧版：若存在 `.run/backend.env`，其中变量会覆盖 `.env` 的同名项。
+
+### 方式二：Docker 一键启动（MySQL + Redis + Qdrant + 前后端）
+
+无需本机安装 MySQL/Redis/JDK，全部由容器提供：
+
+```bash
+cp dev.env.example .env
+docker compose -f docker-compose.dev.yml up -d --build
 ```
-SPRING_DATASOURCE_URL=jdbc:mysql://127.0.0.1:3308/fashion_supplychain
-SPRING_DATASOURCE_USERNAME=root
-SPRING_DATASOURCE_PASSWORD=changeme
-APP_AUTH_JWT_SECRET=ThisIsA_LocalJwtSecret_OnlyForDev_0123456789
-WECHAT_MINI_PROGRAM_MOCK_ENABLED=true
-```
+
+- 前端：http://localhost:6666　后端：http://localhost:6667（端口来自 `.env`）
+- 首次启动会自动建表并创建管理员 `admin / admin123`
+- 前端源码挂载进容器，保留 Vite HMR；后端改代码后执行
+  `docker compose -f docker-compose.dev.yml restart backend`
+- **端口/密码/密钥只改根目录 `.env`**：Compose、Vite、`dev-public.sh` 共用这一份
+
+> 首次启动需下载 Maven/npm 依赖并执行全量 Flyway 迁移，耗时较久；
+> 若 Docker 共享目录下 HMR 不生效，在 `.env` 中设置 `CHOKIDAR_USEPOLLING=true`。
 
 ---
 

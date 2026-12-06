@@ -4,7 +4,7 @@
 # 验证两个租户之间的数据完全隔离
 # ================================================================
 
-BASE_URL="http://localhost:8088"
+BASE_URL="http://localhost:${BACKEND_PORT:-6667}"
 PASS=0
 FAIL=0
 WARN=0
