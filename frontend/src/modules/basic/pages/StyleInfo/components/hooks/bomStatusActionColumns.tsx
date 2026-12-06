@@ -14,8 +14,9 @@ import { getStockStatusConfig, type BomColumnsContext } from './bomColumnsHelper
 const StockStatusCell: React.FC<{
   record: StyleBom;
   onApplyPickup?: (record: StyleBom) => void;
+  onGoPurchase?: (record: StyleBom) => void;
   disabled: boolean;
-}> = ({ record, onApplyPickup, disabled }) => {
+}> = ({ record, onApplyPickup, onGoPurchase, disabled }) => {
   const status = record.stockStatus;
   if (!status) {
     return <Tag color="default">未检查</Tag>;
@@ -44,11 +45,43 @@ const StockStatusCell: React.FC<{
     );
   }
 
+  // D-926：在途提醒。库存不够但有在途时，要明确告诉人「已经在路上了」，
+  // 否则只会看到一个红/橙色标签，误以为必须马上下单。
+  const inTransit = Number(record.inTransitQty || 0);
+  const eta = String(record.inTransitEta || '');
+  const inTransitText = inTransit > 0
+    ? `在途 ${inTransit}${record.unit || ''}${eta ? ` · 预计 ${eta}` : ''}`
+    : '';
+
+  // D-922：库存不足/无库存时给「去采购」出口。
+  // D-926：但如果「需采购」已被在途覆盖（requiredPurchase = 0），就不再引导下单。
+  const stillNeedPurchase = (record.requiredPurchase == null || Number(record.requiredPurchase) > 0);
+  const needPurchase = (status === 'insufficient' || status === 'none')
+    && !!onGoPurchase && !disabled && stillNeedPurchase;
+
   return (
     <Space direction="vertical" size={2} style={{ lineHeight: 1.4 }}>
       <Tag color={config.color} style={{ margin: 0 }}>{config.text}</Tag>
       {stockText && (
         <span className="u-fs-12px" style={{ color: 'var(--color-text-secondary)' }}>{stockText}</span>
+      )}
+      {inTransitText && (
+        <Tooltip title="该款式的样衣采购已下单、尚未到货，到货后即可领取">
+          <span className="u-fs-12px u-fw-500" style={{ color: 'var(--color-primary)' }}>{inTransitText}</span>
+        </Tooltip>
+      )}
+      {needPurchase && (
+        <Tooltip title="跳转到该款式的样衣采购，先采购入库再来领取">
+          <Button
+            type="link"
+            size="small"
+            danger={status === 'none'}
+            style={{ padding: 0, height: 'auto', fontSize: '13px', fontWeight: 500 }}
+            onClick={() => onGoPurchase!(record)}
+          >
+            去采购
+          </Button>
+        </Tooltip>
       )}
     </Space>
   );
@@ -70,6 +103,7 @@ export const buildStatusActionColumns = (ctx: BomColumnsContext) => {
     cancel,
     edit,
     onApplyPickup,
+    onGoPurchase,
     modal,
   } = ctx;
 
@@ -82,7 +116,7 @@ export const buildStatusActionColumns = (ctx: BomColumnsContext) => {
       dataIndex: 'stockStatus',
       width: 130,
       render: (_: unknown, record: StyleBom) => (
-        <StockStatusCell record={record} onApplyPickup={onApplyPickup} disabled={pickupDisabled} />
+        <StockStatusCell record={record} onApplyPickup={onApplyPickup} onGoPurchase={onGoPurchase} disabled={pickupDisabled} />
       ),
     },
     {

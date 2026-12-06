@@ -1,5 +1,5 @@
 import React from 'react';
-import { Tag, Select, Input, InputNumber } from 'antd';
+import { Tag, Select, Input, InputNumber, Tooltip } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import RowActions from '@/components/common/RowActions';
 import MaterialTypeTag from '@/components/common/MaterialTypeTag';
@@ -251,6 +251,32 @@ export function buildViewColumns(deps: ViewColumnsDeps): ColumnsType<MaterialPur
     { title: '单价', dataIndex: 'unitPrice', key: 'unitPrice', width: colWidth || 90, align: 'right' as const, render: (v: number) => Number.isFinite(Number(v)) ? formatMoney(v) : '-' },
     { title: '采购数量', dataIndex: 'purchaseQuantity', key: 'purchaseQuantity', width: colWidth || 100, align: 'right' as const, render: (v: number, r: MaterialPurchase) => formatMaterialQuantityWithUnit(v, r.unit) },
     { title: '到货数量', dataIndex: 'arrivedQuantity', key: 'arrivedQuantity', width: colWidth || 100, align: 'right' as const, render: (v: number, r: MaterialPurchase) => formatMaterialQuantityWithUnit(v, r.unit) },
+    {
+      // D-923：在途 = 已下单未到货。已取消/已完成的行不算在途。
+      title: '在途', key: 'inTransit', width: colWidth || 90, align: 'right' as const,
+      render: (_: unknown, r: MaterialPurchase) => {
+        const status = String(r.status || '').toLowerCase();
+        if (['cancelled', 'canceled', 'completed', 'pending'].includes(status)) {
+          return <span style={{ color: 'var(--color-text-quaternary)' }}>-</span>;
+        }
+        // D-925：实物到货口径 = max(到货量, 已领用量)。仓库路径只累加 usedQuantity，
+        // 只减 arrived 会把已领走的部分继续算成在途（采购 100 已领 100 仍显示在途 100）。
+        const actualArrived = Math.max(Number(r.arrivedQuantity || 0), Number(r.usedQuantity || 0));
+        const inTransit = Math.max(0, Number(r.purchaseQuantity || 0) - actualArrived);
+        if (inTransit <= 0) return <span style={{ color: 'var(--color-text-quaternary)' }}>0</span>;
+        // D-926：带上预计到货日，方便判断「等不等得到」
+        const eta = r.expectedArrivalDate || r.expectedShipDate || '';
+        const etaText = eta ? String(eta).slice(0, 10) : '';
+        return (
+          <Tooltip title={etaText ? `已下单未到货，预计 ${etaText} 到货` : '已下单未到货的数量'}>
+            <span style={{ lineHeight: 1.3, display: 'inline-block' }}>
+              <span className="u-fw-600" style={{ color: 'var(--color-primary)' }}>{formatMaterialQuantityWithUnit(inTransit, r.unit)}</span>
+              {etaText && <span className="u-fs-12px" style={{ display: 'block', color: 'var(--color-text-tertiary)' }}>预计 {etaText}</span>}
+            </span>
+          </Tooltip>
+        );
+      },
+    },
     {
       // D-414：金额按「实际到货数量 × 单价」——此前按采购数量算，
       // 到货 255.5 米却只算 255 米，与对账/付款口径对不上。
