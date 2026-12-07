@@ -6,7 +6,7 @@ echo "════════════════════════�
 echo ""
 
 # 测试目标
-TARGET="http://localhost:${BACKEND_PORT:-6667}/api/production/notice/unread-count"
+TARGET="http://localhost:${BACKEND_PORT:-8667}/api/production/notice/unread-count"
 
 # 场景 1: 100 并发
 echo "🔷 场景 1: 100 VU × 30秒"

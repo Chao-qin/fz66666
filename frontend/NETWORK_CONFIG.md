@@ -1,5 +1,9 @@
 # 内网访问配置说明
 
+> 当前以仓库根目录 `.env` 与 `vite.config.ts` 为准：
+> 前端端口 `8666`、监听 `host: '::'`（双栈），后端 `8667`。
+> 6666/6667 属于 Chrome/Firefox 禁止端口（ERR_UNSAFE_PORT），不要再用。
+
 ## ⚠️ 固定配置 - 禁止修改
 
 本项目的内网访问配置是**经过测试验证的固定配置**，修改会导致系统异常。
@@ -13,7 +17,7 @@
 
 ```typescript
 server: {
-  host: '0.0.0.0',           // 【固定】监听所有网络接口
+  host: '::',                // 【固定】双栈：同时监听 IPv4/IPv6
   port: 5173,                // 【固定】开发端口
   hmr: {
     protocol: 'ws',
@@ -34,7 +38,7 @@ server: {
 **文件**：`../dev-public.sh` (第 123 行)
 
 ```bash
-npm run dev -- --host 0.0.0.0 --port 5173
+npm run dev -- --host :: --port 8666
 ```
 
 ---

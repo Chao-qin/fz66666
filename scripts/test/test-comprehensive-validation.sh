@@ -5,7 +5,7 @@
 
 set -e
 
-API_BASE="http://localhost:${BACKEND_PORT:-6667}"
+API_BASE="http://localhost:${BACKEND_PORT:-8667}"
 DB_HOST="127.0.0.1"
 DB_PORT="3308"
 DB_USER="root"

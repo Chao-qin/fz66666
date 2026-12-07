@@ -13,7 +13,7 @@
 
 # 注意：本脚本不使用 set -e 以确保测试能够完整执行
 
-BASE_URL="${BASE_URL:-http://localhost:${BACKEND_PORT:-6667}}"
+BASE_URL="${BASE_URL:-http://localhost:${BACKEND_PORT:-8667}}"
 TIMESTAMP=$(date +%Y%m%d%H%M%S)
 TEST_PREFIX="GATE-${TIMESTAMP}"
 

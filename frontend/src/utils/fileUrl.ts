@@ -21,7 +21,7 @@ const isDevMode = (): boolean => {
   }
 };
 
-const backendPort = (): string => (typeof __BACKEND_PORT__ === 'string' ? __BACKEND_PORT__ : '6667');
+const backendPort = (): string => (typeof __BACKEND_PORT__ === 'string' ? __BACKEND_PORT__ : '8667');
 
 let _cachedToken: string | null = null;
 let _tokenCacheTs = 0;

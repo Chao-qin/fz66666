@@ -119,9 +119,9 @@ echo "[2/3] 启动前端 (Vite) ..."
 if is_listening "$FRONTEND_PORT"; then
   echo "- 前端 ${FRONTEND_PORT} 已在运行，跳过启动"
 else
-  # ⚠️ 【禁止修改】--host 0.0.0.0 为内网访问固定配置
-  # 端口来自 .env 的 FRONTEND_PORT
-  (cd "$ROOT_DIR/frontend" && npm run dev -- --host 0.0.0.0 --port "$FRONTEND_PORT") >"$FRONTEND_LOG" 2>&1 &
+  # --host :: 为双栈绑定：同时接受 IPv4/IPv6（macOS localhost 优先解析 ::1），
+  # 内网 IP 访问不受影响；端口来自 .env 的 FRONTEND_PORT
+  (cd "$ROOT_DIR/frontend" && npm run dev -- --host :: --port "$FRONTEND_PORT") >"$FRONTEND_LOG" 2>&1 &
   FRONTEND_PID=$!
 fi
 

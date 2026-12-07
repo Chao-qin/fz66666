@@ -531,15 +531,15 @@ cd frontend && npm run dev
 - **内网 IP**：`192.168.2.215`（本机固定，见 `vite.config.ts` line 63）
 - **访问地址**：`http://192.168.2.215:5173/`
 - **配置文件**：`frontend/vite.config.ts`
-  - `server.host: '0.0.0.0'`（监听所有网络接口）
+  - `server.host: '::'`（双栈：同时监听 IPv4/IPv6）
   - `server.hmr.host: '192.168.2.215'`（HMR 固定内网 IP）
   - `server.port: 5173`（开发端口）
-- **启动脚本**：`dev-public.sh` 使用 `--host 0.0.0.0` 参数
+- **启动脚本**：`dev-public.sh` 使用 `--host ::` 参数（双栈）
 
 **为什么不能修改**：
 
 - ❌ 修改 `hmr.host` 会导致动态模块导入失败
-- ❌ 修改 `host` 会导致内网无法访问
+- ❌ 改回 `host: '0.0.0.0'` 会导致 macOS 的 localhost(::1) 无法访问；`'::'` 双栈不影响内网 IP
 - ❌ 修改端口会导致代理配置失效
 - ✅ 此配置已测试验证，支持 localhost 和内网同时访问
 
@@ -548,7 +548,7 @@ cd frontend && npm run dev
 ```bash
 # 如果遇到 "Failed to fetch dynamically imported module" 错误
 # 1. 检查 vite.config.ts 中 hmr.host 是否为 192.168.2.215
-# 2. 检查 dev-public.sh 启动命令是否包含 --host 0.0.0.0
+# 2. 检查 dev-public.sh 启动命令是否包含 --host ::
 # 3. 重启开发服务器：killall node && ./dev-public.sh
 ```
 
@@ -1198,7 +1198,7 @@ SKU = styleNo + color + size
 ## ⚠️ 常见陷阱与注意事项
 
 1. 【P0铁律】扫码/工序/质检/入库/PC端/小程序端等业务链路，禁止只改一端，必须全链路校验上下游数据一致性与工序依赖，否则极易导致业务断链、数据不一致、生产/质检/入库异常。
-2. **【禁止】修改内网配置**：`vite.config.ts` 中 `hmr.host='192.168.2.215'` 和 `dev-public.sh` 中 `--host 0.0.0.0` 是固定配置，修改会导致动态模块导入失败和 API 代理异常
+2. **【禁止】修改内网配置**：`vite.config.ts` 中 `hmr.host='192.168.2.215'` 和 `dev-public.sh` 中 `--host ::` 是固定配置，修改会导致动态模块导入失败和 API 代理异常
 3. **403 错误**：未使用 `./dev-public.sh` 启动，缺少 `.run/backend.env` 环境变量
 4. **数据库连接失败**：检查端口是否为 3308（非标准 3306），容器名 `fashion-mysql-simple`
 5. **使用废弃 API**：检查 `@Deprecated` 标记，所有新代码必须使用 `POST /list` 和 `stage-action` 模式
@@ -1512,9 +1512,9 @@ mvn clean test -Dtest="QualityScanExecutorTest,WarehouseScanExecutorTest,Product
 **原因**：Vite HMR（热模块替换）需要固定主机地址才能正常工作
 
 - ✅ **固定配置**：`vite.config.ts` 中 `hmr.host='192.168.2.215'`
-- ✅ **启动命令**：`dev-public.sh` 中 `--host 0.0.0.0`
+- ✅ **启动命令**：`dev-public.sh` 中 `--host ::`（双栈）
 - ❌ **禁止修改**：修改 HMR host 会导致动态模块导入失败（React Router lazy loading）
-- ❌ **禁止修改**：修改监听 host 会导致内网无法访问
+- ❌ **禁止修改**：改回 `host: '0.0.0.0'` 会导致 macOS localhost(::1) 无法访问
 - **访问方式**：
   - 本地：`http://localhost:5173/`（API 代理生效）
   - 内网：`http://192.168.2.215:5173/`（支持团队协作）
@@ -2235,7 +2235,7 @@ Flyway版本序号：V20260226b（接 V20260226__add_notify_config.sql 之后）
 修复方案（如内网出现上述错误）：
   在 vite.config.ts 的 server 块中恢复：
     hmr: { host: '192.168.2.248', port: 5173 }
-  并在 server 块保留：host: '0.0.0.0'
+  并在 server 块保留：host: '::'（双栈）
 ```
 
 ***

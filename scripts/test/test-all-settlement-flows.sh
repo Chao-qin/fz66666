@@ -9,7 +9,7 @@
 # 3. 状态验证（不允许跳级、不允许回退）
 # ==============================================
 
-BASE_URL="http://localhost:${BACKEND_PORT:-6667}"
+BASE_URL="http://localhost:${BACKEND_PORT:-8667}"
 TIMESTAMP=$(date +%Y%m%d%H%M%S)
 
 echo "============================================="

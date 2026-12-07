@@ -6,7 +6,7 @@
   "packageManager": "npm@11.7.0",
   "scripts": {
     "dev": "NODE_OPTIONS=--experimental-global-webcrypto vite",
-    "dev:host": "NODE_OPTIONS=--experimental-global-webcrypto vite --host 0.0.0.0",
+    "dev:host": "NODE_OPTIONS=--experimental-global-webcrypto vite --host ::",
     "dev:all": "concurrently -k -n backend,frontend -c blue,green \"bash -lc 'cd .. && . scripts/load-dev-env.sh && cd backend && mvn -q spring-boot:run'\" \"npm run dev:host\"",
     "build": "NODE_OPTIONS=--experimental-global-webcrypto vite build",
     "build:strict": "NODE_OPTIONS=--experimental-global-webcrypto tsc && NODE_OPTIONS=--experimental-global-webcrypto vite build",

@@ -56,7 +56,7 @@ echo ""
 
 # 1.1 检查后端服务
 test_case "后端服务健康检查"
-HEALTH_STATUS=$(curl -s http://localhost:${BACKEND_PORT:-6667}/actuator/health 2>/dev/null | python3 -c "import sys,json; print(json.load(sys.stdin).get('status','DOWN'))" 2>/dev/null || echo "DOWN")
+HEALTH_STATUS=$(curl -s http://localhost:${BACKEND_PORT:-8667}/actuator/health 2>/dev/null | python3 -c "import sys,json; print(json.load(sys.stdin).get('status','DOWN'))" 2>/dev/null || echo "DOWN")
 if [ "$HEALTH_STATUS" = "UP" ]; then
     log_success "后端服务运行正常 (状态: UP)"
 else
@@ -131,7 +131,7 @@ if [ -f /tmp/zhangcz_token2.txt ]; then
     log_success "使用已有Token (Token长度: ${#TOKEN}字符)"
 else
     # 如果token不存在，尝试登录
-    LOGIN_RESPONSE=$(curl -s -X POST http://localhost:${BACKEND_PORT:-6667}/api/system/user/login \
+    LOGIN_RESPONSE=$(curl -s -X POST http://localhost:${BACKEND_PORT:-8667}/api/system/user/login \
         -H "Content-Type: application/json" \
         -d '{"username":"test_worker","password":"123456"}' 2>/dev/null)
 
@@ -148,7 +148,7 @@ fi
 
 # 2.2 测试Token有效性
 test_case "Token验证测试"
-USER_INFO=$(curl -s http://localhost:${BACKEND_PORT:-6667}/api/system/user/me \
+USER_INFO=$(curl -s http://localhost:${BACKEND_PORT:-8667}/api/system/user/me \
     -H "Authorization: Bearer $TOKEN" 2>/dev/null)
 USER_CODE=$(echo "$USER_INFO" | python3 -c "import sys,json; print(json.load(sys.stdin).get('code', 0))" 2>/dev/null || echo "0")
 
@@ -182,7 +182,7 @@ echo ""
 
 # 3.1 生产订单列表
 test_case "生产订单列表API"
-ORDER_RESPONSE=$(curl -s "http://localhost:${BACKEND_PORT:-6667}/api/production/order/list?page=1&size=10" \
+ORDER_RESPONSE=$(curl -s "http://localhost:${BACKEND_PORT:-8667}/api/production/order/list?page=1&size=10" \
     -H "Authorization: Bearer $TOKEN" 2>/dev/null)
 ORDER_CODE=$(echo "$ORDER_RESPONSE" | python3 -c "import sys,json; print(json.load(sys.stdin).get('code', 0))" 2>/dev/null || echo "0")
 ORDER_TOTAL=$(echo "$ORDER_RESPONSE" | python3 -c "import sys,json; print(json.load(sys.stdin).get('data',{}).get('total', 0))" 2>/dev/null || echo "0")
@@ -195,7 +195,7 @@ fi
 
 # 3.2 款式列表
 test_case "款式列表API"
-STYLE_RESPONSE=$(curl -s "http://localhost:${BACKEND_PORT:-6667}/api/style/info/list?page=1&size=10" \
+STYLE_RESPONSE=$(curl -s "http://localhost:${BACKEND_PORT:-8667}/api/style/info/list?page=1&size=10" \
     -H "Authorization: Bearer $TOKEN" 2>/dev/null)
 STYLE_CODE=$(echo "$STYLE_RESPONSE" | python3 -c "import sys,json; print(json.load(sys.stdin).get('code', 0))" 2>/dev/null || echo "0")
 STYLE_TOTAL=$(echo "$STYLE_RESPONSE" | python3 -c "import sys,json; print(json.load(sys.stdin).get('data',{}).get('total', 0))" 2>/dev/null || echo "0")
@@ -208,7 +208,7 @@ fi
 
 # 3.3 物料库存
 test_case "物料库存API"
-STOCK_RESPONSE=$(curl -s "http://localhost:${BACKEND_PORT:-6667}/api/production/material/stock/list?page=1&size=10" \
+STOCK_RESPONSE=$(curl -s "http://localhost:${BACKEND_PORT:-8667}/api/production/material/stock/list?page=1&size=10" \
     -H "Authorization: Bearer $TOKEN" 2>/dev/null)
 STOCK_CODE=$(echo "$STOCK_RESPONSE" | python3 -c "import sys,json; print(json.load(sys.stdin).get('code', 0))" 2>/dev/null || echo "0")
 STOCK_TOTAL=$(echo "$STOCK_RESPONSE" | python3 -c "import sys,json; print(json.load(sys.stdin).get('data',{}).get('total', 0))" 2>/dev/null || echo "0")
@@ -221,7 +221,7 @@ fi
 
 # 3.4 扫码记录
 test_case "扫码记录API"
-SCAN_RESPONSE=$(curl -s "http://localhost:${BACKEND_PORT:-6667}/api/production/scan/list?page=1&size=10" \
+SCAN_RESPONSE=$(curl -s "http://localhost:${BACKEND_PORT:-8667}/api/production/scan/list?page=1&size=10" \
     -H "Authorization: Bearer $TOKEN" 2>/dev/null)
 SCAN_CODE=$(echo "$SCAN_RESPONSE" | python3 -c "import sys,json; print(json.load(sys.stdin).get('code', 0))" 2>/dev/null || echo "0")
 SCAN_TOTAL=$(echo "$SCAN_RESPONSE" | python3 -c "import sys,json; print(json.load(sys.stdin).get('data',{}).get('total', 0))" 2>/dev/null || echo "0")
@@ -234,7 +234,7 @@ fi
 
 # 3.5 工厂列表
 test_case "工厂列表API"
-FACTORY_RESPONSE=$(curl -s "http://localhost:${BACKEND_PORT:-6667}/api/system/factory/list?page=1&size=10" \
+FACTORY_RESPONSE=$(curl -s "http://localhost:${BACKEND_PORT:-8667}/api/system/factory/list?page=1&size=10" \
     -H "Authorization: Bearer $TOKEN" 2>/dev/null)
 FACTORY_CODE=$(echo "$FACTORY_RESPONSE" | python3 -c "import sys,json; print(json.load(sys.stdin).get('code', 0))" 2>/dev/null || echo "0")
 FACTORY_TOTAL=$(echo "$FACTORY_RESPONSE" | python3 -c "import sys,json; print(json.load(sys.stdin).get('data',{}).get('total', 0))" 2>/dev/null || echo "0")
@@ -247,7 +247,7 @@ fi
 
 # 3.6 用户列表
 test_case "用户列表API"
-USER_LIST_RESPONSE=$(curl -s "http://localhost:${BACKEND_PORT:-6667}/api/system/user/list?page=1&pageSize=10" \
+USER_LIST_RESPONSE=$(curl -s "http://localhost:${BACKEND_PORT:-8667}/api/system/user/list?page=1&pageSize=10" \
     -H "Authorization: Bearer $TOKEN" 2>/dev/null)
 USER_LIST_CODE=$(echo "$USER_LIST_RESPONSE" | python3 -c "import sys,json; print(json.load(sys.stdin).get('code', 0))" 2>/dev/null || echo "0")
 USER_LIST_TOTAL=$(echo "$USER_LIST_RESPONSE" | python3 -c "import sys,json; print(json.load(sys.stdin).get('data',{}).get('total', 0))" 2>/dev/null || echo "0")
@@ -375,7 +375,7 @@ echo ""
 # 6.1 API响应时间测试
 test_case "订单列表API响应时间"
 START_TIME=$(python3 -c "import time; print(int(time.time() * 1000))")
-curl -s "http://localhost:${BACKEND_PORT:-6667}/api/production/order/list?page=1&size=10" \
+curl -s "http://localhost:${BACKEND_PORT:-8667}/api/production/order/list?page=1&size=10" \
     -H "Authorization: Bearer $TOKEN" > /dev/null 2>&1
 END_TIME=$(python3 -c "import time; print(int(time.time() * 1000))")
 RESPONSE_TIME=$((END_TIME - START_TIME))

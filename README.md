@@ -15,14 +15,16 @@ cp dev.env.example .env   # 首次启动；端口/数据库/密钥都在这里
 ./dev-public.sh
 ```
 
-脚本会自动：加载根目录 `.env` → 启动 MySQL（3308）→ 启动后端（6667）→ 启动前端（6666）。
+脚本会自动：加载根目录 `.env` → 启动 MySQL（3308）→ 启动后端（8667）→ 启动前端（8666）。
 
 **访问地址**：
 
-- PC 后台：http://localhost:6666
-- 后端 API：http://localhost:6667
+- PC 后台：http://localhost:8666
+- 后端 API：http://localhost:8667
 - 小程序：微信开发者工具打开 `miniprogram/` 目录
-- H5：http://localhost:6666/h5
+- H5：http://localhost:8666/h5
+
+> 注意：6666/6667 属于 Chrome/Firefox 的禁止端口（`ERR_UNSAFE_PORT`），因此默认使用 8666/8667。
 
 **改端口/密码/密钥**：只改根目录 `.env` 的 `FRONTEND_PORT`、`BACKEND_PORT`、`MYSQL_*`、`APP_AUTH_JWT_SECRET` 等。
 
@@ -37,7 +39,7 @@ cp dev.env.example .env
 docker compose -f docker-compose.dev.yml up -d --build
 ```
 
-- 前端：http://localhost:6666　后端：http://localhost:6667（端口来自 `.env`）
+- 前端：http://localhost:8666　后端：http://localhost:8667（端口来自 `.env`）
 - 首次启动会自动建表并创建管理员 `admin / admin123`
 - 前端源码挂载进容器，保留 Vite HMR；后端改代码后执行
   `docker compose -f docker-compose.dev.yml restart backend`

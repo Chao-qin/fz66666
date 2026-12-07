@@ -94,14 +94,14 @@ echo ""
 
 # 7. 系统健康状态
 echo "🏥 7. 系统服务状态"
-if curl -s http://localhost:${BACKEND_PORT:-6667}/actuator/health > /dev/null 2>&1; then
-  echo "✅ 后端服务: 运行正常 (http://localhost:${BACKEND_PORT:-6667})"
+if curl -s http://localhost:${BACKEND_PORT:-8667}/actuator/health > /dev/null 2>&1; then
+  echo "✅ 后端服务: 运行正常 (http://localhost:${BACKEND_PORT:-8667})"
 else
   echo "❌ 后端服务: 未运行"
 fi
 
 if lsof -i :"${FRONTEND_PORT}" > /dev/null 2>&1; then
-  echo "✅ 前端服务: 运行正常 (http://localhost:${FRONTEND_PORT:-6666})"
+  echo "✅ 前端服务: 运行正常 (http://localhost:${FRONTEND_PORT:-8666})"
 else
   echo "❌ 前端服务: 未运行"
 fi

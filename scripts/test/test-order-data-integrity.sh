@@ -11,7 +11,7 @@ GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
 NC='\033[0m'
 
-BASE_URL="http://localhost:${BACKEND_PORT:-6667}/api"
+BASE_URL="http://localhost:${BACKEND_PORT:-8667}/api"
 
 echo -e "${YELLOW}===== 订单数据完整性测试 =====${NC}"
 echo ""

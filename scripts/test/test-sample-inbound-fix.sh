@@ -11,7 +11,7 @@ echo "=================================="
 echo ""
 
 # 配置
-BASE_URL="http://localhost:${BACKEND_PORT:-6667}"
+BASE_URL="http://localhost:${BACKEND_PORT:-8667}"
 
 # 颜色输出
 GREEN='\033[0;32m'

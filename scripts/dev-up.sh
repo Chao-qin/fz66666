@@ -77,7 +77,7 @@ start_frontend() {
     return 0
   fi
 
-  (cd "$ROOT_DIR/frontend" && exec npm run dev -- --host 0.0.0.0 --port "$FRONTEND_PORT" >>"$FRONTEND_LOG" 2>&1) &
+  (cd "$ROOT_DIR/frontend" && exec npm run dev -- --host :: --port "$FRONTEND_PORT" >>"$FRONTEND_LOG" 2>&1) &
   echo "$!" > "$FRONTEND_PID_FILE"
 }
 

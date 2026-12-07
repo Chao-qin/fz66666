@@ -26,9 +26,9 @@ export default defineConfig(({ mode }) => {
   const buildTime = env.VITE_BUILD_TIME || new Date().toISOString()
 
   // 端口与后端代理目标统一来自 .env：FRONTEND_PORT / BACKEND_PORT
-  const devServerPort = Number(env.VITE_DEV_PORT || env.FRONTEND_PORT || 6666)
+  const devServerPort = Number(env.VITE_DEV_PORT || env.FRONTEND_PORT || 8666)
   const devHmrPort = Number(env.VITE_DEV_HMR_PORT || devServerPort)
-  const backendPort = String(env.BACKEND_PORT || 6667)
+  const backendPort = String(env.BACKEND_PORT || 8667)
   const devProxyTarget = env.VITE_DEV_PROXY_TARGET || `http://localhost:${backendPort}`
   // Docker Desktop / 虚拟机共享目录下文件事件可能丢失，可开启轮询
   const devWatchUsePolling = env.CHOKIDAR_USEPOLLING === 'true'
@@ -120,7 +120,9 @@ export default defineConfig(({ mode }) => {
     // 网络配置 (Cloud-Ready)
     // 自动适配本地开发与云端容器环境
     // ================================================
-    host: '0.0.0.0',  // 监听所有网络接口
+    // 双栈绑定：同时接受 IPv4/IPv6（macOS 的 localhost 会优先解析到 ::1，
+    // 只绑 0.0.0.0 时浏览器可能连不上）
+    host: '::',
     port: devServerPort,  // 开发端口（VITE_DEV_PORT 可覆盖）
     strictPort: false,
     watch: {
