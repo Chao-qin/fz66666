@@ -15,7 +15,7 @@ class AdminInviteController extends GetxController {
   void _generateInviteInfo() {
     final info = _storage.getUserInfo();
     final tenantId = info?['tenantId']?.toString() ?? '';
-    inviteLink.value = 'https://app.webyszl.cn/register?tenantId=$tenantId';
+    inviteLink.value = 'https://app.your-domain.com/register?tenantId=$tenantId';
   }
 
   void copyLink() {

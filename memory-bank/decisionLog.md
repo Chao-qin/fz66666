@@ -67,6 +67,8 @@
 - `docs/archive/**`、`memory-bank/**`、历史审计报告：属于历史记录，不重写。
 - Java 内部标识符（`xiaoyun-*` 配置键、`Xiaoyun*` 类名）：不影响用户可见品牌，暂不重命名。
 
+**补记（2026-12-07）**：Flutter 独立 App 的启动图标原为 **Flutter 默认 Logo**，已生成新版「织云智造」图标并替换 iOS AppIcon 全部尺寸 + Android 5 档 mipmap；App 名称（Android label / iOS DisplayName）、登录页文案、AI 助手名、API 域名同步替换。iOS/Android 启动图原本是 1x1 透明占位（无品牌内容），保持不变。
+
 **验证**：`tsc --noEmit`、ESLint、前端全量测试、小程序 46 用例、后端 `mvn compile`、
 三份小程序副本一致性检查均通过。
 
