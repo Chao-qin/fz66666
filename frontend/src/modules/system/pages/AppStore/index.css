@@ -34,7 +34,9 @@
   box-shadow: var(--shadow-lg);
 }
 
-.app-icon-container {
+/* 提高优先级：AntD 的 `.ant-card-cover > * { display: block }` 会覆盖单类选择器，
+   导致图标被顶到卡片左上角。这里用双类选择器保证 flex 居中生效。 */
+.app-store-card .app-icon-container {
   height: 72px;
   display: flex;
   align-items: center;
@@ -46,6 +48,31 @@
 .app-icon {
   font-size: 18px;
   filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.08));
+}
+
+/* D-929：应用短代码（tb/tm/jd…）→ 彩色字标；emoji 原样展示 */
+.app-icon-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  border-radius: 26%;
+  color: #fff;
+  font-weight: 600;
+  line-height: 1;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.app-icon-badge-neutral {
+  background: var(--color-slate-500, #64748b);
+}
+
+.app-icon-emoji {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  line-height: 1;
 }
 
 .app-title {

@@ -60,6 +60,24 @@ export const MODULE_CONFIG: Record<string, { icon: string; color: string; urlHin
   PROCUREMENT: { icon: '', color: 'var(--color-warning)', urlHint: '' },
 };
 
+/**
+ * D-929：`t_app_store.app_icon` 短代码 → 设计系统风格的彩色字标。
+ * 电商平台的 app_icon 存的是 tb/tm/jd… 这类内部代码，必须在展示层映射，
+ * 不能直接渲染成文本。
+ */
+export const APP_ICON_MAP: Record<string, { label: string; color: string }> = {
+  tb:    { label: '淘', color: '#FF5000' },
+  tm:    { label: '天', color: '#FF0036' },
+  jd:    { label: '京', color: '#E1251B' },
+  dy:    { label: '抖', color: '#111111' },
+  pdd:   { label: '拼', color: '#E02E24' },
+  xhs:   { label: '红', color: '#FF2442' },
+  wx:    { label: '微', color: '#07C160' },
+  sf:    { label: 'S',  color: '#7AB55C' },
+  jst:   { label: '聚', color: '#FF6A00' },
+  shein: { label: '希', color: '#111111' },
+};
+
 export const CATEGORY_LABEL_MAP: Record<string, string> = {
   ECOMMERCE: '电商对接',
   CRM: '客户管理',
