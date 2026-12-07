@@ -2,7 +2,7 @@
 
 > 记录重要的架构和实现决策，包括上下文、决策、理由
 > ⚠️ **本文件只保留近 30 天**：2026-08-31 及以前的条目已归档到 `archive/decisionLog-202608.md`（首次归档 2026-10-01，归档 200 条 / 本文件留 163 条）
-> 最后更新：2026-12-07（D-929 应用商店图标映射：**电商 app_icon 存的是 tb/tm/jd 短代码，前端直接当文本渲染** → 卡片出现裸代码；顶部「我的已开通应用」读空的 MODULE_CONFIG.icon → 只剩标题；AntD `.ant-card-cover > *` 的 `display:block` 又覆盖了 flex 居中 → 图标顶到左上角。修法=新增 AppIcon 短代码→彩色字标映射 + myApps 回查 appIcon + 提高容器选择器优先级 + 4 个单测）
+> 最后更新：2026-12-07（D-929 应用商店图标映射：**电商 app_icon 存的是 tb/tm/jd 短代码，前端直接当文本渲染** → 卡片出现裸代码；顶部「我的已开通应用」读空的 MODULE_CONFIG.icon → 只剩标题；AntD `.ant-card-cover > *` 的 `display:block` 又覆盖了 flex 居中 → 图标顶到左上角。修法=AppIcon 映射**官方品牌图**（本地 128px PNG）+ myApps 回查 appIcon + 提高容器选择器优先级 + 5 个单测）
 > 上一版：2026-12-07（D-928 品牌替换为「织云智造 / Zhiyun MES」：fork 后原方品牌/Logo/备案/域名/版权全部去除；AI 助手改名「小织」；新 Logo 为织梭+经纬线纯色标；合规占位符集中在 frontend/src/config/brand.ts；域名统一 your-domain.com，小程序 appid 用 touristappid；Flyway 历史迁移与 archive/memory-bank 不改）
 > 上一版：2026-12-07（D-927 本地开发端口统一收口到根 .env：**前端 8666 / 后端 8667**（原选 6666/6667 被 Chrome/Firefox 判为 ERR_UNSAFE_PORT）；新增 dev.env.example / docker-compose.dev.yml / scripts/load-dev-env.sh；Compose、启动脚本、Vite、前端业务判断共用一份配置；生产 8088 不变）
 > 上一版：2026-12-04（D-926 在途/库存提醒统一 + 「不卡」：**在途口径分散在三处各写一遍**、缺货只看库存不看在途 → 已下单还被催着再买；外发领用申请后采购单被锁死不能继续领；领料量不校验剩余。修法=MaterialInTransitHelper 收口在途口径（含预计到货日）+ 采购列表/智能领取/样衣 BOM/采购详情/领取弹窗全部显示「在途 X · 预计 Y 到货」+ 待出库量占用可领量但不锁状态 + 领料按剩余可领校验）
@@ -59,7 +59,11 @@
 - 「我的已开通应用」不再依赖空的 `MODULE_CONFIG.icon`，改为从 `appList` 按 `appCode` 回查 `appIcon`；
   没有 appKey 时补「已开通 · 点击管理配置」，避免空卡片。
 - CSS 用 `.app-store-card .app-icon-container` 提高优先级，保证 AntD 卡片封面内居中。
-- 新增 `AppIcon` 4 个单测（短代码/emoji/未知代码/空值）。
+- 新增 `AppIcon` 5 个单测（品牌图/全代码映射/emoji/未知代码/空值）。
+- 图标改为**官方品牌图**：取自各平台在 App Store / Google Play / 小米应用商店发布的
+  512×512 应用图标，存于 `frontend/public/brand/apps/`（128×128 PNG，8 个）。
+  小米商店的天猫/拼多多图标底部带 12.12 促销横幅，已按原背景色裁补成正方形；
+  字标 `APP_ICON_MAP` 仅作为无图资源的兜底。品牌图仅用于识别第三方平台。
 - 标题区恢复通栏居中：全局 `.page-header` 是 `display:flex; justify-content:space-between`，
   本页只有标题块一个子项，局部样式若只改 `text-align` 会被压成内容宽度贴在左侧；
   必须在 `.app-store-container .page-header` 显式 `display:block`。

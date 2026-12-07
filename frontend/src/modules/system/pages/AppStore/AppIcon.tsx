@@ -1,5 +1,5 @@
 import React from 'react';
-import { APP_ICON_MAP } from './appStoreConstants';
+import { APP_ICON_MAP, APP_LOGO_MAP } from './appStoreConstants';
 
 /**
  * 应用商店图标（D-929）
@@ -8,14 +8,13 @@ import { APP_ICON_MAP } from './appStoreConstants';
  * 早期直接当文本渲染，卡片上出现了「tb」「tm」这种裸代码；顶部「我的已开通应用」
  * 又读的是 MODULE_CONFIG.icon（全为空字符串），因此只剩标题和状态。
  *
- * 本组件把短代码映射为设计系统风格的「彩色圆角字标」，emoji 原样展示，
- * 未知代码降级为中性字标，避免再次出现裸代码。
+ * 展示优先级：官方品牌图（APP_LOGO_MAP） → 彩色字标（APP_ICON_MAP）→ 中性字标 → emoji。
  */
 
 export interface AppIconProps {
   /** 后端 app_icon：短代码（tb/tm/jd…）或 emoji（👥/📊/🏭…） */
   icon?: string;
-  /** 字标边长，默认 44 */
+  /** 图标边长，默认 44 */
   size?: number;
   className?: string;
 }
@@ -24,6 +23,21 @@ const FALLBACK_EMOJI = '📦';
 
 const AppIcon: React.FC<AppIconProps> = ({ icon, size = 44, className = '' }) => {
   const raw = (icon ?? '').trim();
+  const logo = raw ? APP_LOGO_MAP[raw.toLowerCase()] : undefined;
+
+  if (logo) {
+    return (
+      <img
+        className={['app-icon-logo', className].filter(Boolean).join(' ')}
+        src={logo}
+        width={size}
+        height={size}
+        alt=""
+        loading="lazy"
+      />
+    );
+  }
+
   const preset = raw ? APP_ICON_MAP[raw.toLowerCase()] : undefined;
 
   if (preset) {

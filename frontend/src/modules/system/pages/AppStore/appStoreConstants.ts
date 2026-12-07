@@ -61,9 +61,23 @@ export const MODULE_CONFIG: Record<string, { icon: string; color: string; urlHin
 };
 
 /**
- * D-929：`t_app_store.app_icon` 短代码 → 设计系统风格的彩色字标。
- * 电商平台的 app_icon 存的是 tb/tm/jd… 这类内部代码，必须在展示层映射，
- * 不能直接渲染成文本。
+ * D-929：`t_app_store.app_icon` 短代码 → 官方品牌图标（本地静态资源）。
+ * 图标取自各平台在应用商店（App Store / Google Play / 小米应用商店）发布的
+ * 512×512 应用图标，仅用于识别第三方平台；已裁掉季节促销（如 12.12）横幅。
+ */
+export const APP_LOGO_MAP: Record<string, string> = {
+  tb:    '/brand/apps/taobao.png',
+  tm:    '/brand/apps/tmall.png',
+  jd:    '/brand/apps/jd.png',
+  dy:    '/brand/apps/douyin.png',
+  pdd:   '/brand/apps/pinduoduo.png',
+  xhs:   '/brand/apps/xiaohongshu.png',
+  wx:    '/brand/apps/wechat.png',
+  sf:    '/brand/apps/shopify.png',
+};
+
+/**
+ * D-929：短代码 → 彩色字标，作为没有品牌图资源时的兜底。
  */
 export const APP_ICON_MAP: Record<string, { label: string; color: string }> = {
   tb:    { label: '淘', color: '#FF5000' },
