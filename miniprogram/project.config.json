@@ -1,8 +1,8 @@
 {
   "miniprogramRoot": "./",
-  "projectname": "cloud-fashion-chain",
+  "projectname": "zhiyun-mes",
   "description": "",
-  "appid": "wx6d92fb9db5a7bfb4",
+  "appid": "touristappid",
   "setting": {
     "urlCheck": false,
     "es6": true,

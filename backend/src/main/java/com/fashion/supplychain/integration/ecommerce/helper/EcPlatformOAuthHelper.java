@@ -90,10 +90,10 @@ public class EcPlatformOAuthHelper {
     @Autowired
     private IntegrationHttpClient httpClient;
 
-    @Value("${app.public-base-url:https://api.webyszl.cn}")
+    @Value("${app.public-base-url:https://api.your-domain.com}")
     private String publicBaseUrl;
 
-    @Value("${app.frontend-base-url:https://www.webyszl.cn}")
+    @Value("${app.frontend-base-url:https://www.your-domain.com}")
     private String frontendBaseUrl;
 
     private String callbackUrl(String platformCode) {

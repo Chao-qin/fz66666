@@ -40,7 +40,7 @@ public class FeedbackReasonController {
     }
 
     /**
-     * P0: 用户对 AI 小云对话消息的显式反馈（👍/👎）。
+     * P0: 用户对 AI 小织对话消息的显式反馈（👍/👎）。
      * score: 1=有帮助(PRM +2)，-1=无帮助(PRM -2)。
      * 直接写入 ai_process_reward 表，用于工具选择自适应权重计算。
      */

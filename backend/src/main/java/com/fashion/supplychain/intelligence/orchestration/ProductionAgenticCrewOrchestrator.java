@@ -29,7 +29,7 @@ import java.util.*;
  *
  * <p><b>设计原则：AI 绝不自主执行任何业务操作</b>
  * <ul>
- *   <li>{@link #analyzeOrder} — 只读分析，生成 AI 建议，展示在"小云"界面，无业务副作用</li>
+ *   <li>{@link #analyzeOrder} — 只读分析，生成 AI 建议，展示在"小织"界面，无业务副作用</li>
  *   <li>{@link #executeNaturalLanguageCommand} — 接收人工自然语言指令，LLM 解析意图后
  *       委托 {@link ExecutionEngineOrchestrator} 执行；AI 不直接写任何业务表</li>
  *   <li>{@link #scanAndAdvise} — 批量顾问扫描，供定时任务调用</li>

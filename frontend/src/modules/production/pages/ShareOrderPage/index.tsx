@@ -118,7 +118,7 @@ const ShareOrderPage: React.FC = () => {
                   <div>
                     <div className="u-fs-14 u-fw-700" style={{ color: 'var(--color-text-primary)' }}>{riskTone.label}</div>
                     <div className="u-fs-14" style={{ color: 'var(--color-text-tertiary)' }}>{deliveryDiffText}</div>
-                    <div style={S.aiSupportTextStyle}>数据由 云裳智链 · 实时智能化平台提供支持</div>
+                    <div style={S.aiSupportTextStyle}>数据由 织云智造 · 实时智能化平台提供支持</div>
                   </div>
                 </div>
                 <div style={S.confidenceStyle}>{aiPrediction?.confidence ?? 0}% 置信度</div>
@@ -185,7 +185,7 @@ const ShareOrderPage: React.FC = () => {
           </div>
         </div>
         <div style={S.bottomBrandLineStyle}>
-          <span>2026云裳智链</span>
+          <span>2026织云智造</span>
           <span>仅展示客户可见的工序跟进信息</span>
           {expiresAtText !== '—' && <span>链接有效至 {expiresAtText}</span>}
         </div>

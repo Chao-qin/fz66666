@@ -192,7 +192,7 @@ Page({
   onLoad: function (options) {
     this.applyLanguage(i18n.getLanguage());
     var opts = options || {};
-    // D-430：小云待办直达参数（见 bellTaskActions.handleBusinessTask）
+    // D-430：小织待办直达参数（见 bellTaskActions.handleBusinessTask）
     //   settlementId —— 待办 id "PAY_{settlementId}" 解析而来，用于精确筛出该结算单的明细
     //   orderNo      —— 兜底筛选（结算单与明细未绑定时）
     // ⚠️ 发送方用的是 encodeURIComponent（bellTaskActions 第 367-368 行），
@@ -264,7 +264,7 @@ Page({
           return d === ff;
         });
       }
-      // D-430：来自小云待办的精确筛选（settlementId 优先，orderNo 兜底）
+      // D-430：来自小织待办的精确筛选（settlementId 优先，orderNo 兜底）
       var inc = that._incoming || {};
       if (inc.settlementId) {
         var bySid = rows.filter(function (r) {

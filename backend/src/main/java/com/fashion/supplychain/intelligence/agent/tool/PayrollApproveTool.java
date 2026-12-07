@@ -15,7 +15,7 @@ import org.springframework.context.annotation.Lazy;
 import java.util.*;
 
 /**
- * 工资结算审批工具 — 让管理者通过小云AI对话审核工资结算单
+ * 工资结算审批工具 — 让管理者通过小织AI对话审核工资结算单
  * 支持操作：approve(审核通过)、cancel(取消/驳回)
  * 前置条件：结算单必须是 pending 状态
  */

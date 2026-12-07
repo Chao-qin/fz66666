@@ -25,7 +25,7 @@ public class SchemaVectorManager {
      * 预热幂等标记用的 Redis（可选注入）。
      * 2026-09-13 连接池耗尽事故：本类原先每次启动都无条件全量重灌全库表向量（221+ 张），
      * 当天部署 13 次 → 每次重启都重灌 → 打满 HikariCP 连接池 + 烧 embedding 额度，
-     * 表现为 AgentCheckpointMapper.insert 刷屏报错、小云完全答不出问题。
+     * 表现为 AgentCheckpointMapper.insert 刷屏报错、小织完全答不出问题。
      */
     @Autowired(required = false)
     private com.fashion.supplychain.service.RedisService redisService;

@@ -176,7 +176,7 @@ const InsightCard: React.FC<InsightCardProps> = ({ mode = 'sidebar' }) => {
       <div className="insight-stage-header">
         <div className="insight-stage-title">
           <XiaoyunCloudAvatar size={20} active />
-          小云智能洞察
+          小织智能洞察
         </div>
         <div className="insight-stage-summary">
           <span className="insight-summary-item">

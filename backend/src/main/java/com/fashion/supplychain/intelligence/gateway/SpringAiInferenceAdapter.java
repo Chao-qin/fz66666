@@ -62,7 +62,7 @@ public class SpringAiInferenceAdapter implements AiInferenceGateway {
 
     /**
      * D-856：QuickPath 场景输出 token 上限（可配置，默认 1024）。
-     * 输出长度是小云单次耗时的第一大头（2048 token 跑满≈50-70s），
+     * 输出长度是小织单次耗时的第一大头（2048 token 跑满≈50-70s），
      * 做成可配置便于按实测数据调优而不必改代码发版。
      * 注：不用 Map 绑定——`@Value("${...:}")` 默认空串无法转 Map，会启动失败。
      */
@@ -95,7 +95,7 @@ public class SpringAiInferenceAdapter implements AiInferenceGateway {
                 IntelligenceInferenceResult result = convertResult(response, start);
                 recordTokenUsage(result);
                 // D-868：非流式单轮此前没有任何耗时日志——QuickPath（直查快路径）命中时走这里，
-                // 生产排查「小云为什么慢」只能看到流式的 [Perf]，非流式这条路是盲区。
+                // 生产排查「小织为什么慢」只能看到流式的 [Perf]，非流式这条路是盲区。
                 log.info("[Perf][chat] scene={} model={} totalMs={} chars={}",
                         scene, modelName, System.currentTimeMillis() - start,
                         result.getContent() == null ? 0 : result.getContent().length());
@@ -537,7 +537,7 @@ public class SpringAiInferenceAdapter implements AiInferenceGateway {
             // 生产实测：scene=quick 的 17 次执行中 16 次耗时 56-82 秒——瓶颈不是
             // 上下文构建（四路并行 + 4s 上限）也不是工具轮次，而是**单次输出跑满
             // 2048 token**（deepseek-flash 约 30-45 token/s → 50-70s）。
-            // 小云的定位是「快速给结论 + 关键数据」，1024 token（约 700 字）足够；
+            // 小织的定位是「快速给结论 + 关键数据」，1024 token（约 700 字）足够；
             // 需要长篇分析的场景走 agent-loop（多轮、带工具）。
             case "ai-advisor" -> aiAdvisorMaxTokens > 0 ? aiAdvisorMaxTokens : 1024;
             case "agent-loop" -> agentLoopMaxTokens > 0 ? agentLoopMaxTokens : 3072;

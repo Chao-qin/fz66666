@@ -200,7 +200,7 @@ const AiAgentTraceCenter: React.FC = () => {
     <>
       <PageLayout
         title="AI 执行记录中心"
-        headerContent={<div className="u-fs-14" style={{ color: 'var(--color-text-tertiary)' }}>统一查看小云每次执行的指令编号、状态、耗时、工具轨迹与失败信息</div>}
+        headerContent={<div className="u-fs-14" style={{ color: 'var(--color-text-tertiary)' }}>统一查看小织每次执行的指令编号、状态、耗时、工具轨迹与失败信息</div>}
         titleExtra={
           <Space>
             <Button onClick={() => navigate(paths.cockpit)}>返回智能运营中心</Button>
@@ -280,7 +280,7 @@ const AiAgentTraceCenter: React.FC = () => {
                     title="追溯范围"
                     description={filteredRows.some((item) => item.status === 'FAILED')
                       ? '当前结果中包含失败记录，建议优先查看详情中的错误信息、工具参数与补救建议。'
-                      : '这里展示的是小云 AI 请求主记录。点击"查看详情"后，可看到本次请求的工具调用链、状态、错误信息与耗时。'}
+                      : '这里展示的是小织 AI 请求主记录。点击"查看详情"后，可看到本次请求的工具调用链、状态、错误信息与耗时。'}
                   />
 
                   <ResizableTable<TraceRow>

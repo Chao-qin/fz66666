@@ -1,5 +1,5 @@
 /**
- * MiniChartWidget — 小云 AI 对话内嵌迷你图表组件
+ * MiniChartWidget — 小织 AI 对话内嵌迷你图表组件
  * 独立文件，不污染 GlobalAiAssistant/index.tsx
  * 支持 11 种图表类型：bar / line / cylinder / comparison / waterfall / pie / ring / gauge / radar / funnel / progress
  */

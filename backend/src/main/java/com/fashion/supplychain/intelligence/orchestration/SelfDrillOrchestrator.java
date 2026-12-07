@@ -186,7 +186,7 @@ public class SelfDrillOrchestrator {
     }
 
     private String buildDrillPrompt(String question, String dataContext, String category) {
-        return "你是小云的自我推演系统，正在后台进行模拟训练以提升业务分析能力。\n" +
+        return "你是小织的自我推演系统，正在后台进行模拟训练以提升业务分析能力。\n" +
                 "请基于下方真实数据，给出专业、具体、可操作的分析建议。\n" +
                 "要求：\n" +
                 "1. 所有数字必须来自下方数据，禁止编造\n" +
@@ -275,7 +275,7 @@ public class SelfDrillOrchestrator {
         UserContext ctx = new UserContext();
         ctx.setTenantId(tenantId);
         ctx.setUserId("system_self_drill");
-        ctx.setUsername("小云自我推演");
+        ctx.setUsername("小织自我推演");
         ctx.setRole("ADMIN");
         ctx.setSuperAdmin(false);
         ctx.setTenantOwner(false);

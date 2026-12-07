@@ -189,7 +189,7 @@ public class MaterialReconciliationTool extends AbstractAgentTool {
         request.setInstruction(instruction);
         request.setOrderNo(item.getOrderNo());
         request.setTargetRole(targetRole);
-        request.setTitle("小云派单 — 物料对账跟进");
+        request.setTitle("小织派单 — 物料对账跟进");
         request.setContent(buildDispatchContent(item, instruction, targetRole));
         request.setDueHint("今日内处理");
         CollaborationDispatchResponse dispatch = collaborationDispatchOrchestrator.dispatch(request);

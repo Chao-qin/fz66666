@@ -20,7 +20,7 @@ import java.util.concurrent.Executor;
  * MCP SSE 传输控制器
  *
  * <p>实现 MCP 协议 2024-11-05 规范的 SSE Transport，让 Cursor / Claude Desktop
- * 等原生 MCP 客户端可以通过标准 SSE 连接使用小云的 68+ 工具。
+ * 等原生 MCP 客户端可以通过标准 SSE 连接使用小织的 68+ 工具。
  *
  * <h3>连接流程</h3>
  * <ol>
@@ -37,7 +37,7 @@ import java.util.concurrent.Executor;
  * // ~/.cursor/mcp.json
  * {
  *   "mcpServers": {
- *     "小云": {
+ *     "小织": {
  *       "url": "https://<your-cloud-domain>/api/intelligence/mcp/sse?token=<mcpToken>"
  *     }
  *   }

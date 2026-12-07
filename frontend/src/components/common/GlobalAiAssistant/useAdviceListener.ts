@@ -4,7 +4,7 @@
  * 含 3 个 effect：
  * 1. window 'ai:traceable_advice' CustomEvent 监听
  * 2. WebSocket 'ai:traceable_advice' 消息监听
- * 3. window 'openAiChat' 事件监听（⌘K 搜索无结果 → 打开小云面板并预填问题）
+ * 3. window 'openAiChat' 事件监听（⌘K 搜索无结果 → 打开小织面板并预填问题）
  */
 import { useEffect } from 'react';
 import type { Dispatch, SetStateAction } from 'react';
@@ -67,7 +67,7 @@ export function useAdviceListener({
     });
   }, [subscribe, setMessages, setIsOpen]);
 
-  // ── 监听 ⌘K 搜索无结果 → 打开小云面板并预填问题 ──
+  // ── 监听 ⌘K 搜索无结果 → 打开小织面板并预填问题 ──
   useEffect(() => {
     const handleOpenAiChat = (event: Event) => {
       const query = (event as CustomEvent).detail?.query;

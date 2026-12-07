@@ -8,6 +8,7 @@ import { t } from '../../i18n';
 import type { LayoutAuthResult } from './useLayoutAuth';
 import { normalizePath } from './useLayoutAuth';
 import LanguageSwitcher from './LanguageSwitcher';
+import { BRAND, ICP_QUERY_URL, POLICE_QUERY_URL } from '../../config/brand';
 
 interface SideMenuProps {
   sidebarIsCollapsed: boolean;
@@ -313,11 +314,11 @@ const SideMenu: React.FC<SideMenuProps> = ({
             classNames={{ root: 'sidebar-icp-tooltip' }}
             title={(
               <div className="sidebar-icp-tooltip-content">
-                <a href="https://beian.mps.gov.cn/#/query/webSearch?code=44011302005352" target="_blank" rel="noopener noreferrer">
-                  粤公网安备44011302005352号
+                <a href={POLICE_QUERY_URL} target="_blank" rel="noopener noreferrer">
+                  {BRAND.police}
                 </a>
-                <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">
-                  粤ICP备2026026776号-1
+                <a href={ICP_QUERY_URL} target="_blank" rel="noopener noreferrer">
+                  {BRAND.icp}
                 </a>
               </div>
             )}
@@ -334,12 +335,12 @@ const SideMenu: React.FC<SideMenuProps> = ({
           <div className="sidebar-icp-links">
             <div className="sidebar-icp-link-row">
               <img loading="lazy" src="/police.png" alt="公安备案图标" className="sidebar-icp-icon" />
-              <a href="https://beian.mps.gov.cn/#/query/webSearch?code=44011302005352" target="_blank" rel="noopener noreferrer">
-                粤公网安备44011302005352号
+              <a href={POLICE_QUERY_URL} target="_blank" rel="noopener noreferrer">
+                {BRAND.police}
               </a>
             </div>
-            <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">
-              粤ICP备2026026776号-1
+            <a href={ICP_QUERY_URL} target="_blank" rel="noopener noreferrer">
+              {BRAND.icp}
             </a>
           </div>
         </div>

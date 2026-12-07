@@ -85,7 +85,7 @@ public class ActionExecutorTool extends AbstractAgentTool {
 
         Map<String, Object> title = new LinkedHashMap<>();
         title.put("type", "string");
-        title.put("description", "通知标题（send_notification 使用，默认'小云智能提醒'）");
+        title.put("description", "通知标题（send_notification 使用，默认'小织智能提醒'）");
         properties.put("title", title);
 
         AiTool tool = new AiTool();
@@ -213,7 +213,7 @@ public class ActionExecutorTool extends AbstractAgentTool {
         String timestamp = LocalDateTime.now().toString().substring(0, 16).replace("T", " ");
         String newRemarks = existingRemarks +
                 (existingRemarks.isEmpty() ? "" : "\n") +
-                "[小云AI " + timestamp + "] " + content;
+                "[小织AI " + timestamp + "] " + content;
         order.setRemarks(newRemarks);
         productionOrderService.saveOrUpdateOrder(order);
 
@@ -242,7 +242,7 @@ public class ActionExecutorTool extends AbstractAgentTool {
     private void executeSendNotification(Map<String, Object> args, Long tenantId, Map<String, Object> result) {
         String toUser = (String) args.get("toUser");
         String content = (String) args.get("content");
-        String title = (String) args.getOrDefault("title", "小云智能提醒");
+        String title = (String) args.getOrDefault("title", "小织智能提醒");
         String orderNo = (String) args.get("orderNo");
 
         if (toUser == null || toUser.isBlank()) {
@@ -259,7 +259,7 @@ public class ActionExecutorTool extends AbstractAgentTool {
         SysNotice notice = new SysNotice();
         notice.setTenantId(tenantId);
         notice.setToName(toUser);
-        notice.setFromName("小云AI助手");
+        notice.setFromName("小织AI助手");
         notice.setOrderNo(orderNo);
         notice.setTitle(title);
         notice.setContent(content);
@@ -385,7 +385,7 @@ public class ActionExecutorTool extends AbstractAgentTool {
             opLog.setModule(module);
             opLog.setOperation(operation);
             opLog.setOperatorId(null); // AI 操作
-            opLog.setOperatorName("小云AI助手");
+            opLog.setOperatorName("小织AI助手");
             opLog.setTargetType(targetType);
             opLog.setTargetId(targetId);
             opLog.setTargetName(targetName);

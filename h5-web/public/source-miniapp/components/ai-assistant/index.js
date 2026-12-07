@@ -544,14 +544,14 @@ Component({
           // 原先 path=/pages/sales/order-list/index（销售/电商订单列表），用户反馈
           // 「点延期的提示莫名其妙跳到运营中心还是别的地方」——生产延期和销售订单是两码事。
           // 看板仅管理员/主管可进（isAdminOrSupervisor 口径），其余角色不带 path，
-          // 点击走 autoAsk 让小云直接作答，不再落错误页面。
+          // 点击走 autoAsk 让小织直接作答，不再落错误页面。
           var overduePath = isAdminOrSupervisor() ? '/pages/dashboard/index?filter=overdue' : '';
           suggestions.push({ icon: 'icon-alert', label: i18n.tf(NS + 'suggestOverdueFmt', { n: data.overdueOrderCount }, i18n.getLanguage()), question: '当前有哪些逾期订单？帮我分析一下', path: overduePath });
         }
         if (data.qualityTaskCount > 0) {
           suggestions.push({ icon: 'icon-clipboard', label: i18n.tf(NS + 'suggestQualityTaskFmt', { n: data.qualityTaskCount }, i18n.getLanguage()), question: '有哪些待质检的任务？', path: '/pages/scan/index', tab: true });
         }
-        // D-237：质检异常（不合格/次品）同步给小云，让用户一眼看到并可直接追问
+        // D-237：质检异常（不合格/次品）同步给小织，让用户一眼看到并可直接追问
         if (data.qualityDefectCount > 0) {
           suggestions.push({ icon: 'icon-alert', label: i18n.tf(NS + 'suggestDefectFmt', { n: data.qualityDefectCount }, i18n.getLanguage()), question: '最近有哪些质检不合格的记录？帮我分析原因', path: '/pages/defect/index', tab: true });
         }
@@ -565,7 +565,7 @@ Component({
       }).catch(function (e) { console.warn('[XiaoYun] 待办任务加载失败:', e); });
     },
 
-    // P1-3: 加载小云主动洞察（Redis 未读列表，巡检写入的 delay_risk/combo_risk）
+    // P1-3: 加载小织主动洞察（Redis 未读列表，巡检写入的 delay_risk/combo_risk）
     _loadProactiveInsights(force) {
       if (!(wx.getStorageSync('auth_token') || '')) return;
       const self = this;
@@ -738,7 +738,7 @@ Component({
       else { this._startIdleSnap(); }
     },
     autoAsk(e) {
-      // D-360t：真实数据的提醒 chips 优先直达真实页面（点击查看），无路径才问小云
+      // D-360t：真实数据的提醒 chips 优先直达真实页面（点击查看），无路径才问小织
       const dataset = e.currentTarget.dataset || {};
       if (dataset.path) {
         if (dataset.tab) { wx.switchTab({ url: dataset.path }); }

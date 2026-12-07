@@ -20,7 +20,7 @@ import java.time.LocalDateTime;
 import java.util.*;
 
 /**
- * AI小云工具：样衣借调 & 归还
+ * AI小织工具：样衣借调 & 归还
  * <p>
  * 支持动作：loan（借调）/ return（归还）
  * 安全：外发工厂账号不可操作；必须有角色；租户隔离
@@ -242,7 +242,7 @@ public class SampleLoanTool extends AbstractAgentTool {
                     .tenantId(tenantId)
                     .executorId(UserContext.userId())
                     .action(action)
-                    .reason("[AI小云仓库操作] 操作人: " + operatorName + " 角色: " + role + " 参数: " + detail)
+                    .reason("[AI小织仓库操作] 操作人: " + operatorName + " 角色: " + role + " 参数: " + detail)
                     .status(status)
                     .errorMessage(errorMsg)
                     .createdAt(LocalDateTime.now())

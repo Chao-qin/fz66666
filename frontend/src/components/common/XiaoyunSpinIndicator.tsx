@@ -5,7 +5,7 @@ import { BrandLoader } from './loading';
  * 全局路由级加载指示器（D-702 收敛）
  *
  * <p><b>历史</b>：本组件是「再包一层 spinner」的重复实现 —— 它自己算尺寸、
- * 自己撑满容器，里面直接放 {@link XiaoyunCloudAvatar}。视觉虽已是小云，
+ * 自己撑满容器，里面直接放 {@link XiaoyunCloudAvatar}。视觉虽已是小织，
  * 但走的是品牌体系之外的第二条路：以后要改加载视觉，这里会漏掉。
  *
  * <p><b>现在</b>：改为 {@link BrandLoader} 的薄封装，加载视觉只有一条出口。

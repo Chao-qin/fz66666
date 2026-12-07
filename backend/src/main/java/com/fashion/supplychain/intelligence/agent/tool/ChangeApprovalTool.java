@@ -17,7 +17,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.*;
 
 /**
- * 变更审批工具 — 让管理者通过小云AI对话直接审批/驳回申请
+ * 变更审批工具 — 让管理者通过小织AI对话直接审批/驳回申请
  * 支持操作：list_pending(查看待审批列表), approve(通过), reject(驳回)
  */
 @Slf4j

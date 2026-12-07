@@ -18,7 +18,7 @@ import java.util.stream.Collectors;
 
 /**
  * 管理层经营洞察编排器 —— 为老板/管理人员提供决策级数据汇总。
- * 供 ManagementDashboardTool（小云AI）调用，不直接暴露 REST 端点。
+ * 供 ManagementDashboardTool（小织AI）调用，不直接暴露 REST 端点。
  *
  * 四大维度：
  * 1. 款式利润排名：哪些款赚钱、哪些款亏钱

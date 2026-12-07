@@ -137,7 +137,7 @@ export function useAiChatStream(config: StreamConfig) {
       if (inactivityTimer) clearTimeout(inactivityTimer);
       inactivityTimer = scheduleTimer(() => {
         if (requestSeqRef.current === currentSeq && !answerReceived && !completed) {
-          setTextMessage(aiMsgId, accumulatedText || '小云思考时间较长，请稍后再问一次试试 🤔');
+          setTextMessage(aiMsgId, accumulatedText || '小织思考时间较长，请稍后再问一次试试 🤔');
         }
         finishTyping();
       }, SSE_INACTIVITY_TIMEOUT_MS);
@@ -282,7 +282,7 @@ export function useAiChatStream(config: StreamConfig) {
         // 兜底判定改用"清洗后"的文本：原始文本非空但被 stripToolProtocolText 清空时，
         // 旧逻辑（判 !accumulatedText）不会补兜底文案，气泡就是一个字都没有、只剩卡片
         const cleaned = stripToolProtocolText(accumulatedText).trim();
-        setTextMessage(aiMsgId, cleaned || '小云未返回有效回答，请重试或换个问法 🤔');
+        setTextMessage(aiMsgId, cleaned || '小织未返回有效回答，请重试或换个问法 🤔');
         finishTyping();
       }
       safeUpdateLiveStatus({ ...currentLiveStatus, mood: 'done' });
@@ -332,17 +332,17 @@ export function useAiChatStream(config: StreamConfig) {
           setTextMessage(aiMsgId, describeThinkingStage(event.data?.stage));
           break;
         case 'tool_call':
-          setTextMessage(aiMsgId, `小云正在处理：${describeToolName(String(event.data.tool || ''), isSuperAdmin)}…`);
+          setTextMessage(aiMsgId, `小织正在处理：${describeToolName(String(event.data.tool || ''), isSuperAdmin)}…`);
           break;
         case 'tool_result':
           setTextMessage(aiMsgId, event.data.success
-            ? `${describeToolName(String(event.data.tool || ''), isSuperAdmin)} 已处理完成，小云继续整理结果…`
-            : `${describeToolName(String(event.data.tool || ''), isSuperAdmin)} 这一步没处理成功，小云正在重新组织答案…`);
+            ? `${describeToolName(String(event.data.tool || ''), isSuperAdmin)} 已处理完成，小织继续整理结果…`
+            : `${describeToolName(String(event.data.tool || ''), isSuperAdmin)} 这一步没处理成功，小织正在重新组织答案…`);
           break;
         case 'progress': {
           const msg = event.data.message || '';
           const pct = event.data.percent || 0;
-          if (msg) setTextMessage(aiMsgId, `小云正在分析（${pct}%）— ${msg}`);
+          if (msg) setTextMessage(aiMsgId, `小织正在分析（${pct}%）— ${msg}`);
           break;
         }
         case 'answer_chunk': {
@@ -357,10 +357,10 @@ export function useAiChatStream(config: StreamConfig) {
           const rawContent = String(event.data.content || '');
           const commandId = event.data.commandId ? String(event.data.commandId) : undefined;
           const parsed = parseAiResponse(rawContent);
-          let displayText = parsed.displayText || '小云暂时无法给出回答，请稍后再试。如果持续出现，请联系管理员检查 AI 模型配置。';
+          let displayText = parsed.displayText || '小织暂时无法给出回答，请稍后再试。如果持续出现，请联系管理员检查 AI 模型配置。';
           // D-702 防线：后端会补发第二个 answer。若这次内容清洗后为空，
           // 用兜底文案覆盖会把用户已经看到的正常答案抹掉 —— 线上曾因此
-          // 把「你会什么啊」的回答变成「小云暂时无法给出回答」。
+          // 把「你会什么啊」的回答变成「小织暂时无法给出回答」。
           // 已收到过有效答案时，空内容一律不覆盖，保持原答案。
           if (!parsed.displayText && answerReceived && accumulatedText) {
             console.warn('[useAiChatStream] 收到空的 answer 内容，保留已显示的答案');

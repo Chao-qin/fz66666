@@ -146,7 +146,7 @@ export function useAppStore() {
             <div>商务团队将在 <strong>1-3个工作日</strong> 内联系您确认订单。</div>
             <div className="u-mt-12 u-p-8px12px u-br-6 u-fs-14" style={{ background: 'var(--color-fill-quaternary)' }}>
               <div> 商务电话：400-xxx-xxxx（请联系管理员获取）</div>
-              <div> 商务邮箱：sales@yourcompany.com</div>
+              <div> 商务邮箱：sales@your-domain.com</div>
             </div>
           </div>
         ),

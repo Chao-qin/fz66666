@@ -130,7 +130,7 @@ public class MultiAgentGraphOrchestrator {
                 log.debug("[MultiAgentGraph] 更新MAS分析缓存失败: {}", e.getMessage());
             }
             emitSse(emitter, "graph_done", buildSuccessMap(state, latency));
-            // 此前只发 graph_done（前端不识别该事件名）→ 前端收不到任何文字 → "小云未返回有效回答"。
+            // 此前只发 graph_done（前端不识别该事件名）→ 前端收不到任何文字 → "小织未返回有效回答"。
             // 补发 answer + done：把图分析结论以文字形式送达前端（与 AgentLoop 的 answer 通道对齐）。
             emitSse(emitter, "answer", Map.of("content", buildAnswerText(state), "commandId", threadId));
             emitSse(emitter, "done", Map.of());

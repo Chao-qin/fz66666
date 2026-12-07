@@ -221,10 +221,10 @@ fashion:
 app:
   # 公网基础URL：Agnes视觉模型需要用完整HTTP URL拉取图片，相对路径(/files/xx.jpg)会拼接此base
   # 本地开发在根目录 .env 配 APP_PUBLIC_BASE_URL=http://127.0.0.1:8667
-  # 云端生产配 APP_PUBLIC_BASE_URL=https://api.webyszl.cn
-  public-base-url: ${APP_PUBLIC_BASE_URL:https://api.webyszl.cn}
+  # 云端生产配 APP_PUBLIC_BASE_URL=https://api.your-domain.com
+  public-base-url: ${APP_PUBLIC_BASE_URL:https://api.your-domain.com}
   # D-587 电商OAuth：授权完成后回跳的前端站点（回调 302 到 {此base}/ecommerce-platform/{platform}）
-  frontend-base-url: ${APP_FRONTEND_BASE_URL:https://www.webyszl.cn}
+  frontend-base-url: ${APP_FRONTEND_BASE_URL:https://www.your-domain.com}
   auth:
     # 开发环境默认密钥，生产环境必须配置 APP_AUTH_JWT_SECRET 覆盖
     jwt-secret: ${APP_AUTH_JWT_SECRET:ThisIsA_LocalJwtSecret_OnlyForDev_0123456789}
@@ -240,7 +240,7 @@ app:
         secret-id: ${APP_AUTH_SMS_LOGIN_TENCENT_SECRET_ID:}
         secret-key: ${APP_AUTH_SMS_LOGIN_TENCENT_SECRET_KEY:}
         sdk-app-id: ${APP_AUTH_SMS_LOGIN_TENCENT_SDK_APP_ID:}
-        sign-name: ${APP_AUTH_SMS_LOGIN_TENCENT_SIGN_NAME:云裳服装供应链}
+        sign-name: ${APP_AUTH_SMS_LOGIN_TENCENT_SIGN_NAME:织云服装供应链}
         template-id: ${APP_AUTH_SMS_LOGIN_TENCENT_TEMPLATE_ID:}
         region: ${APP_AUTH_SMS_LOGIN_TENCENT_REGION:ap-guangzhou}
         endpoint: ${APP_AUTH_SMS_LOGIN_TENCENT_ENDPOINT:sms.tencentcloudapi.com}
@@ -259,7 +259,7 @@ app:
   integration:
     https-required: ${APP_INTEGRATION_HTTPS_REQUIRED:false}  # 生产环境建议设为 true
   cors:
-    allowed-origin-patterns: ${APP_CORS_ALLOWED_ORIGIN_PATTERNS:https://webyszl.cn,https://*.webyszl.cn,http://localhost:*,http://127.0.0.1:*,http://192.168.*:*,http://10.*:*}
+    allowed-origin-patterns: ${APP_CORS_ALLOWED_ORIGIN_PATTERNS:https://your-domain.com,https://*.your-domain.com,http://localhost:*,http://127.0.0.1:*,http://192.168.*:*,http://10.*:*}
     allow-credentials: ${APP_CORS_ALLOW_CREDENTIALS:true}
   performance-monitor:
     default-warn-threshold-ms: ${APP_PERF_DEFAULT_WARN_THRESHOLD_MS:1000}
@@ -501,7 +501,7 @@ intelligence:
     timeout-seconds: ${QDRANT_TIMEOUT_SECONDS:10}
     # 批量写入/批量 embedding 的批大小，仅影响全量重灌等批量路径（单条写入不受影响）
     upsert-batch-size: ${QDRANT_UPSERT_BATCH_SIZE:50}
-  # A 子项目：小云核心智能化升级 — 双跑 Feature Flag
+  # A 子项目：小织核心智能化升级 — 双跑 Feature Flag
   cognition:
     enabled: ${INTELLIGENCE_COGNITION_ENABLED:true}
     rollout-tenants: ${INTELLIGENCE_COGNITION_ROLLOUT_TENANTS:}
@@ -531,7 +531,7 @@ system:
     # 冷却期内跳过零风险，只影响「少学一次」。0 表示不节流。
     minIntervalMs: ${REFLECTION_MIN_INTERVAL_MS:30000}
 
-# 小云 AI Agent 运行参数（运维可调，无需改代码）
+# 小织 AI Agent 运行参数（运维可调，无需改代码）
 xiaoyun:
   agent:
     max-system-prompt-chars: ${XIAOYUN_MAX_PROMPT_CHARS:12000}
@@ -545,7 +545,7 @@ xiaoyun:
     # D-770：每轮迭代 = 1 次 LLM 往返（生产实测约 15s），10 轮最坏 150s。
     # 收到 5 轮（与 AgentLoopContextBuilder 的代码默认值对齐），最坏约 75s。
     max-iterations-hard-limit: ${XIAOYUN_MAX_ITERATIONS_HARD_LIMIT:5}
-  # D-856：按场景覆盖输出 token 上限。输出长度 = 小云单次耗时第一大头
+  # D-856：按场景覆盖输出 token 上限。输出长度 = 小织单次耗时第一大头
   # （生产实测 scene=quick 16/17 次耗时 56-82s，瓶颈是 2048 token 跑满，
   #   deepseek-flash 约 30-45 token/s）。QuickPath 定位是「快速给结论+关键数据」，
   # 1024 token（≈700 字）足够；需要长篇分析走 agent-loop（多轮带工具）。
@@ -698,4 +698,4 @@ tts:
 # D-718：resilience4j 配置块已随死依赖一并删除（无任何代码消费这些实例配置）；
 # 实际熔断行为见 IntelligenceModelGatewayOrchestrator 的自实现 GatewayCircuitBreaker。
 
-# 小云 AI Agent 运行参数（运维可调，无需改代码）
+# 小织 AI Agent 运行参数（运维可调，无需改代码）

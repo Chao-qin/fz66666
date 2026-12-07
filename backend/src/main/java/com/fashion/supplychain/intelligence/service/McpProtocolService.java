@@ -160,7 +160,7 @@ public class McpProtocolService {
         McpInitializeResult result = new McpInitializeResult();
         result.setCapabilities(new McpCapabilities());
         result.setServerInfo(new McpServerInfo(appName, "1.0.0"));
-        result.setInstructions("小云供应链AI助手 — 服装供应链管理系统的 AI 能力接口，支持生产订单、扫码追踪、质检、财务、仓库等68+工具。");
+        result.setInstructions("小织供应链AI助手 — 服装供应链管理系统的 AI 能力接口，支持生产订单、扫码追踪、质检、财务、仓库等68+工具。");
         return result;
     }
 

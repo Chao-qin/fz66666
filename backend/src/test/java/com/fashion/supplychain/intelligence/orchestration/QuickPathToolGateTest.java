@@ -9,7 +9,7 @@ import java.lang.reflect.Method;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * 小云快路径闸门回归守护（D-702 P0：工具全部没被调用）
+ * 小织快路径闸门回归守护（D-702 P0：工具全部没被调用）
  *
  * <p><b>这个测试守护的是一个「看起来正常、实际全错」的生产事实</b>：
  * 86 个工具注册完好、103 个实现类全是真实现、无一个桩 —— 看起来 AI 工具体系健全。
@@ -22,7 +22,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  *   <li>「降级到Agent循环」日志同样为 0。</li>
  * </ul>
  *
- * <p><b>根因</b>：流式小云对话先试 {@code QuickPath}，它调用
+ * <p><b>根因</b>：流式小织对话先试 {@code QuickPath}，它调用
  * {@code chatStream("ai-advisor", msgs, java.util.List.of())} —— 第三个参数是
  * <b>空工具列表</b>；而闸门 {@code isQuickPathEligible} 结尾有兜底
  * {@code return userMessage.length() <= 100;}，加上 {@code COMPLEX_ANALYSIS} 也直接放行
@@ -33,7 +33,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * 但数字来自语言模型推测的回答，完全不碰生产表 —— 违反 CLAUDE.md 铁律 7
  * （禁止伪造业务数据）。假数字会被当真用于经营决策，比功能缺失严重得多。
  */
-@DisplayName("小云快路径闸门（D-702 P0：含业务数据的提问不得走无工具快路径）")
+@DisplayName("小织快路径闸门（D-702 P0：含业务数据的提问不得走无工具快路径）")
 class QuickPathToolGateTest {
 
     /** 通过反射调用 private 方法，避免为测试改动生产可见性 */

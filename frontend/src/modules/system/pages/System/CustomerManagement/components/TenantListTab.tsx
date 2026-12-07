@@ -231,7 +231,7 @@ const TenantListTab: React.FC = () => {
               }}
             </Form.Item>
             <Alert type="success" showIcon style={{ fontSize: 14 }}
-              title="租户登录后即可使用全部 AI 功能（小云助手、智能巡检、交期预测等），无需自行注册任何 AI 服务平台。"
+              title="租户登录后即可使用全部 AI 功能（小织助手、智能巡检、交期预测等），无需自行注册任何 AI 服务平台。"
             />
           </div>
           <div className="u-br-8 u-mt-8" style={{ background: 'rgba(45, 127, 249, 0.08)', padding: '12px 16px' }}><div className="u-fw-600 u-mb-8">主账号信息</div><Form.Item label="用户名" name="ownerUsername" rules={[{ required: true }]}><Input /></Form.Item><Form.Item label="密码" name="ownerPassword" rules={[{ required: true, min: 6 }]}><Input.Password autoComplete="new-password" /></Form.Item><Form.Item label="姓名" name="ownerName"><Input /></Form.Item></div>

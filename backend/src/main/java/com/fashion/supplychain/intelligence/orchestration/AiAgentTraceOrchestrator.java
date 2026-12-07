@@ -125,7 +125,7 @@ public class AiAgentTraceOrchestrator {
         requestLog.setResultData(truncate(finalAnswer, 4000));
         requestLog.setErrorMessage(truncate(errorMessage, 500));
         requestLog.setDurationMs(durationMs);
-        requestLog.setRemark(errorMessage == null ? "小云请求完成" : "小云请求失败");
+        requestLog.setRemark(errorMessage == null ? "小织请求完成" : "小织请求失败");
         if (requestLog.getCreatedAt() == null) {
             requestLog.setCreatedAt(LocalDateTime.now());
             asyncAuditService.asyncInsert(requestLog);

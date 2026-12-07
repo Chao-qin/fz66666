@@ -845,7 +845,7 @@ public class QdrantService {
             // ⚠️ match 只能用 "value"。旧写法 "integer"/"keyword" 在 Qdrant 新版会直接 400：
             //    data did not match any variant of untagged enum MatchInterface
             // 2026-09-13 故障：全仓 9 处 match 有 8 处已改成 value，唯独 search() 这处漏改，
-            // 导致 /points/search 全部 400 → 检索恒空 → 小云答不出任何问题。
+            // 导致 /points/search 全部 400 → 检索恒空 → 小织答不出任何问题。
             ObjectNode tenantCond = should.addObject();
             tenantCond.put("key", "tenant_id");
             tenantCond.putObject("match").put("value", tenantId);

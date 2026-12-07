@@ -61,7 +61,7 @@ public class IntelligenceInferenceOrchestrator {
     private static final int MIN_TIMEOUT_SECONDS = 5;
     private static final int DEFAULT_MAX_TIMEOUT_SECONDS = 300;
     /**
-     * ai-advisor（小云对话）超时封顶。
+     * ai-advisor（小织对话）超时封顶。
      *
      * <p>D-868：从 20s 提到 45s。原因——D-856 把 QuickPath 输出上限压到 1024 token 后，
      * 生产实测单次预期 25-35 秒；而这里仍封顶 20s，等于「刚优化完就被砍断」：

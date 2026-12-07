@@ -248,7 +248,7 @@ module.exports = { abbr: abbr };
     </view>
   </view>
 
-  <!-- 小云 AI 助手浮动入口 -->
+  <!-- 小织 AI 助手浮动入口 -->
   <ai-assistant id="bundleSplitAiAssistant" notice-count="{{unreadNoticeCount}}" />
 
   <!-- D-517：通用可搜索选择器（当前工序 / 接手工人） -->

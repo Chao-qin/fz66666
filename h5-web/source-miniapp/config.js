@@ -6,14 +6,14 @@
  * 2. DEFAULT_BASE_URL（生产正式 API 域名）
  * 3. FALLBACK_BASE_URL（开发备用）
  *
- * 合法域名：已在微信公众平台「开发→开发管理→服务器域名」配置
- *   backend-226678-6-1405390085.sh.run.tcloudbase.com  // cspell:ignore tcloudbase
+ * 合法域名：需在微信公众平台「开发→开发管理→服务器域名」配置你方自有域名
+ *   api.your-domain.com（占位符，上线前替换）
  *
  * 安全要求：
  * - 小程序侧仅使用已备案的 HTTPS 域名或受控网关地址
  * - 不在前端源码、缓存或请求配置中保留内网 IP
  */
-const DEFAULT_BASE_URL = 'https://api.webyszl.cn';
+const DEFAULT_BASE_URL = 'https://api.your-domain.com';
 const FALLBACK_BASE_URL = DEFAULT_BASE_URL;
 
 /**
@@ -28,7 +28,10 @@ const DEBUG_MODE = false;
  * @returns {boolean} 是否为占位符地址
  */
 function isPlaceholderUrl(url) {
-  return !url || url.includes('YOUR_CLOUD_BACKEND_DOMAIN') || url === 'https://YOUR_CLOUD_BACKEND_DOMAIN';
+  return !url
+    || url.includes('YOUR_CLOUD_BACKEND_DOMAIN')
+    || url.includes('your-domain.com')
+    || url === 'https://YOUR_CLOUD_BACKEND_DOMAIN';
 }
 
 /**
@@ -55,9 +58,9 @@ function normalizeBaseUrl(url) {
 }
 
 const ALLOWED_DOMAINS = [
-  'api.webyszl.cn',
-  'webyszl.cn',
-  'www.webyszl.cn',
+  'api.your-domain.com',
+  'your-domain.com',
+  'www.your-domain.com',
   '.tcloudbase.com',
   '.service.tcloudbase.com',
   '.run.tcloudbase.com',
@@ -115,7 +118,7 @@ function getBaseUrl() {
           }
           // 2. Storage 里存的是旧的腾讯云托管默认域名或旧正式域名 → 更新为新地址
           const isOldCloudDomain = v.includes('backend-226678') || v.includes('frontend-226678');
-          const isLegacyFormalDomain = /^https:\/\/(www\.)?webyszl\.cn$/i.test(v);
+          const isLegacyFormalDomain = /^https:\/\/(www\.)?your-domain\.com$/i.test(v);
           if (isOldCloudDomain || isLegacyFormalDomain) {
             try { wx.setStorageSync('api_base_url', DEFAULT_BASE_URL); } catch (_) { /* ignore */ }
             return DEFAULT_BASE_URL;

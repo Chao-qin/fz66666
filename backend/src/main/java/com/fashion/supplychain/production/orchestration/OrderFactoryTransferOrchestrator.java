@@ -48,8 +48,8 @@ import java.util.Map;
  *
  * <p>调用入口：
  * <ul>
- *   <li>OrderFactoryTransferTool — AI 小云 "整单/部分转厂" 指令</li>
- *   <li>OrderFactoryTransferUndoTool — AI 小云 "撤回转单" 指令</li>
+ *   <li>OrderFactoryTransferTool — AI 小织 "整单/部分转厂" 指令</li>
+ *   <li>OrderFactoryTransferUndoTool — AI 小织 "撤回转单" 指令</li>
  * </ul>
  *
  * <p>通知机制：查询 t_user.factoryId = 目标工厂ID 的所有激活用户，逐一写入 t_sys_notice。
@@ -394,7 +394,7 @@ public class OrderFactoryTransferOrchestrator {
             notice.setTenantId(template.getTenantId());
             notice.setOrderNo(template.getOrderNo());
             notice.setToName(user.getUsername());
-            notice.setFromName("AI小云");
+            notice.setFromName("AI小织");
             notice.setTitle(template.getTitle());
             notice.setContent(template.getContent());
             notice.setNoticeType("factory_transfer");
@@ -409,7 +409,7 @@ public class OrderFactoryTransferOrchestrator {
         SysNotice n = new SysNotice();
         n.setTenantId(tenantId);
         n.setOrderNo(orderNo);
-        n.setFromName("AI小云");
+        n.setFromName("AI小织");
         n.setTitle("转厂变更通知");
         n.setContent(content);
         n.setNoticeType("factory_transfer");

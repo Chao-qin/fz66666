@@ -93,7 +93,7 @@ export default function StepWizardCard({ data, onSubmit }: StepWizardCardProps) 
     return (
       <div className={styles.card}>
         <div className={styles.successIcon}>✅</div>
-        <div className={styles.successText}>指令已提交，小云正在处理…</div>
+        <div className={styles.successText}>指令已提交，小织正在处理…</div>
       </div>
     );
   }

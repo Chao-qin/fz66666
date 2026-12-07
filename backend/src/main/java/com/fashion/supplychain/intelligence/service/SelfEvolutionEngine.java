@@ -41,7 +41,7 @@ public class SelfEvolutionEngine {
     ) {}
 
     public EvolutionProposal proposeFromResearch(String researchSummary) {
-        String systemPrompt = "你是小云AI自进化引擎。基于以下技术调研结果，提出1个具体的优化建议。\n"
+        String systemPrompt = "你是小织AI自进化引擎。基于以下技术调研结果，提出1个具体的优化建议。\n"
                 + "要求：\n"
                 + "1. 必须是可落地的具体改动（如调整参数、修改prompt片段、新增校验规则）\n"
                 + "2. 不能涉及代码文件修改（只允许配置/prompt/参数变更）\n"

@@ -107,15 +107,15 @@ export const choose = (seed: number, variants: string[]) => {
  *
  * 后端早已在 `emitSse("thinking", Map.of("stage","planning"))` /
  * `("stage","querying")` 里带上阶段，但前端此前**直接忽略** —— 无论后端在做什么，
- * 用户永远只看到同一句「小云正在整理思路，准备给你结论…」，叠加长耗时就成了
+ * 用户永远只看到同一句「小织正在整理思路，准备给你结论…」，叠加长耗时就成了
  * 「一直思考 / 到处都在思考」。
  *
  * 纯显示映射：不改任何超时、迭代、推理行为。
  */
 export const describeThinkingStage = (stage?: unknown): string => {
-  if (stage === 'planning') return '小云正在理解你的问题…';
-  if (stage === 'querying') return '小云正在查数据、核对结果…';
-  return '小云正在整理思路，准备给你结论…';
+  if (stage === 'planning') return '小织正在理解你的问题…';
+  if (stage === 'querying') return '小织正在查数据、核对结果…';
+  return '小织正在整理思路，准备给你结论…';
 };
 
 export const extractOrderNo = (text: string) => {

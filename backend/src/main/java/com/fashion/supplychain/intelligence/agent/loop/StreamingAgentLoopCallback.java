@@ -89,7 +89,7 @@ public class StreamingAgentLoopCallback implements AgentLoopCallback {
 
     @Override
     public void onCriticThinking() {
-        emitSse("thinking", Map.of("message", "小云正在进行最终思考核对与完善..."));
+        emitSse("thinking", Map.of("message", "小织正在进行最终思考核对与完善..."));
     }
 
     @Override
@@ -127,7 +127,7 @@ public class StreamingAgentLoopCallback implements AgentLoopCallback {
         // 关键：空判断必须放在 sanitize/deduplicate **之后**。
         // 清洗会剥离 prompt 内部标记与敏感内容，原始非空不代表清洗后非空——
         // 若把空串当 answer 发出去，前端 parseAiResponse 得到空 displayText，
-        // 会用「小云暂时无法给出回答」把用户已经看到的正常答案覆盖掉。
+        // 会用「小织暂时无法给出回答」把用户已经看到的正常答案覆盖掉。
         if (sanitized == null || sanitized.isBlank()) {
             log.warn("[StreamCallback] 审查后内容清洗为空，保留已发出的答案（原始长度={}）",
                     content == null ? 0 : content.length());
@@ -298,7 +298,7 @@ public class StreamingAgentLoopCallback implements AgentLoopCallback {
      * <p>今天出过两次线上事故，根因都是「绕过校验直接 emit」：
      * <ol>
      *   <li>补发审查版时，空判断写在 sanitize <b>之前</b>，清洗后变空串照样发出，
-     *       前端用兜底文案把用户已看到的正常答案覆盖成「小云暂时无法给出回答」；</li>
+     *       前端用兜底文案把用户已看到的正常答案覆盖成「小织暂时无法给出回答」；</li>
      *   <li>另有路径直接 {@code emitSse("answer", ...)}，各自手工准备内容，
      *       迟早有人忘记判空。</li>
      * </ol>

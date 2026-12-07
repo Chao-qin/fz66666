@@ -508,7 +508,7 @@ public class AgentLoopEngine {
         String budgetMsg = String.format(
                 "这个问题要处理的数据量较大，超出了单次对话预算（%s / %s token）。"
                         + "可以把问题问得具体一点（比如指定某个订单或某个工厂），"
-                        + "或联系管理员调大小云单次预算（xiaoyun.agent.token-budget）。",
+                        + "或联系管理员调大小织单次预算（xiaoyun.agent.token-budget）。",
                 ctx.getTotalTokens(), ctx.getTokenBudget());
         log.warn("[AgentLoop] 单次 Token 预算超限: {} > {}", ctx.getTotalTokens(), ctx.getTokenBudget());
         aiAgentTraceOrchestrator.finishRequest(ctx.getCommandId(), budgetMsg, "token_budget_exceeded",

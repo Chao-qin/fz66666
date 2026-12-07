@@ -61,7 +61,7 @@ const ServiceSidebar: React.FC = () => {
   const [pubType, setPubType] = useState<'info' | 'warning' | 'important'>('info');
 
   /*
-   * 仅平台超管（云裳智链）可发布平台通知 ——
+   * 仅平台超管（织云智造）可发布平台通知 ——
    * 这是平台方面向所有租户发布的更新通知，租户侧只能查看，不提供发布入口。
    * （user.isSuperAdmin 由 AuthContext 依据登录返回的 superAdmin 标志得出）
    */

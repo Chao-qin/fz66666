@@ -189,7 +189,7 @@ export function buildTicketPrintHtml(
       提醒：${esc(RETURN_POLICY)}
       ${goods > 0 && goods !== total ? `<br>商品 ${esc(formatMoney(goods))}${discount > 0 ? `&nbsp;&nbsp;优惠 ${esc(formatMoney(discount))}` : ''}` : ''}
     </div>
-    <div class="foot">小云 · 电子小票${h5Url ? ` · ${esc(h5Url)}` : ''}</div>
+    <div class="foot">小织 · 电子小票${h5Url ? ` · ${esc(h5Url)}` : ''}</div>
   </div>
 </body></html>`;
 }

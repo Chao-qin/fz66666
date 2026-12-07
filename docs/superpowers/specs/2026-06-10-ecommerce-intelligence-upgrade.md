@@ -177,7 +177,7 @@ CREATE TABLE t_ec_purchase_suggestion (
 - `STALE`：呆滞库存（30天无变动且高于安全库存2倍）
 
 **预警推送**：
-- 触发后推送到小云AI
+- 触发后推送到小织AI
 - 页面"智能库存"Tab展示预警列表
 - 支持一键生成采购建议
 
@@ -288,7 +288,7 @@ CREATE TABLE t_ec_purchase_suggestion (
 | `MaterialPurchaseOrchestrator` | 采购建议转正式采购单 |
 | `MaterialPurchaseService` | 创建采购单 |
 
-### 7.5 小云AI
+### 7.5 小织AI
 
 | 工具 | 用途 |
 |------|------|
@@ -327,7 +327,7 @@ CREATE TABLE t_ec_purchase_suggestion (
 - [ ] 订单拆分记录展示
 
 ### Phase 6: AI集成（0.5天）
-- [ ] 小云AI预警推送
+- [ ] 小织AI预警推送
 - [ ] 采购建议查询工具
 
 ### Phase 7: 测试验证（0.5天）
@@ -357,7 +357,7 @@ CREATE TABLE t_ec_purchase_suggestion (
 ### 场景3：库存预警 → 智能补货
 
 1. `StockAlertService` 检测到A款库存低于安全库存
-2. 推送预警到小云AI → 管理员收到提醒
+2. 推送预警到小织AI → 管理员收到提醒
 3. 管理员打开"智能库存"Tab → 查看补货建议
 4. 确认建议采购量 → 点击"转采购单"
 5. 系统调用 `MaterialPurchaseOrchestrator` 生成采购单
@@ -370,6 +370,6 @@ CREATE TABLE t_ec_purchase_suggestion (
 
 1. **一键操作**：预警列表支持批量生成采购建议
 2. **默认配置**：安全库存/仓库优先级有默认值，无需首次配置
-3. **智能提示**：每个操作都有小云AI引导
+3. **智能提示**：每个操作都有小织AI引导
 4. **状态透明**：订单拆分/仓库分配原因清晰展示
 5. **撤销灵活**：拆分记录支持取消，操作可逆

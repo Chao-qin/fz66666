@@ -10,7 +10,7 @@ import org.springframework.context.annotation.Lazy;
 import java.util.*;
 
 /**
- * 样板延期分析工具 — 通过小云AI对话分析打样/样衣延期情况。
+ * 样板延期分析工具 — 通过小织AI对话分析打样/样衣延期情况。
  */
 @Slf4j
 @Component

@@ -340,7 +340,7 @@ export function renderProgressInsight(insight: ProgressInsight): React.ReactNode
   return (
     <div className="u-mt-6" style={{ borderTop: '1px dashed var(--color-border)', paddingTop: 6 }}>
       <div className="u-d-flex u-ai-center u-gap-4 u-mb-6 u-fw-600 u-fs-11">
-        <span> 小云实时推演</span>
+        <span> 小织实时推演</span>
         <span style={{
           fontSize: 6, padding: '0 5px', borderRadius: 3,
           background: V_COLOR[verdict], color: 'var(--color-bg-base)',

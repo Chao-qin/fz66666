@@ -14,7 +14,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.context.annotation.Lazy;
 
 /**
- * 平台级智能聚合编排器（仅供超管/云裳智链平台使用）
+ * 平台级智能聚合编排器（仅供超管/织云智造平台使用）
  * <p>从 PRM/决策卡/巡检/工序记录中跨租户聚合，写入 t_ai_platform_aggregate；
  * 该编排器禁止暴露给普通租户接口，所有调用方必须自行做超管校验。</p>
  */

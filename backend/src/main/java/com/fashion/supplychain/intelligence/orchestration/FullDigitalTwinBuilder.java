@@ -12,7 +12,7 @@ import java.util.*;
 import java.util.concurrent.*;
 
 /**
- * 全模块数字孪生构建器 — 小云统一数据视图。
+ * 全模块数字孪生构建器 — 小织统一数据视图。
  * <p>
  * 从五大业务域并行拉取实时数据，构建企业全景快照：
  * <ol>
@@ -25,7 +25,7 @@ import java.util.concurrent.*;
  * </p>
  *
  * <p>与旧 DigitalTwinBuilderOrchestrator 的区别：
- * 旧版只读生产订单表；本版覆盖全模块，为小云「操作全系统」提供数据底座。</p>
+ * 旧版只读生产订单表；本版覆盖全模块，为小织「操作全系统」提供数据底座。</p>
  */
 @Slf4j
 @Service

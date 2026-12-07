@@ -120,7 +120,7 @@ export function buildUserManualHtml(): string {
 <html>
 <head>
 <meta charset="UTF-8" />
-<title>云裳智链 · 用户手册</title>
+<title>织云智造 · 用户手册</title>
 <style>
   body { margin: 0; padding: 0 8mm; font-size: 12px; line-height: 1.7; }
   h1 { font-size: 20px; text-align: center; margin: 18px 0 6px; }
@@ -149,7 +149,7 @@ export function buildUserManualHtml(): string {
 </head>
 <body>
   <div class="manual-cover">
-    <div class="manual-cover-title">云裳智链 · 用户手册</div>
+    <div class="manual-cover-title">织云智造 · 用户手册</div>
     <div class="manual-cover-sub">本手册由系统「教程中心」数据自动生成，与教程中心内容同源；界面如有更新，以系统实际为准</div>
     <div class="manual-cover-meta">
       生成日期：${generatedAt}<br />

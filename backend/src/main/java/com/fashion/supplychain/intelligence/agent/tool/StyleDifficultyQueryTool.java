@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * 小云 AI Agent Skill — 款式制作难度查询
+ * 小织 AI Agent Skill — 款式制作难度查询
  * <p>
  * 支持：
  * ① 按款号查询单款的 AI 难度分析摘要（imageInsight）

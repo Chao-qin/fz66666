@@ -116,7 +116,7 @@ export const MODULE_DESC: Record<string, string> = {
   [paths.appStore]: '应用与 API 智能对接',
   [paths.tenantManagement]: 'API 凭证与对接配置',
   [paths.customerManagement]: '平台客户与租户管理',
-  [paths.intelligenceCenter]: '问小云、巡检与智能分析',
+  [paths.intelligenceCenter]: '问小织、巡检与智能分析',
   [paths.cockpit]: '经营驾驶舱',
 };
 

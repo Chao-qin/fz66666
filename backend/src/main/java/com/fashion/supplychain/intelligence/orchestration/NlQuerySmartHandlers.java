@@ -755,7 +755,7 @@ public class NlQuerySmartHandlers {
             sb.append(String.format("• 历史累计扫码：%d 件\n", totalScanQty));
 
             sb.append("\n💡 更多工资功能：\n");
-            sb.append("• 个人工资明细 — 在小云AI对话框输入「查询我的工资」\n");
+            sb.append("• 个人工资明细 — 在小织AI对话框输入「查询我的工资」\n");
             sb.append("• 工资异常检测 — 输入「检测工资异常」\n");
             sb.append("• 月度工资汇总 — 输入「本月工资汇总」\n");
             sb.append("• 工资结算审批 — 管理员输入「审批工资」");

@@ -1,5 +1,5 @@
 /**
- * FloatingTrigger — 小云悬浮浮标（可拖拽、边缘吸附、待办红点）
+ * FloatingTrigger — 小织悬浮浮标（可拖拽、边缘吸附、待办红点）
  */
 import React from 'react';
 import { CuteCloudTrigger } from '@/components/common/XiaoyunCloudAvatar';
@@ -31,7 +31,7 @@ const FloatingTrigger: React.FC<FloatingTriggerProps> = ({
       className={`${cloudStyles.triggerBtn} ${isActiveDrag ? cloudStyles.triggerDragging : ''} ${isDocked && !isOpen && !isTaskPanelOpen ? cloudStyles.triggerDocked : ''} ${isDocked && triggerPos.edge === 'right' ? cloudStyles.triggerDockedRight : ''}`}
       style={{ left: triggerPos.x, top: triggerPos.y }}
       onMouseDown={onMouseDown}
-      title="召唤小云智能助手"
+      title="召唤小织智能助手"
     >
       <CuteCloudTrigger size={56} active={isOpen || isTaskPanelOpen} />
       {!isOpen && !isTaskPanelOpen && visiblePendingCount > 0 && (

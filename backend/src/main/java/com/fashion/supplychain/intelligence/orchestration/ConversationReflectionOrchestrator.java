@@ -39,7 +39,7 @@ public class ConversationReflectionOrchestrator {
      * <p>生产实证（2026-10-25 01:06）：一轮对话在 20 秒内触发 5 次 reflection，
      * 合计 35.8 秒 LLM 调用（scene=reflection，2.4/5.5/5.5/12.7/9.7s），
      * 全部跑在 fashion-async-* 线程池上——这些线程被占满后，后续请求的异步任务只能排队，
-     * 是「小云整体变慢」的放大器。
+     * 是「小织整体变慢」的放大器。
      */
     @org.springframework.beans.factory.annotation.Value("${system.reflection.minIntervalMs:30000}")
     private long reflectionMinIntervalMs;
@@ -141,7 +141,7 @@ public class ConversationReflectionOrchestrator {
 
     private String buildCriticPrompt(String userMessage, String assistantResponse, String toolResults) {
         return String.format("""
-                你是小云的质量审查器。审查以下对话，评估AI助手回复的质量。
+                你是小织的质量审查器。审查以下对话，评估AI助手回复的质量。
                 
                 ## 用户问题
                 %s

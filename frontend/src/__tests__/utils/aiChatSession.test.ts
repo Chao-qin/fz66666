@@ -43,11 +43,11 @@ describe('SSE防御式消息创建逻辑 - P0修复验证', () => {
     const aiMsgId = 'a-001';
     let messages: Message[] = [{ id: 'u-001', role: 'user', text: '你好' }];
 
-    messages = [...messages, { id: aiMsgId, role: 'ai', text: '小云正在整理思路…' }];
+    messages = [...messages, { id: aiMsgId, role: 'ai', text: '小织正在整理思路…' }];
     expect(messages.find(m => m.id === aiMsgId)).toBeDefined();
 
-    messages = simulateAnswerEvent(messages, aiMsgId, '你好！我是小云');
-    expect(messages.find(m => m.id === aiMsgId)?.text).toBe('你好！我是小云');
+    messages = simulateAnswerEvent(messages, aiMsgId, '你好！我是小织');
+    expect(messages.find(m => m.id === aiMsgId)?.text).toBe('你好！我是小织');
   });
 
   it('P0修复：answer事件先于thinking到达时，仍能创建消息', () => {

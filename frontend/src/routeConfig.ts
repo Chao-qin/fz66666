@@ -418,7 +418,7 @@ const pageMetaMap: Record<string, PageMeta> = {
   '/intelligence': {
     label: '智能中心',
     suggestions: [
-      '🤖 小云AI能力中心',
+      '🤖 小织AI能力中心',
       '📊 AI执行轨迹',
       '🔍 AI建议采纳率',
       '⚙️ AI模型配置',

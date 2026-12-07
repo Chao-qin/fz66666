@@ -97,7 +97,7 @@ public class PendingTaskOrchestrator {
     @Autowired private MaterialPurchaseQueryHelper materialPurchaseQueryHelper;
     @Autowired private ProductionExceptionReportService exceptionReportService;
     @Autowired private ProductionOrderService productionOrderService;
-    // D-237：统计质检不合格件数用，让小云能感知已经发生的质检异常
+    // D-237：统计质检不合格件数用，让小织能感知已经发生的质检异常
     @Autowired private ProductionProcessTrackingService processTrackingService;
     @Autowired private StyleInfoService styleInfoService;
     @Autowired private PayrollSettlementOrchestrator payrollSettlementOrchestrator;
@@ -204,7 +204,7 @@ public class PendingTaskOrchestrator {
         // qualityTaskCount 取到的始终是 undefined，建议卡片从来没显示出来过。
         summary.setOverdueOrderCount(countOfAccumulator(accumulators, "OVERDUE_ORDER"));
         summary.setQualityTaskCount(countOfAccumulator(accumulators, "QUALITY_INSPECT"));
-        // D-237：质检不合格件数——用户要求「质检有问题的记录要让小云也知道」
+        // D-237：质检不合格件数——用户要求「质检有问题的记录要让小织也知道」
         summary.setQualityDefectCount(countQualityDefects());
 
         PendingTaskDTO topUrgent = active.stream()
@@ -800,9 +800,9 @@ public class PendingTaskOrchestrator {
     }
 
     /**
-     * 协作任务（小云个人创建/领取）：把「我创建且未完成」+「我领取且未完成」的协作任务并入全域待办。
+     * 协作任务（小织个人创建/领取）：把「我创建且未完成」+「我领取且未完成」的协作任务并入全域待办。
      * 创建人字段（creatorName/creatorId）D-314 起在 createTask 时落库，存量任务无创建人则按领取人兜底。
-     * 深链用 xiaoyun://tasks 协议，前端 TaskAggregationPanel 识别后打开小云协作任务面板并定位到该任务。
+     * 深链用 xiaoyun://tasks 协议，前端 TaskAggregationPanel 识别后打开小织协作任务面板并定位到该任务。
      */
     private List<PendingTaskDTO> collectCollaborationTasks() {
         TenantAssert.assertTenantContext();
@@ -841,7 +841,7 @@ public class PendingTaskOrchestrator {
             dto.setDescription(desc);
             dto.setOrderNo(safe(t.getOrderNo()));
             dto.setStyleNo(safe(t.getStyleNo()));
-            // 深链打开小云协作任务面板（前端识别 xiaoyun:// 协议）
+            // 深链打开小织协作任务面板（前端识别 xiaoyun:// 协议）
             dto.setDeepLinkPath("xiaoyun://tasks?taskId=" + t.getId());
             dto.setPriority("CRITICAL".equals(t.getPriority()) || "HIGH".equals(t.getPriority()) ? "high"
                     : "LOW".equals(t.getPriority()) ? "low" : "medium");

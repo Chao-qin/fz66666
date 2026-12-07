@@ -51,23 +51,23 @@ export function useMoodGreeting(
 
           if (overdueOrderCount >= 5 || highRiskOrderCount >= 3) {
             newMood = 'urgent';
-            greeting = `${timeGreet} 我是小云～有什么需要帮忙的，直接问我就好！`;
+            greeting = `${timeGreet} 我是小织～有什么需要帮忙的，直接问我就好！`;
           } else if (overdueOrderCount > 0 || highRiskOrderCount > 0) {
             newMood = 'curious';
-            greeting = `${timeGreet} 我是小云～订单、生产、仓库的问题都可以问我哦！`;
+            greeting = `${timeGreet} 我是小织～订单、生产、仓库的问题都可以问我哦！`;
           } else if (todayScanCount > 100) {
             newMood = 'success';
-            greeting = `${timeGreet} 我是小云～今天运行挺稳的，有什么想了解的随时说！`;
+            greeting = `${timeGreet} 我是小织～今天运行挺稳的，有什么想了解的随时说！`;
           } else {
             newMood = 'normal';
-            greeting = `${timeGreet} 我是小云～有什么可以帮你的，尽管问！`;
+            greeting = `${timeGreet} 我是小织～有什么可以帮你的，尽管问！`;
           }
           setMood(newMood);
           setMessages([{ ...INITIAL_MSG, text: greeting }]);
         }
       } catch {
         setMood('normal');
-        setMessages([{ ...INITIAL_MSG, text: '你好呀～我是小云，有什么可以帮你的吗？' }]);
+        setMessages([{ ...INITIAL_MSG, text: '你好呀～我是小织，有什么可以帮你的吗？' }]);
       }
     };
     fetchStatus();

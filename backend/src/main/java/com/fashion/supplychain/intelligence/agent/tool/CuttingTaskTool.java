@@ -15,14 +15,14 @@ import org.springframework.context.annotation.Lazy;
 import java.util.*;
 
 /**
- * 裁剪单创建工具 — 让管理者通过小云AI对话快速创建裁剪任务
+ * 裁剪单创建工具 — 让管理者通过小织AI对话快速创建裁剪任务
  * 支持操作：create(创建裁剪单)
  * 前置条件：需提供款号+颜色尺码数量
  */
 @Slf4j
 @Component
 @Lazy
-@AgentToolDef(name = "tool_cutting_task_create", description = "裁剪单创建工具，让管理者通过小云AI对话快速创建裁剪任务", domain = ToolDomain.PRODUCTION, readOnly = false)
+@AgentToolDef(name = "tool_cutting_task_create", description = "裁剪单创建工具，让管理者通过小织AI对话快速创建裁剪任务", domain = ToolDomain.PRODUCTION, readOnly = false)
 public class CuttingTaskTool extends AbstractAgentTool {
 
     @Autowired

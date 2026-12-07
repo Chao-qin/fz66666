@@ -36,7 +36,7 @@ public class IntelligenceController {
         return Result.success(skillChainExecutionOrchestrator.listAvailableSkills());
     }
 
-    // ── 小云待办任务聚合 ──
+    // ── 小织待办任务聚合 ──
     @GetMapping("/pending-tasks/my")
     public Result<List<com.fashion.supplychain.intelligence.dto.PendingTaskDTO>> getMyPendingTasks() {
         return Result.success(pendingTaskOrchestrator.getMyPendingTasks());

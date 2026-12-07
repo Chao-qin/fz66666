@@ -1,6 +1,6 @@
-# 服装供应链管理系统
+# 织云智造（服装 MES）
 
-三端协同的企业级服装供应链管理系统，支持 PC 管理后台、微信小程序工厂扫码、H5移动端、完整的业务编排后端。
+三端协同的企业级服装智能制造执行系统（MES），支持 PC 管理后台、微信小程序工厂扫码、H5 移动端与完整的业务编排后端。
 
 **业务流程**：款式设计 → 采购面料 → 生产订单 → 裁剪分菲 → 工序扫码 → 质检入库 → 财务结算
 
@@ -47,6 +47,21 @@ docker compose -f docker-compose.dev.yml up -d --build
 
 > 首次启动需下载 Maven/npm 依赖并执行全量 Flyway 迁移，耗时较久；
 > 若 Docker 共享目录下 HMR 不生效，在 `.env` 中设置 `CHOKIDAR_USEPOLLING=true`。
+
+---
+
+## 🏷️ 品牌与合规信息（fork 后必改）
+
+当前品牌为 **织云智造 / Zhiyun MES**，AI 助手为 **小织 / Xiaozhi**。以下位置仍是占位符，正式上线前必须替换为你方自有信息：
+
+| 位置 | 变量 | 说明 |
+|---|---|---|
+| `frontend/src/config/brand.ts` | `company` / `icp` / `police` / `email` / `domain` | 公司主体、ICP 备案、公网安备、客服邮箱 |
+| `miniprogram/config.js` | `DEFAULT_BASE_URL` / `ALLOWED_DOMAINS` | 小程序 API 域名 |
+| `miniprogram/project.config.json` | `appid` | 微信小程序 appid（当前 `touristappid`） |
+| `backend/src/main/resources/application*.yml`、`deploy/lighthouse/Caddyfile`、`cloudbaserc.json` | `your-domain.com` | 生产域名占位符 |
+
+> `XXXX` 与 `your-domain.com` 不代表任何真实备案号、公司或域名；请勿沿用原项目信息。
 
 ---
 
@@ -105,9 +120,9 @@ Controller → Orchestrator → Service → Mapper
 | [模块与职责快速查询表.md](模块与职责快速查询表.md) | 各模块职责与接口速查 |
 | [系统定位与领域说明.md](系统定位与领域说明.md) | 系统定位与业务领域说明 |
 | [.github/copilot-instructions.md](.github/copilot-instructions.md) | AI 开发助手参考指令 |
-| [docs/小云智能体能力地图-20260325.md](docs/小云智能体能力地图-20260325.md) | 小云已接入能力、指令覆盖、缺口清单与更新记录 |
+| [docs/小织智能体能力地图-20260325.md](docs/小织智能体能力地图-20260325.md) | 小织已接入能力、指令覆盖、缺口清单与更新记录 |
 
-**技术文档（docs/）**：扫码系统、小程序开发、Modal 组件、日期选择器、多租户配置、工资结算、小云智能体能力地图等
+**技术文档（docs/）**：扫码系统、小程序开发、Modal 组件、日期选择器、多租户配置、工资结算、小织智能体能力地图等
 
 **部署文档（deployment/）**：数据库配置、部署说明、小程序发布指南
 
@@ -138,7 +153,7 @@ Controller → Orchestrator → Service → Mapper
 - 支持拼音首字母/全拼模糊匹配
 - 搜索无结果时一键跳转AI面板
 
-### 💬 AI 助手（小云）
+### 💬 AI 助手（小织）
 - 多轮对话历史，气泡式UI展示
 - 页面上下文感知，自动理解当前场景
 - 知识库混合检索（语义+关键词+热度）

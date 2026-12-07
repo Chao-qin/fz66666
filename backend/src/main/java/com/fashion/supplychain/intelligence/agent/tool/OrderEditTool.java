@@ -20,7 +20,7 @@ import java.time.LocalTime;
 import java.util.*;
 
 /**
- * 订单业务字段编辑工具 — 让管理者通过小云AI对话修改订单核心字段
+ * 订单业务字段编辑工具 — 让管理者通过小织AI对话修改订单核心字段
  * 支持字段：remarks(备注)、expectedShipDate(预计出货日)、urgencyLevel(紧急程度)、
  *          plannedEndDate(计划完成日期)、factoryName(工厂名称)、company(客户名称)
  * 前置条件：orderId 必填，至少修改一个字段

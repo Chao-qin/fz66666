@@ -97,7 +97,7 @@ public class AdvisorSessionOrchestrator {
     }
 
     /**
-     * D-871：按用户拉最近消息（跨会话，按时间倒序，供前端打开小云时恢复历史）。
+     * D-871：按用户拉最近消息（跨会话，按时间倒序，供前端打开小织时恢复历史）。
      * 与 {@link #listSessionMessages} 的区别：不限 sessionId，换设备/换 session 也能看到。
      */
     public List<HyperAdvisorSession> listRecentMessages(Long tenantId, String userId, int limit) {

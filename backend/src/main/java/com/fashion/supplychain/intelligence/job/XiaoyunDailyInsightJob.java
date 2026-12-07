@@ -60,7 +60,7 @@ public class XiaoyunDailyInsightJob {
                 UserContext ctx = new UserContext();
                 ctx.setTenantId(tenantId);
                 ctx.setUserId("SYSTEM_JOB");
-                ctx.setUsername("小云每日洞察");
+                ctx.setUsername("小织每日洞察");
                 UserContext.set(ctx);
                 try {
                     generateForTenant(tenantId, today);
@@ -122,7 +122,7 @@ public class XiaoyunDailyInsightJob {
         try {
             com.fashion.supplychain.intelligence.dto.CollaborationDispatchRequest req =
                     new com.fashion.supplychain.intelligence.dto.CollaborationDispatchRequest();
-            req.setTitle("小云每日简报 — " + LocalDate.now());
+            req.setTitle("小织每日简报 — " + LocalDate.now());
             req.setInstruction(morningContent);
             req.setTargetRole(overdue >= 5 ? "生产主管" : "跟单");
             collaborationDispatchOrchestrator.dispatch(req);

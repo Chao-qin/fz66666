@@ -96,7 +96,7 @@ public class ToolDiscoveryRag {
         ENTITY_PATTERNS.add(new EntityPattern("STYLE_NO", 
             "(款号[：:]?[A-Z0-9\\-]+|[A-Z]{2,}[-]?\\d{3,}[-]?\\w*)", "款号"));
         ENTITY_PATTERNS.add(new EntityPattern("FACTORY_NAME", 
-            "(东方制衣|云裳|智联|锦和|恒润|华鑫)", "工厂名"));
+            "(东方制衣|织云|智联|锦和|恒润|华鑫)", "工厂名"));
         ENTITY_PATTERNS.add(new EntityPattern("PHONE", 
             "(1[3-9]\\d{9}|\\d{3,4}[-]?\\d{7,8})", "电话"));
         

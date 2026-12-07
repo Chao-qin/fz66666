@@ -151,7 +151,7 @@ docker compose -f /opt/fz66666/deploy/lighthouse/docker-compose.yml exec -T mysq
 docker compose -f /opt/fz66666/deploy/lighthouse/docker-compose.yml exec -T mysql \
   mysql -uroot -p'<密码>' fashion_supplychain \
   -e "SELECT COUNT(*) FROM t_user; SELECT COUNT(*) FROM t_production_order;"
-# 对照云托管后台同表数量（或问小云"系统里有多少用户/订单"）
+# 对照云托管后台同表数量（或问小织"系统里有多少用户/订单"）
 ```
 
 > 导完先别动云托管那边的库——它是回滚保险，观察一周没问题再处理。
@@ -166,14 +166,14 @@ bash /opt/fz66666/deploy/lighthouse/deploy-app.sh
 
 Caddy 需要域名解析到服务器才能签证书。**先切 DNS 再启动 Caddy**（或先启动也行，会自动重试）：
 
-- DNS 控制台：`api.webyszl.cn` 和 `www.webyszl.cn` 的 A 记录 → 服务器 IP，TTL 改 600
+- DNS 控制台：`api.your-domain.com` 和 `www.your-domain.com` 的 A 记录 → 服务器 IP，TTL 改 600
 - Caddy 自动签发 Let's Encrypt，续期全自动，零维护
 
 ## 6. 验证（DNS 生效后）
 
-- 浏览器开 https://www.webyszl.cn → 登录 → 抽查订单/库存页
+- 浏览器开 https://www.your-domain.com → 登录 → 抽查订单/库存页
 - 小程序真机 → 登录/扫码 → 抽查
-- `curl https://api.webyszl.cn/actuator/health`
+- `curl https://api.your-domain.com/actuator/health`
 
 ## 7. 自动部署（推代码即更新）
 
@@ -266,9 +266,9 @@ NOTIFY_WEBHOOK=https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=xxx   # 企�
 - 云托管环境**先别删**；DNS 改回原记录即回滚，5 分钟内恢复
 - 观察一周稳定后：云托管删 backend/frontend/h5/my-qdrant/my-redis 服务（MySQL 导出留档后再退订）
 
-## 9. 数据库管理台（db.webyszl.cn）
+## 9. 数据库管理台（db.your-domain.com）
 
-- **CloudBeaver**（DBeaver 官方 Web 版）跑在 compose 里（`cloudbeaver` 服务，端口 8978），Caddy 反代对外提供 HTTPS 入口 db.webyszl.cn，**不直接开端口**
+- **CloudBeaver**（DBeaver 官方 Web 版）跑在 compose 里（`cloudbeaver` 服务，端口 8978），Caddy 反代对外提供 HTTPS 入口 db.your-domain.com，**不直接开端口**
 - 只允许内网连库（`jdbc:mysql://mysql:3306`），CloudBeaver → MySQL 流量不出服务器；管理台设置持久化在 `cloudbeaver-data` 卷
 - D-435 起替换原 phpMyAdmin（更现代：暗色模式/SQL 自动补全/手机浏览器可用）；phpMyAdmin 容器已退役
 - ⚠️ **CloudBeaver 建议按需启动**：它是查库工具、不在业务链路上，常驻没有必要。
@@ -278,7 +278,7 @@ NOTIFY_WEBHOOK=https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=xxx   # 企�
 - 更正（2026-09-17）：曾把"部署被阻塞"归因于 CloudBeaver 触发内存守卫，
   用户实测 `free -m` available **1913MB** 远高于 1200MB 阈值，**该归因已被推翻**。
   排查部署不上线请走 §7 的逐关流程，不要先怀疑内存。
-- **首次使用**：① 打开 db.webyszl.cn → 按向导创建管理员账号（自己起，记住即可）→ ② 左侧点「服装66666 业务库」→ 输一次 MySQL root 密码（服务器 `.env` 的 `MYSQL_ROOT_PASSWORD`）并勾选保存
+- **首次使用**：① 打开 db.your-domain.com → 按向导创建管理员账号（自己起，记住即可）→ ② 左侧点「服装66666 业务库」→ 输一次 MySQL root 密码（服务器 `.env` 的 `MYSQL_ROOT_PASSWORD`）并勾选保存
 - 预置连接配置：`cloudbeaver/conf/initial-data-sources.conf`（**不含密码**，密码首次连接时输入；若预置连接未出现，在界面里 Add Connection 选 MySQL 手动加一次：host 填 `mysql`）
 - 第一次打开库会下载 MySQL 驱动（约 10~30 秒），属正常
 - 导入大文件：CloudBeaver SQL 编辑器支持执行大 SQL；整库恢复仍建议命令行（见第 6 节迁移命令）

@@ -8,7 +8,7 @@ import styles from './BrandLoader.module.css';
  *
  * <p><b>为什么要有这一个组件</b>：此前全站加载写法有 4 套并存 ——
  * AntD {@code <Spin>} 直接用（122 个文件）、AntD {@code Skeleton}（20 个）、
- * 自定义 loading 类名（16 个）、以及小云吉祥物局部使用。
+ * 自定义 loading 类名（16 个）、以及小织吉祥物局部使用。
  * 同一个「正在加载」在不同页面长得不一样，尺寸、动效、文案全是各自发挥。
  *
  * <p><b>本组件的定位</b>：<b>唯一的</b>加载入口。所有页面/组件的加载态都应该用它，
@@ -18,7 +18,7 @@ import styles from './BrandLoader.module.css';
  * <ul>
  *   <li>{@code < 32px} → 极简云标 {@link BrandMark}。
  *       吉祥物有眼嘴光环双环，16px 下会糊成一个蓝点（实测确认）。</li>
- *   <li>{@code >= 32px} → 小云吉祥物 {@link XiaoyunCloudAvatar}。
+ *   <li>{@code >= 32px} → 小织吉祥物 {@link XiaoyunCloudAvatar}。
  *       五官与呼吸光环在此尺寸才有可读性。</li>
  * </ul>
  * 传入 size 即自动选型，调用方无需关心这条规则。
@@ -33,7 +33,7 @@ import styles from './BrandLoader.module.css';
  * }</pre>
  */
 
-/** 低于此尺寸使用极简云标，高于则用小云吉祥物 */
+/** 低于此尺寸使用极简云标，高于则用小织吉祥物 */
 export const MARK_MAX_SIZE = 32;
 
 export type BrandLoaderSize = 16 | 18 | 20 | 24 | 32 | 40 | 48 | 64 | 96 | 140;

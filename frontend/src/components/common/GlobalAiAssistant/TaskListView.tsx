@@ -18,7 +18,7 @@ const PRIORITY_CONFIG: Record<string, { label: string; color: string; bg: string
 
 /**
  * 业务分类元数据：与后端 PendingTaskOrchestrator.CATEGORY_META 保持一致，
- * 统一待办面板按此分类分组展示，保证 PC/手机端/小云口径一致。
+ * 统一待办面板按此分类分组展示，保证 PC/手机端/小织口径一致。
  */
 const CATEGORY_META: Record<string, string> = {
   CUTTING_TASK: '裁剪任务',

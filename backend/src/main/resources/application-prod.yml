@@ -96,7 +96,7 @@ fashion:
 # 生产环境 CORS（允许微信云托管默认域名和自定义域名）
 app:
   cors:
-    allowed-origin-patterns: ${APP_CORS_ALLOWED_ORIGIN_PATTERNS:https://*.tcloudbase.com,https://*.ap-shanghai.service.tcloudbase.com,https://www.webyszl.cn,https://webyszl.cn,https://api.webyszl.cn,https://h5.webyszl.cn}
+    allowed-origin-patterns: ${APP_CORS_ALLOWED_ORIGIN_PATTERNS:https://*.tcloudbase.com,https://*.ap-shanghai.service.tcloudbase.com,https://www.your-domain.com,https://your-domain.com,https://api.your-domain.com,https://h5.your-domain.com}
     allow-credentials: true
   security:
     # 生产环境必须配置 APP_SECURITY_PII_ENCRYPTION_KEY 专属密钥
@@ -183,7 +183,7 @@ ai:
     # 留空 = 不传该参数（部分提供方不认）。代码同时兼容 float 数组与 base64 两种返回。
     encoding-format: ${AI_EMBEDDING_ENCODING_FORMAT:}
 
-# 小云 AI Agent 运行参数（运维可调，无需改代码）
+# 小织 AI Agent 运行参数（运维可调，无需改代码）
 xiaoyun:
   agent:
     max-system-prompt-chars: ${XIAOYUN_MAX_PROMPT_CHARS:8000}

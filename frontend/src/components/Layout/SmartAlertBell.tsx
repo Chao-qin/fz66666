@@ -60,7 +60,7 @@ const SmartAlertBellBody: React.FC<{
     dismissNoticeLocally,
   } = alertData;
 
-  // P1-3: 小云主动洞察（Redis 未读列表）
+  // P1-3: 小织主动洞察（Redis 未读列表）
   const { insights: proactiveInsights, markRead: markInsightRead } = insightsState;
 
   return (
@@ -69,18 +69,18 @@ const SmartAlertBellBody: React.FC<{
         {loading && (
           <div className="sap-loading">
             <XiaoyunCloudAvatar size={34} active loading />
-            <span>小云正在整理提醒，请稍等一下…</span>
+            <span>小织正在整理提醒，请稍等一下…</span>
           </div>
         )}
 
         {!loading && (
           <div className="sap-body-scroll">
 
-            {/* ── P1-3: 小云主动洞察（Redis 未读，最顶部） ── */}
+            {/* ── P1-3: 小织主动洞察（Redis 未读，最顶部） ── */}
             {proactiveInsights.length > 0 && (
               <div className="sap-section">
                 <div className="sap-section-title">
-                  <RobotOutlined style={{ color: 'var(--color-accent-purple)' }} /> 小云主动洞察
+                  <RobotOutlined style={{ color: 'var(--color-accent-purple)' }} /> 小织主动洞察
                   <Badge count={proactiveInsights.length} size="small"
                     style={{ marginLeft: 8, background: 'var(--color-error)', boxShadow: 'none' }} />
                 </div>

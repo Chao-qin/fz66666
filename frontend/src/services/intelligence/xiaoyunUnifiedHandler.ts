@@ -1,12 +1,12 @@
 /**
- * 小云统一事件处理器 — 接收后端 EnhancedStreamingCallback 推送的所有事件类型。
+ * 小织统一事件处理器 — 接收后端 EnhancedStreamingCallback 推送的所有事件类型。
  *
  * 新增事件类型（在原有 thinking/tool_call/tool_result/answer/done 基础上）：
  *   step_progress  → 步骤进度（当前第几步/总几步）
  *   tool_executing → 工具执行中动画（图标+消息）
  *   data_card      → 结构化数据卡片（图表/操作卡/报表）
  *   time_budget    → 时间预算（已用/剩余）
- *   xiaoyun_mood   → 小云表情切换（思考/搜索/计算/开心/警告/完成）
+ *   xiaoyun_mood   → 小织表情切换（思考/搜索/计算/开心/警告/完成）
  *
  * 使用方式：
  *   import { createXiaoyunHandler } from './xiaoyunUnifiedHandler';
@@ -85,7 +85,7 @@ export interface XiaoyunCallbacks {
   onDone?: () => void;
 }
 
-// ===== 小云表情图标映射 =====
+// ===== 小织表情图标映射 =====
 
 const MOOD_ICONS: Record<XiaoyunMood, string> = {
   thinking: '💭',
@@ -97,9 +97,9 @@ const MOOD_ICONS: Record<XiaoyunMood, string> = {
 };
 
 const MOOD_MESSAGES: Record<XiaoyunMood, string> = {
-  thinking: '小云正在思考...',
-  searching: '小云正在查询数据...',
-  calculating: '小云正在分析...',
+  thinking: '小织正在思考...',
+  searching: '小织正在查询数据...',
+  calculating: '小织正在分析...',
   happy: '查询完成！',
   warning: '遇到了点小问题',
   done: '回答已生成',
@@ -183,7 +183,7 @@ export function createXiaoyunHandler(callbacks: XiaoyunCallbacks) {
           break;
 
         case 'max_iterations_exceeded':
-          callbacks.onError?.(data?.message || '当前问题较复杂，小云已尽力分析，请尝试分步提问');
+          callbacks.onError?.(data?.message || '当前问题较复杂，小织已尽力分析，请尝试分步提问');
           break;
 
         case 'done':
@@ -191,7 +191,7 @@ export function createXiaoyunHandler(callbacks: XiaoyunCallbacks) {
           break;
       }
     } catch (e) {
-      console.warn('[小云] 事件解析失败:', eventType, e);
+      console.warn('[小织] 事件解析失败:', eventType, e);
     }
   };
 }
@@ -199,28 +199,28 @@ export function createXiaoyunHandler(callbacks: XiaoyunCallbacks) {
 // ===== 辅助函数 =====
 
 /**
- * 自定义小云表情图标
+ * 自定义小织表情图标
  */
 export function customizeMoodIcons(icons: Partial<Record<XiaoyunMood, string>>): void {
   Object.assign(MOOD_ICONS, icons);
 }
 
 /**
- * 自定义小云表情文案
+ * 自定义小织表情文案
  */
 export function customizeMoodMessages(messages: Partial<Record<XiaoyunMood, string>>): void {
   Object.assign(MOOD_MESSAGES, messages);
 }
 
 /**
- * 获取小云表情图标
+ * 获取小织表情图标
  */
 export function getMoodIcon(mood: XiaoyunMood): string {
   return MOOD_ICONS[mood] || '🤔';
 }
 
 /**
- * 获取小云表情文案
+ * 获取小织表情文案
  */
 export function getMoodMessage(mood: XiaoyunMood): string {
   return MOOD_MESSAGES[mood] || '处理中...';

@@ -120,7 +120,7 @@ Page({
       return;
     }
     this._pendingOrderId = (options && options.orderId) ? decodeURIComponent(options.orderId) : '';
-    // D-516：支持 ?filter=overdue 直达「延期」筛选（小云帮助中心的逾期提醒 chip 等深链入口）
+    // D-516：支持 ?filter=overdue 直达「延期」筛选（小织帮助中心的逾期提醒 chip 等深链入口）
     var filterKey = (options && options.filter) || '';
     var filterValid = STATUS_FILTERS.some(function (f) { return f.key === filterKey; });
     this.setData({
@@ -483,7 +483,7 @@ Page({
     });
   },
 
-  /* ======== 通知数量（小云 AI 助手浮标） ======== */
+  /* ======== 通知数量（小织 AI 助手浮标） ======== */
   _loadUnreadCount: function () {
     return api.notice.unreadCount()
       .then(function (res) {

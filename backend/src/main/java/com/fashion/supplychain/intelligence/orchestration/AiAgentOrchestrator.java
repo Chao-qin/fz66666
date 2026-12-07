@@ -53,7 +53,7 @@ public class AiAgentOrchestrator {
      * D-702：确定性查询直查分流器。
      *
      * <p>用 {@code required = false}：这是**性能优化**而非功能依赖，
-     * Bean 缺失时应退化为主链路照常工作，而不是让整个小云不可用。
+     * Bean 缺失时应退化为主链路照常工作，而不是让整个小织不可用。
      */
     @Autowired(required = false)
     private DirectQueryRouter directQueryRouter;
@@ -636,12 +636,12 @@ public class AiAgentOrchestrator {
     /** 保留：模型未启用时的纯模板回答（仅当模型不可用时走） */
     private String getDefaultAnswer(String userMessage) {
         if (userMessage == null || userMessage.isBlank()) {
-            return "你好！我是小云，你的服装供应链智能助手。有什么可以帮到你的？";
+            return "你好！我是小织，你的服装供应链智能助手。有什么可以帮到你的？";
         }
         String msg = userMessage.toLowerCase();
         // 问候类
         if (msg.contains("你好") || msg.contains("hi") || msg.contains("hello")) {
-            return "你好！我是小云，你的服装供应链智能助手。有什么可以帮到你的？";
+            return "你好！我是小织，你的服装供应链智能助手。有什么可以帮到你的？";
         }
         // 帮助类
         if (msg.contains("帮助") || msg.contains("怎么使用") || msg.contains("怎么操作")) {
@@ -675,7 +675,7 @@ public class AiAgentOrchestrator {
      * D-871：保存一轮主对话到 t_hyper_advisor_session（会话键 = chat-{userId}）。
      *
      * <p>此前主链路（AiAgentOrchestrator）从未写入历史表，只有 HyperAdvisor 另一条链路在写，
-     * 导致用户每次打开小云都是新界面。保存失败只留痕，绝不影响回答主流程。
+     * 导致用户每次打开小织都是新界面。保存失败只留痕，绝不影响回答主流程。
      */
     private void persistConversationTurn(String question, String answer) {
         if (advisorSessionOrchestrator == null) return;
@@ -960,7 +960,7 @@ public class AiAgentOrchestrator {
             if (!cb.isTerminalEmitted() && (cb.getFinalContent() == null || cb.getFinalContent().isBlank())) {
                 log.warn("[AiAgent-Stream] 循环结束但未发出终止事件（loopResult={}），补发兜底回答", loopResult);
                 emitSse(emitter, "answer", java.util.Map.of(
-                        "content", "小云这次没能拿到有效结论，请换个问法或稍后重试。若反复出现，请联系管理员查看 AI 运行日志。",
+                        "content", "小织这次没能拿到有效结论，请换个问法或稍后重试。若反复出现，请联系管理员查看 AI 运行日志。",
                         "commandId", ctx.getCommandId()));
                 emitSse(emitter, "done", java.util.Map.of());
                 try {
@@ -1580,7 +1580,7 @@ public class AiAgentOrchestrator {
 
     /** D-870：闲聊秒回话术——顺手把能问什么说清楚，把闲聊转成第一次有效提问 */
     private String buildSmallTalkReply(String msg) {
-        return "我在呢～我是小云，订单、生产、仓库、财务的问题都可以直接问我。\n"
+        return "我在呢～我是小织，订单、生产、仓库、财务的问题都可以直接问我。\n"
                 + "比如：「今天生产进度怎么样」「哪些订单要延期了」「BR26CB0201E 库存还有多少」。";
     }
 
@@ -1724,7 +1724,7 @@ public class AiAgentOrchestrator {
             com.fashion.supplychain.intelligence.helper.PromptTemplateLoader promptTemplateLoader = componentRegistry.getPromptTemplateLoader();
             String identity = promptTemplateLoader != null ? promptTemplateLoader.getBaseIdentity() : null;
             if (identity == null || identity.isBlank()) {
-                identity = "你是小云——服装供应链首席运营顾问，由云裳智链Trivia团队开发。";
+                identity = "你是小织——服装供应链首席运营顾问，由织云智造Trivia团队开发。";
             }
             sysPrompt.append(identity).append("\n\n");
             String principles = promptTemplateLoader != null ? promptTemplateLoader.getBasePrinciples() : null;

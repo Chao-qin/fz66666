@@ -6,7 +6,7 @@ import customerUserApi, { type CustomerUserItem } from '@/services/crm/customerU
 import { formatDateTime } from '@/utils/datetime';
 
 /** 客户门户登录地址（H5，客户凭账号直接登录，无需装小程序/加微信） */
-const PORTAL_LOGIN_URL = 'https://h5.webyszl.cn/crm-client/login';
+const PORTAL_LOGIN_URL = 'https://h5.your-domain.com/crm-client/login';
 
 /**
  * 统一取错误文案。

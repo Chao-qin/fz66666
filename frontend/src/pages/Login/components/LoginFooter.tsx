@@ -1,6 +1,7 @@
 import React from 'react';
 import { t } from '../../../i18n';
 import { useAppLanguage } from '../../../i18n/useAppLanguage';
+import { BRAND, ICP_QUERY_URL, POLICE_QUERY_URL } from '../../../config/brand';
 
 interface LoginFooterProps {
   year: number;
@@ -21,12 +22,12 @@ const LoginFooter: React.FC<LoginFooterProps> = ({ year, buildCommit, buildTimeT
         <div className="login-filing-row">
           <div className="login-filing-item">
             <img loading="lazy" src="/police.png" alt="公安备案图标" className="login-filing-icon" />
-            <a href="https://beian.mps.gov.cn/#/query/webSearch?code=44011302005352" target="_blank" rel="noopener noreferrer" className="login-filing-link">
-              粤公网安备44011302005352号
+            <a href={POLICE_QUERY_URL} target="_blank" rel="noopener noreferrer" className="login-filing-link">
+              {BRAND.police}
             </a>
           </div>
-          <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" className="login-filing-link">
-            粤ICP备2026026776号-1
+          <a href={ICP_QUERY_URL} target="_blank" rel="noopener noreferrer" className="login-filing-link">
+            {BRAND.icp}
           </a>
         </div>
       </div>

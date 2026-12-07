@@ -1254,7 +1254,7 @@
 .mc-center-tabs .ant-tabs-tabpane .sap-body-scroll {
   height: auto;
   overflow: visible;
-  /* D-915：把「我的通知」提到最前。此前它排在第 9 个版块（小云洞察/记忆提醒/
+  /* D-915：把「我的通知」提到最前。此前它排在第 9 个版块（小织洞察/记忆提醒/
      AI 待验证/巡检简报/首要关注…之后），用户打开消息中心只看到上面几屏预警，
      根本滚不到通知，反馈「通知中心不显示通知」。用 flex+order 而非搬动 JSX，
      避免重排 120 行带来的回归风险。 */
@@ -1507,7 +1507,7 @@
   transition: background 0.12s;
 }
 .sap-notice-row:hover { filter: brightness(0.97); }
-/* P1-3: 小云主动洞察行 — 复用 sap-notice-row 视觉，但默认无 cursor */
+/* P1-3: 小织主动洞察行 — 复用 sap-notice-row 视觉，但默认无 cursor */
 .sap-insight-row {
   display: flex; align-items: flex-start; gap: 8px;
   padding: 8px 8px; margin-bottom: 4px;

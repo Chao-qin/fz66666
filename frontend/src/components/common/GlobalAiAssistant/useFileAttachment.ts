@@ -92,7 +92,7 @@ export function useFileAttachment(options: UseFileAttachmentOptions) {
         if (uploadResp.code === 200 && uploadResp.data) {
           serverImageUrl = String(uploadResp.data);
         } else {
-          console.warn('[小云AI] 图片上传失败，将用本地base64预览发送');
+          console.warn('[小织AI] 图片上传失败，将用本地base64预览发送');
           serverImageUrl = localPreviewUrl || '';
         }
 

@@ -18,7 +18,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 /**
- * 次品处理工具 — 让用户通过小云AI对话查看和处理次品（返修/报废），处理完成后即可质检。
+ * 次品处理工具 — 让用户通过小织AI对话查看和处理次品（返修/报废），处理完成后即可质检。
  * 支持操作：
  *   list       — 查看当前待处理的次品列表
  *   start_repair — 标记菲号开始返修

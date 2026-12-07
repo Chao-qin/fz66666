@@ -74,7 +74,7 @@ const ShareOutstockPage: React.FC = () => {
                 出货追踪
               </div>
               <div style={brandSubtitleStyle}>
-                {data.companyName || '云裳智链'} · 智能供应链平台
+                {data.companyName || '织云智造'} · 智能供应链平台
               </div>
             </div>
             <Tag color="blue" style={statusTagStyle}>
@@ -140,7 +140,7 @@ const ShareOutstockPage: React.FC = () => {
 
         <div style={bottomBrandLineStyle}>
           <a href={PLATFORM_URL} target="_blank" rel="noreferrer" style={{ color: 'var(--color-text-tertiary)', textDecoration: 'none' }}>
-            2026 云裳智链
+            2026 织云智造
           </a>
           <span>仅展示客户可见的出货信息</span>
           {expiresAtText !== '—' && <span>链接有效至 {expiresAtText}</span>}

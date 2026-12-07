@@ -1,8 +1,8 @@
-# 小云AI智慧协同工作系统 — 实施计划
+# 小织AI智慧协同工作系统 — 实施计划
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** 将小云AI面板升级为全系统智慧协同中枢：三档缩放 + 全模块任务管理 + 快捷入口
+**Goal:** 将小织AI面板升级为全系统智慧协同中枢：三档缩放 + 全模块任务管理 + 快捷入口
 
 **Architecture:** 前端重构 GlobalAiAssistant 为统一面板（顶栏 + 侧边导航 + 主内容 + 辅助面板），后端扩展 TaskCenterOrchestrator/Controller 新增任务 CRUD API
 
@@ -29,7 +29,7 @@
 // 在 TaskCenterOrchestrator 中新增以下方法：
 
 /**
- * 创建个人任务（用户在小云面板内手动创建）
+ * 创建个人任务（用户在小织面板内手动创建）
  */
 public Map<String, Object> createTask(Map<String, Object> taskData) {
     String title = String.valueOf(taskData.getOrDefault("title", ""));
@@ -1259,7 +1259,7 @@ cd frontend && npx tsc --noEmit 2>&1 | tail -5
 
 ### Task 5.2: 功能验证
 
-- [ ] 小云浮标点击打开 → 640px 面板正常显示聊天
+- [ ] 小织浮标点击打开 → 640px 面板正常显示聊天
 - [ ] 点击放大按钮 → 960px 面板，侧边导航出现
 - [ ] 点击任务导航 → 任务列表显示
 - [ ] 点击新建任务 → 表单弹出，填写后创建成功
@@ -1269,4 +1269,4 @@ cd frontend && npx tsc --noEmit 2>&1 | tail -5
 - [ ] 点击删除 → 任务被删除
 - [ ] 点击快捷入口 → 跳转到对应模块页面
 - [ ] 再次点击放大 → 1280px 面板，辅助面板出现
-- [ ] 关闭小云 → 浮标恢复吸附
+- [ ] 关闭小织 → 浮标恢复吸附

@@ -17,7 +17,7 @@ import java.time.LocalDateTime;
 import java.util.*;
 
 /**
- * AI小云工具：成品大货出库
+ * AI小织工具：成品大货出库
  * <p>
  * 安全：外发工厂账号不可操作；必须有角色；操作写审计日志
  * 委托 FinishedInventoryOrchestrator.outbound() 执行，含事务回滚保障
@@ -178,7 +178,7 @@ public class FinishedOutboundTool extends AbstractAgentTool {
                     .tenantId(tenantId)
                     .executorId(UserContext.userId())
                     .action("finished_outbound")
-                    .reason("[AI小云仓库操作] 操作人: " + operatorName + " 角色: " + role + " 参数: " + detail)
+                    .reason("[AI小织仓库操作] 操作人: " + operatorName + " 角色: " + role + " 参数: " + detail)
                     .status(status)
                     .errorMessage(errorMsg)
                     .createdAt(LocalDateTime.now())

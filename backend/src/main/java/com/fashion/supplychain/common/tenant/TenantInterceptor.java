@@ -122,7 +122,7 @@ public class TenantInterceptor implements InnerInterceptor {
          *
          * 问题：isSuperAdmin 的判定是 tenantId == null，但平台超管账号
          * （t_user.is_super_admin=1）在库里是有 tenant_id 的（实测 admin.tenant_id=106
-         * 云裳智链），登录后 tenantId 非 null → 走本分支 → 被追加 tenant_id = 106。
+         * 织云智造），登录后 tenantId 非 null → 走本分支 → 被追加 tenant_id = 106。
          * 后果：平台方【收不到任何租户提交的意见反馈】——
          * t_user_feedback 属 SUPERADMIN_MANAGED_TABLES，其豁免只在超管分支（第 102 行）
          * 生效，本分支没有对应豁免。实测该表已有 tenant_id=2（东方制衣厂）的反馈，

@@ -42,7 +42,7 @@ const ShareOutstockPage = React.lazy(() => import('./modules/warehouse/pages/Sha
 const RootRedirect: React.FC = () => {
   const { isAuthenticated, loading } = useAuthState();
   if (loading) {
-    return <XiaoyunPageLoader message="小云正在确认要带你去哪里…" />;
+    return <XiaoyunPageLoader message="小织正在确认要带你去哪里…" />;
   }
   return <Navigate to={isAuthenticated ? paths.dashboard : paths.login} replace />;
 };
@@ -50,7 +50,7 @@ const RootRedirect: React.FC = () => {
 const LoginGate: React.FC = () => {
   const { isAuthenticated, loading } = useAuthState();
   if (loading) {
-    return <XiaoyunPageLoader message="小云正在准备登录入口…" />;
+    return <XiaoyunPageLoader message="小织正在准备登录入口…" />;
   }
   return isAuthenticated ? <Navigate to={paths.dashboard} replace /> : <Login />;
 };
@@ -137,7 +137,7 @@ const AppRoutes: React.FC = () => {
   const { isAuthenticated } = useAuthState();
   const backgroundLocation = (location.state as any)?.backgroundLocation;
   const [paletteOpen, setPaletteOpen] = React.useState(false);
-  const routeFallback = <XiaoyunPageLoader message="小云正在展开页面内容…" inline />;
+  const routeFallback = <XiaoyunPageLoader message="小织正在展开页面内容…" inline />;
 
   React.useEffect(() => {
     window.scrollTo(0, 0);

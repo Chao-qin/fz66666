@@ -8,7 +8,7 @@ import { describeThinkingStage } from '../helpers';
  *
  * 后端早已在 `emitSse("thinking", Map.of("stage","planning"))` /
  * `("stage","querying")` 里带上阶段，但前端此前**直接忽略** —— 无论后端在做什么，
- * 用户永远只看到同一句「小云正在整理思路，准备给你结论…」，
+ * 用户永远只看到同一句「小织正在整理思路，准备给你结论…」，
  * 叠加长耗时就成了用户反馈的「一直思考 / 到处都在思考」。
  */
 describe('thinking 阶段文案（D-770）', () => {
@@ -22,7 +22,7 @@ describe('thinking 阶段文案（D-770）', () => {
   });
 
   it('未知 / 缺失 / 非字符串 stage 一律回退通用文案，且不得抛异常', () => {
-    const fallback = '小云正在整理思路，准备给你结论…';
+    const fallback = '小织正在整理思路，准备给你结论…';
     expect(describeThinkingStage(undefined)).toBe(fallback);
     expect(describeThinkingStage(null)).toBe(fallback);
     expect(describeThinkingStage('')).toBe(fallback);
@@ -40,6 +40,6 @@ describe('thinking 阶段文案（D-770）', () => {
     expect(start).toBeGreaterThan(0);
     const branch = src.slice(start, start + 400);
     expect(branch).toContain('describeThinkingStage(event.data?.stage)');
-    expect(branch).not.toContain("'小云正在整理思路，准备给你结论…'");
+    expect(branch).not.toContain("'小织正在整理思路，准备给你结论…'");
   });
 });

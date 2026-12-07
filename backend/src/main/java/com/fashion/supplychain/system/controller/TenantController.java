@@ -585,7 +585,7 @@ public class TenantController {
         }
 
         try {
-            String testMsg = String.format("【云裳供应链】测试消息 — 连接成功！\n时间：%s",
+            String testMsg = String.format("【织云供应链】测试消息 — 连接成功！\n时间：%s",
                     java.time.LocalDateTime.now().toString().replace("T", " "));
 
             if ("dingtalk".equalsIgnoreCase(type)) {
