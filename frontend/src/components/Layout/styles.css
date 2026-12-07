@@ -696,13 +696,26 @@
  * 这里改为**两种挂载位置都覆盖**，且背景与文字始终取自同一对令牌
  * （--sidebar-popup-bg / --sidebar-popup-text），从机制上杜绝「白底白字」。
  */
-/* 背景：弹层根 + 内层 ul 都要设，避免某一层被 antd 默认白底接管 */
-.sidebar-menu.ant-menu .ant-menu-submenu-popup,
+/* 背景：只给内层 ul 设白底，弹层根必须保持透明。
+ *
+ * ⚠️ 不要给 `.ant-menu-submenu-popup`（根）设不透明背景：
+ *   antd 对 `-placement-rightTop` 的弹层根加了 `padding-inline-start: 8px`
+ *   （index.js 里 placement-rightTop → paddingInlineStart: paddingXS），
+ *   本意是让菜单卡片与侧边栏之间留 8px 透明空隙。
+ *   一旦把根刷成白色，这 8px 就变成一块**实心白边**，从卡片左侧
+ *   伸出来盖住侧边栏右缘，看起来像弹层外面套了第二个白框。
+ *   D-544 当初为防「白底白字」把根也刷白，副作用就是这个；文字由下方
+ *   color !important 规则保证，不需要靠根的背景色。 */
 .sidebar-menu.ant-menu .ant-menu-submenu-popup .ant-menu,
-.layout-sidebar-submenu-popup,
 .layout-sidebar-submenu-popup .ant-menu,
 .ant-menu-submenu-popup .ant-menu {
   background: var(--sidebar-popup-bg, #ffffff) !important;
+}
+
+/* 弹层根保持透明（含 antd 的 8px 左侧留白） */
+.layout-sidebar-submenu-popup,
+.ant-menu-submenu-popup {
+  background: transparent !important;
 }
 
 /* 文字：覆盖「弹层在侧边栏内」与「弹层在 body 下」两种挂载，且连 a / title-content 一起钉死 */

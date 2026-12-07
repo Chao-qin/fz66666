@@ -221,9 +221,12 @@
   background: rgba(107, 163, 255, 0.15) !important;
 }
 
-/* Menu菜单 */
+/* Menu菜单
+ * ⚠️ 弹层根保持透明：antd 给 rightTop 弹层根加了 8px 左内边距，
+ * 根一旦刷深色就会在菜单卡片左侧露出一条实心底色、盖住侧边栏边缘。
+ * 深色背景只刷内层 .ant-menu。 */
 :root[data-theme="dark"] .ant-menu-submenu-popup {
-  background: var(--color-bg-dark) !important;
+  background: transparent !important;
 }
 
 :root[data-theme="dark"] .ant-menu-submenu-popup .ant-menu {

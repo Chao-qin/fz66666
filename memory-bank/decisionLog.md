@@ -2,7 +2,8 @@
 
 > 记录重要的架构和实现决策，包括上下文、决策、理由
 > ⚠️ **本文件只保留近 30 天**：2026-08-31 及以前的条目已归档到 `archive/decisionLog-202608.md`（首次归档 2026-10-01，归档 200 条 / 本文件留 163 条）
-> 最后更新：2026-12-07（D-931 工具栏右侧按钮贴在一起：**`StandardToolbar`/`StyleFilterPanel` 用 AntD `Space` 包调用方传入的 `<>多个按钮</>` 片段，Space 把整个片段当成单个子项** → 片段内部按钮之间拿不到 gap，表现为贴在一起、边框重叠；`Space` 的 size 只作用在片段与外层兄弟之间。修法=右侧容器改为 flex `gap:8px; flex-wrap:wrap` 直接渲染片段，不再套 `Space`）
+> 最后更新：2026-12-07（D-932 折叠侧边栏弹层左侧多出白色实心边：**弹层「根元素」被刷了不透明白底，而 antd 给 rightTop 弹层根加了 `padding-inline-start:8px`（本意是卡片与侧栏间留透明空隙）** → 那 8px 变成实心白条，从菜单卡片左侧伸出来盖住侧边栏右缘，像弹层外套了第二层白框；深色主题同病。修法=只刷内层 `.ant-menu`，弹层根一律 `background: transparent`）
+> 上一版：2026-12-07（D-931 工具栏右侧按钮贴在一起：**`StandardToolbar`/`StyleFilterPanel` 用 AntD `Space` 包调用方传入的 `<>多个按钮</>` 片段，Space 把整个片段当成单个子项** → 片段内部按钮之间拿不到 gap，表现为贴在一起、边框重叠；`Space` 的 size 只作用在片段与外层兄弟之间。修法=右侧容器改为 flex `gap:8px; flex-wrap:wrap` 直接渲染片段，不再套 `Space`）
 > 上一版：2026-12-07（D-930 顶栏页签溢出 + 首页工具栏位置：**页签栏在窄窗口/放大后把最后一个页签硬切，紧贴「消息中心」按钮，看起来像只剩一个孤立的 ×**；**首页搜索/刷新放在 PageLayout 的 children 里，随内容滚动，滚一下就不见了**，与全站「筛选栏固定头部」不一致。修法=页签栏按可滚动方向加左右渐隐遮罩 + header-user 预留 12px 间隔；Dashboard 改用 PageLayout 的 filterLeft/filterRight，工具栏回到固定头部）
 > 上一版：2026-12-07（D-929 应用商店图标映射：**电商 app_icon 存的是 tb/tm/jd 短代码，前端直接当文本渲染** → 卡片出现裸代码；顶部「我的已开通应用」读空的 MODULE_CONFIG.icon → 只剩标题；AntD `.ant-card-cover > *` 的 `display:block` 又覆盖了 flex 居中 → 图标顶到左上角。修法=AppIcon 映射**官方品牌图**（本地 128px PNG）+ myApps 回查 appIcon + 提高容器选择器优先级 + 5 个单测）
 > 上一版：2026-12-07（D-928 品牌替换为「织云智造 / Zhiyun MES」：fork 后原方品牌/Logo/备案/域名/版权全部去除；AI 助手改名「小织」；新 Logo 为织梭+经纬线纯色标；合规占位符集中在 frontend/src/config/brand.ts；域名统一 your-domain.com，小程序 appid 用 touristappid；Flyway 历史迁移与 archive/memory-bank 不改）
@@ -42,6 +43,30 @@
 > 上一版：2026-10-21（D-835 详情长图编辑器改烘焙逐页方案：每图一页+html2canvas 烘焙导出，D-834 堆叠三栏被用户否决替换，「85% 侧滑弹窗」旧约束一并推翻；已推送 b08bdfd9c）
 > 上一版：2026-10-19（D-823 裁剪用料台账 + 余料回库闭环：新表五态台账 + 完工自动快照 + 极简登记 + 一键回库 + 全链路穿透；16 文件代码完成待提交）
 > 上一版：2026-10-19（**补记** 门店零售对接线 10-10~10-19：D-817 收银台信封泄漏治理 / D-785+D-811 顾客端 UserContext 空陷阱（第二次同款）/ D-815 AI 不许报「开票成功」/ D-808 编号撞号更正 + D-800 迁移索引超限；代码均已推，本条为事后补记）
+
+---
+
+## D-932 折叠侧边栏弹层左侧多出白色实心边（2026-12-07）
+
+**问题**：折叠侧边栏悬停弹出子菜单时，菜单卡片左侧多出一条**实心白边**，
+从卡片一直伸到侧边栏内，把侧边栏右缘盖住；视觉上像弹层外面套了第二个白框。
+
+**根因**：我们给弹层**根元素** `.ant-menu-submenu-popup` 刷了不透明白底（D-544 为防
+「白底白字」加的），而 antd 对 `-placement-rightTop` 的弹层根默认带
+`padding-inline-start: 8px`（`antd/es/menu/style/index.js`：
+`placement-rightTop → paddingInlineStart: paddingXS`）——这 8px 本意是让菜单卡片与
+侧边栏之间留一段**透明**空隙，根一旦有底色，空隙就变成实心色块。
+深色主题 `dark-theme-global.css` 同样把根刷成 `--color-bg-dark`，问题一致。
+
+**修法**：
+
+- 白底只刷内层 `.ant-menu`（卡片本身）；
+- `.layout-sidebar-submenu-popup` / `.ant-menu-submenu-popup` 根一律
+  `background: transparent !important`；
+- 深色主题同步改为根透明、内层深色。
+
+**验证**：`tsc --noEmit` 0 错误。截图取证：弹层卡片左边界 x≈130，白色底从 x≈114
+就开始（正好多出 8px 的 `padding-inline-start`），与源码行为一致。
 
 ---
 
