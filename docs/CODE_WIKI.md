@@ -14,7 +14,7 @@
 3. [后端模块职责](#3-后端模块职责)
 4. [前端工程职责](#4-前端工程职责)
 5. [关键类与函数说明](#5-关键类与函数说明)
-6. [AI 系统（小云 AI）](#6-ai-系统小云-ai)
+6. [AI 系统（小织 AI）](#6-ai-系统小织-ai)
 7. [数据库与多租户架构](#7-数据库与多租户架构)
 8. [MCP 服务器](#8-mcp-服务器)
 9. [依赖关系](#9-依赖关系)
@@ -28,7 +28,7 @@
 
 ### 1.1 业务定位
 
-企业级服装供应链管理系统，覆盖「款式设计 → 采购面料 → 生产订单 → 裁剪分菲 → 工序扫码 → 质检入库 → 财务结算」全流程。支持多租户隔离、多工厂协同、AI 智能助手（小云 AI）。
+企业级服装供应链管理系统，覆盖「款式设计 → 采购面料 → 生产订单 → 裁剪分菲 → 工序扫码 → 质检入库 → 财务结算」全流程。支持多租户隔离、多工厂协同、AI 智能助手（小织 AI）。
 
 ### 1.2 系统规模
 
@@ -138,7 +138,7 @@ GitHub Push
 | `selection` | 选款管理 | SelectionBatch / TrendAnalysis |
 | `template` | 模板管理 | TemplateLibrary |
 | `integration` | 第三方对接 | 物流（7 快递适配器）/ 支付（微信+支付宝）/ 电商同步 |
-| `intelligence` | 小云 AI | 见 [§6](#6-ai-系统小云-ai) |
+| `intelligence` | 小织 AI | 见 [§6](#6-ai-系统小织-ai) |
 | `dashboard` | 仪表盘 | DashboardController / DailyBriefingController |
 | `search` | 全局搜索 | GlobalSearchController（含拼音/以图搜款） |
 | `wechat` | 微信对接 | WeChatMiniProgramAuthController / WeChatH5AuthController |
@@ -334,7 +334,7 @@ ThreadLocal 存储当前登录用户上下文。
 
 ---
 
-## 6. AI 系统（小云 AI）
+## 6. AI 系统（小织 AI）
 
 路径：`backend/src/main/java/com/fashion/supplychain/intelligence/`
 

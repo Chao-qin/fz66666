@@ -754,7 +754,7 @@ public final class DbTableDefinitions {
             + "PRIMARY KEY (`id`),"
             + "INDEX `idx_insight_tenant_date` (`tenant_id`, `insight_date`, `read_flag`),"
             + "INDEX `idx_insight_created` (`created_at`)"
-            + ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='小云每日洞察推送'");
+            + ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='小织每日洞察推送'");
         TABLE_FIXES.put("t_xiaoyun_evolution_log",
             "CREATE TABLE IF NOT EXISTS `t_xiaoyun_evolution_log` ("
             + "`id` VARCHAR(64) NOT NULL PRIMARY KEY,"
@@ -770,7 +770,7 @@ public final class DbTableDefinitions {
             + "`updated_at` DATETIME DEFAULT NULL,"
             + "INDEX `idx_evo_status` (`status`),"
             + "INDEX `idx_evo_created` (`created_at`)"
-            + ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='小云自进化日志表'");
+            + ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='小织自进化日志表'");
         TABLE_FIXES.put("t_xiaoyun_prompt_version",
             "CREATE TABLE IF NOT EXISTS `t_xiaoyun_prompt_version` ("
             + "`id` BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,"
@@ -782,7 +782,7 @@ public final class DbTableDefinitions {
             + "`created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,"
             + "INDEX `idx_prompt_proposal` (`proposal_id`),"
             + "INDEX `idx_prompt_status` (`status`)"
-            + ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='小云Prompt版本管理表'");
+            + ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='小织Prompt版本管理表'");
         TABLE_FIXES.put("t_xiaoyun_param_version",
             "CREATE TABLE IF NOT EXISTS `t_xiaoyun_param_version` ("
             + "`id` BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,"
@@ -794,7 +794,7 @@ public final class DbTableDefinitions {
             + "`created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,"
             + "INDEX `idx_param_proposal` (`proposal_id`),"
             + "INDEX `idx_param_status` (`status`)"
-            + ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='小云参数版本管理表'");
+            + ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='小织参数版本管理表'");
         TABLE_FIXES.put("t_ai_skill_node",
             "CREATE TABLE IF NOT EXISTS `t_ai_skill_node` ("
             + "`id` BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,"

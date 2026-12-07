@@ -150,7 +150,7 @@ export const TeamStatusCardWidget: React.FC<{
     <div className={styles.teamStatusCard}>
       <div className={styles.teamStatusHeader}>
         <div>
-          <div className={styles.teamStatusTitle}>🤝 小云协同状态</div>
+          <div className={styles.teamStatusTitle}>🤝 小织协同状态</div>
           <div className={styles.teamStatusMeta}>
             {card.ownerRole || '协同任务'}
             {card.orderNo ? ` · ${card.orderNo}` : ''}
@@ -270,7 +270,7 @@ export const AiTraceCardWidget: React.FC<{
         <div className="u-d-flex u-ai-center u-gap-10">
           <XiaoyunCloudAvatar size={28} active />
           <div>
-            <div className={styles.purchaseDocTitle}>小云刚才的处理过程</div>
+            <div className={styles.purchaseDocTitle}>小织刚才的处理过程</div>
             <div className={styles.purchaseDocMeta}>我把这次处理整理成步骤给你看，不显示技术编号。</div>
           </div>
         </div>

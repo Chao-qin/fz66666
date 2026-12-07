@@ -19,7 +19,7 @@ import java.time.LocalDateTime;
 import java.util.*;
 
 /**
- * AI小云工具：成品质检入库
+ * AI小织工具：成品质检入库
  * <p>
  * 支持两个 action：
  *   - query_pending: 查询当前租户待入库的菲号汇总
@@ -273,7 +273,7 @@ public class QualityInboundTool extends AbstractAgentTool {
                     .tenantId(tenantId)
                     .executorId(UserContext.userId())
                     .action("quality_inbound")
-                    .reason("[AI小云质检入库] 操作人: " + operatorName + " 角色: " + role + " 参数: " + detail)
+                    .reason("[AI小织质检入库] 操作人: " + operatorName + " 角色: " + role + " 参数: " + detail)
                     .status(status)
                     .errorMessage(errorMsg)
                     .createdAt(LocalDateTime.now())

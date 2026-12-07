@@ -74,7 +74,7 @@ const StyleInfoDetailPage: React.FC = () => {
   const showSmartErrorNotice = React.useMemo(() => isSmartFeatureEnabled('smart.production.precheck.enabled'), []);
   const [searchParams, setSearchParams] = useSearchParams();
 
-  // URL ?tab= 定位到对应环节 tab：小云待办/外部跳转带 tab 参数时，让内容区直接落在目标 tab。
+  // URL ?tab= 定位到对应环节 tab：小织待办/外部跳转带 tab 参数时，让内容区直接落在目标 tab。
   // 此前 tab 参数只被 useStyleDetail 解析成数字 key 但该值未被消费，StyleInfoTabs 实际用 bomAreaTabKey（字符串 key），
   // 导致深链 ?tab=pattern 只打开详情页却停在「基础信息」。这里把 URL tab 映射到 bomAreaTabKey。
   // 初始值直接从 URL 算，避免「先渲染基础信息、effect 再跳走」的闪一下。
@@ -93,7 +93,7 @@ const StyleInfoDetailPage: React.FC = () => {
     }, { replace: true });
   }, [setSearchParams]);
 
-  // 外部改变了 ?tab= 时同步（比如小云待办跳转、页面内其他地方改了 URL）。
+  // 外部改变了 ?tab= 时同步（比如小织待办跳转、页面内其他地方改了 URL）。
   // 与当前值相同就原样返回，React 会直接跳过重渲染，不会和我们自己的回写打架
   useEffect(() => {
     const tab = searchParams.get('tab');

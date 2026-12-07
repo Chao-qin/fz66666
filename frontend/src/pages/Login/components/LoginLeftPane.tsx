@@ -113,7 +113,7 @@ const LoginLeftPane: React.FC = () => {
             <circle cx="150" cy="150" r="3" stroke="currentColor" strokeWidth="0.4" opacity="0.08"/>
           </svg>
           <div className="login-showcase-copy">
-            <div className="login-tag">MARS｜云裳协同管理</div>
+            <div className="login-tag">MARS｜织云协同管理</div>
             <div className="login-showcase-desc">
               多厂协同 · 实时看板 · 智能预警
             </div>

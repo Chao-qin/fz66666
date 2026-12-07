@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 import lombok.Data;
 
 /**
- * AI 平台级聚合统计（仅超管/云裳智链可见）
+ * AI 平台级聚合统计（仅超管/织云智造可见）
  * <p>跨租户匿名聚合 工具命中率/采纳率/MTTR/工序基准 等，作为平台级护城河。
  * <br>普通租户接口禁止读取此表。</p>
  */

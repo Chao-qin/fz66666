@@ -8,13 +8,13 @@ import BrandMark from '@/components/common/BrandMark';
 afterEach(() => cleanup());
 
 describe('BrandLoader — 全站统一加载指示器（D-702）', () => {
-  describe('按像素分档：小尺寸用云标，大尺寸用吉祥物', () => {
-    it('小于 32px 用极简云标（吉祥物在 16px 会糊成蓝点）', () => {
+  describe('按像素分档：小尺寸用品牌标，大尺寸用吉祥物', () => {
+    it('小于 32px 用极简品牌标（吉祥物在 16px 会糊成蓝点）', () => {
       const { container } = render(<BrandLoader size={18} />);
       expect(container.querySelector('[data-testid="brand-mark"]')).toBeTruthy();
     });
 
-    it('32px 及以上用小云吉祥物', () => {
+    it('32px 及以上用 AI 吉祥物', () => {
       const { container } = render(<BrandLoader size={64} />);
       expect(container.querySelector('[data-testid="brand-mark"]')).toBeFalsy();
       // 吉祥物渲染为带 halo/ring 的 stage
@@ -63,7 +63,7 @@ describe('BrandLoader — 全站统一加载指示器（D-702）', () => {
   });
 });
 
-describe('BrandMark — 极简云标（D-702）', () => {
+describe('BrandMark — 极简品牌标（D-702 / D-928）', () => {
   it('默认 20px，尺寸写进 style', () => {
     const { container } = render(<BrandMark />);
     const el = container.querySelector('[data-testid="brand-mark"]') as HTMLElement;
@@ -82,9 +82,11 @@ describe('BrandMark — 极简云标（D-702）', () => {
     expect(container.querySelector('[role="presentation"]')).toBeTruthy();
   });
 
-  it('云体由三团 + 底座 + 呼吸线构成（视觉 DNA 与吉祥物一致）', () => {
+  it('由一枚 SVG 构成（织梭 + 两条经纬线，纯色无渐变）', () => {
     const { container } = render(<BrandMark />);
     const el = container.querySelector('[data-testid="brand-mark"]') as HTMLElement;
-    expect(el.children).toHaveLength(5);
+    expect(el.children).toHaveLength(1);
+    expect(el.querySelector('svg')).toBeTruthy();
+    expect(el.querySelectorAll('path')).toHaveLength(4);
   });
 });

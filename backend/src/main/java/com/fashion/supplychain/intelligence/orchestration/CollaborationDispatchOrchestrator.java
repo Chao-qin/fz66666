@@ -111,7 +111,7 @@ public class CollaborationDispatchOrchestrator {
         List<SysNotice> notices = sysNoticeService.lambdaQuery()
                 .eq(SysNotice::getTenantId, tenantId)
                 .eq(hasText(orderNo), SysNotice::getOrderNo, trim(orderNo))
-                .like(SysNotice::getTitle, "小云协同派单")
+                .like(SysNotice::getTitle, "小织协同派单")
                 .eq(hasText(normalizedRole), SysNotice::getNoticeType, resolveNoticeType(normalizedRole))
                 .orderByDesc(SysNotice::getCreatedAt)
                 .last("LIMIT 20")
@@ -325,14 +325,14 @@ public class CollaborationDispatchOrchestrator {
     }
 
     private ActionCenterResponse.ActionTask buildTask(String ownerRole, String instruction, String orderNo, String dueHint) {
-        String summary = hasText(instruction) ? instruction : "收到来自小云的协同处理任务";
+        String summary = hasText(instruction) ? instruction : "收到来自小织的协同处理任务";
         return followupTaskOrchestrator.buildTask(
                 "ai_team_dispatch",
                 resolveDomain(ownerRole),
                 "high",
                 "L2",
                 ownerRole,
-                "小云协同派单",
+                "小织协同派单",
                 summary,
                 "根据用户指令已自动分派到对应岗位处理",
                 resolveRoutePath(ownerRole),
@@ -347,19 +347,19 @@ public class CollaborationDispatchOrchestrator {
             return title;
         }
         if (order != null && hasText(order.getOrderNo())) {
-            return "小云协同派单 — " + order.getOrderNo();
+            return "小织协同派单 — " + order.getOrderNo();
         }
         if (hasText(instruction)) {
-            return "小云协同派单 — " + truncate(instruction, 18);
+            return "小织协同派单 — " + truncate(instruction, 18);
         }
-        return "小云协同派单 — " + ownerRole;
+        return "小织协同派单 — " + ownerRole;
     }
 
     private String resolveContent(String content, String instruction, String ownerRole, ProductionOrder order) {
         if (hasText(content)) {
             return content;
         }
-        StringBuilder builder = new StringBuilder("请按小云派单要求尽快处理。");
+        StringBuilder builder = new StringBuilder("请按小织派单要求尽快处理。");
         if (hasText(instruction)) {
             builder.append("任务内容：").append(instruction).append("。");
         }
@@ -485,9 +485,9 @@ public class CollaborationDispatchOrchestrator {
 
     private String resolveSenderName() {
         if (hasText(UserContext.username())) {
-            return "小云AI助手（代" + UserContext.username().trim() + "）";
+            return "小织AI助手（代" + UserContext.username().trim() + "）";
         }
-        return "小云AI助手";
+        return "小织AI助手";
     }
 
     private String resolveDisplayName(User user) {

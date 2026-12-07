@@ -70,7 +70,7 @@
     <text class="doc-heading">{{t.h7}}</text>
     <view class="doc-contact">
       <text class="doc-body">{{t.p7}}</text>
-      <text class="doc-email">support@yizhilian.com</text>
+      <text class="doc-email">support@your-domain.com</text>
     </view>
   </view>
 

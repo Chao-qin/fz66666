@@ -45,7 +45,7 @@ const COMMANDS = [
   { key: 'overdue', icon: <ClockCircleOutlined />, label: '查看逾期订单', action: 'navigate:/production?filter=overdue' },
   { key: 'anomaly', icon: <WarningOutlined />, label: '查看今日异常', action: 'navigate:/production?filter=behind' },
   { key: 'dashboard', icon: <HomeOutlined />, label: '返回首页', action: 'navigate:/dashboard' },
-  { key: 'help', icon: <QuestionCircleOutlined />, label: '问小云', action: 'ai-help' },
+  { key: 'help', icon: <QuestionCircleOutlined />, label: '问小织', action: 'ai-help' },
 ];
 
 const GlobalSearchModal: React.FC<Props> = ({ open, onClose }) => {
@@ -271,7 +271,7 @@ const GlobalSearchModal: React.FC<Props> = ({ open, onClose }) => {
               onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(0,229,255,0.16)'; }}
               onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(0,229,255,0.08)'; }}
             >
-              <RobotOutlined /> 让小云帮你找
+              <RobotOutlined /> 让小织帮你找
             </div>
           </div>
         )}

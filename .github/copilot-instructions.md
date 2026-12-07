@@ -444,7 +444,7 @@ backend/src/main/java/com/fashion/supplychain/
 >   - `BomCostCalculator`：AI计算任意款式BOM成本（物料+工序+汇率）
 >   - `QuickOrderBuilder`：AI智能建单（一句话建订单 → 提取款号、颜色、尺码、数量）
 >   - **`CohereRerankService`**（2026-04-30 新增）：`backend/.../intelligence/service/` 独立精排服务，调用 `POST https://api.cohere.com/v2/rerank`，8秒超时，Cohere 不可用时自动降级透明回退。配置：`AI_COHERE_RERANK_ENABLED=true` + `COHERE_API_KEY`
-> - **AI准确率量化（2026-04-23 新增）**：`AiAccuracyOrchestrator` + `AiAccuracyQueryTool`（`tool_ai_accuracy_query`）。小云对话直出交期命中率/建议采纳率/平均偏差天数，无前端页面，用户问"准确率怎么样"即触发。编排器层统计 `t_intelligence_prediction_log` + `t_intelligence_metrics`。
+> - **AI准确率量化（2026-04-23 新增）**：`AiAccuracyOrchestrator` + `AiAccuracyQueryTool`（`tool_ai_accuracy_query`）。小织对话直出交期命中率/建议采纳率/平均偏差天数，无前端页面，用户问"准确率怎么样"即触发。编排器层统计 `t_intelligence_prediction_log` + `t_intelligence_metrics`。
 > - **编排器总数升级**：134 → 152 → **158** 个
 > - **腾讯云 COS 文件存储**：`common/CosService.java` — 统一处理文件上传/下载，替代本地文件系统。调用 `cosService.uploadFile(file)` 返回访问 URL
 > - **Excel 批量导入**：`ExcelImportOrchestrator` + `ExcelImportController` — 支持生产订单、工序等数据的 Excel 批量导入，前端对应 `modules/basic/pages/DataImport/`
@@ -1345,8 +1345,8 @@ git push origin main
 
 **线上环境信息**（自建轻量服务器）：
 
-- **前端**：`https://www.webyszl.cn`
-- **后端 API**：`https://api.webyszl.cn`（健康检查 `https://api.webyszl.cn/actuator/health`）
+- **前端**：`https://www.your-domain.com`
+- **后端 API**：`https://api.your-domain.com`（健康检查 `https://api.your-domain.com/actuator/health`）
 - **部署目录**：服务器 `/opt/fz66666`，部署脚本 `deploy/lighthouse/autodeploy.sh`
 - 数据库 / Redis / Qdrant 均为同机 Docker Compose 服务（见 `deploy/lighthouse/docker-compose.yml`）
 
@@ -2707,15 +2707,15 @@ commit: 6260b04d
 
 ### 2026-03-22 变更批次（补充修复：工厂数据隔离缺失）
 
-#### 变更 #⚠️ 🔴 BUG修复 — 今日预警和小云面板未按工厂隔离数据
+#### 变更 #⚠️ 🔴 BUG修复 — 今日预警和小织面板未按工厂隔离数据
 
 ```
 触发问题：
-  工厂账号（如"演示工人小李"）登录后，今日预警弹窗和小云 AI 助手面板显示了
+  工厂账号（如"演示工人小李"）登录后，今日预警弹窗和小织 AI 助手面板显示了
   所有工厂的订单，而非仅本工厂订单。例如：
     - 登录账号: "演示工人小李"，所属工厂: "外发工厂"
     - 今日预警中显示: PO20260315001（最美服装工厂, 36%, 0天）— 不属于"外发工厂"
-    - 小云助手显示: PO20260315001/PO20260315002/PO20260316001（都来自最美服装工厂）— 错误
+    - 小织助手显示: PO20260315001/PO20260315002/PO20260316001（都来自最美服装工厂）— 错误
 
 根本原因（三层缺失隔离）：
   1️⃣ DailyBriefOrchestrator.getBrief() - highRisk 查询层：
@@ -2748,7 +2748,7 @@ commit: 6260b04d
 修复后表现：
   ✅ 工厂账号登录后：
      - 今日预警只显示本工厂的逾期订单
-     - 小云助手的高风险订单、待办事项仅来自本工厂
+     - 小织助手的高风险订单、待办事项仅来自本工厂
      - 对应数据完全不可见其他工厂信息
   
   ✅ 超管/租户主账号（无 factoryId）：
@@ -3257,7 +3257,7 @@ commit: 0f85181a
 
 ```
 功能背景：
-  系统审计发现4个高价值操作未接入小云AI面板：
+  系统审计发现4个高价值操作未接入小织AI面板：
   ① 撤回扫码记录（ScanRecordOrchestrator.undo() 已存在但AI不可用）
   ② 创建裁剪单（CuttingTaskOrchestrator.createCustom() 已存在但AI不可用）
   ③ 修改订单业务字段（AI仅能编辑元数据，无法修改交期/客户/工厂等核心字段）

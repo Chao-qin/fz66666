@@ -521,7 +521,7 @@ public class PromptContextProvider {
 
     /**
      * 异常报告：只返回需要处理的异常事件，替代全量仪表盘。
-     * 工厂工人打开小云时自动注入：仅当有实际异常/预警时才输出，空则不占token。
+     * 工厂工人打开小织时自动注入：仅当有实际异常/预警时才输出，空则不占token。
      */
     public String buildExceptionReport(Long tenantId) {
         StringBuilder report = new StringBuilder();

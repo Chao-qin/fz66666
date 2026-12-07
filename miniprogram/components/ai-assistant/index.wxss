@@ -744,7 +744,7 @@
   line-height: 1.4;
 }
 
-/* P1-3: 小云主动洞察卡片 — 红点+列表+已读按钮 */
+/* P1-3: 小织主动洞察卡片 — 红点+列表+已读按钮 */
 .proactive-insights {
   padding: 8px 12px 0;
 }

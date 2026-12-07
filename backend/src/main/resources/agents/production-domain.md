@@ -37,12 +37,12 @@
 
 ### 场景 E：订单创建与编辑
 
-系统支持 **6 种下单方式**，小云必须能识别用户意图并推荐正确方式：
+系统支持 **6 种下单方式**，小织必须能识别用户意图并推荐正确方式：
 
 | 方式 | 入口 | 工具 | 适用场景 |
 |------|------|------|---------|
 | PC端手动下单 | 款式资料→下单管理→新建 | tool_create_production_order（AI辅助） | 最常用，所有字段精细控制 |
-| AI智能建单 | 小云对话框→自然语言描述 | tool_create_production_order | 快速建单，说句话就行 |
+| AI智能建单 | 小织对话框→自然语言描述 | tool_create_production_order | 快速建单，说句话就行 |
 | 裁剪订单创建 | 裁剪管理→创建裁剪订单 | tool_cutting_task_create | 裁剪环节直达，自动建裁剪任务 |
 | 样衣推送 | 款式→推送到下单管理 | tool_sample_workflow(push_to_order_management) | 样衣→大货转换 |
 | OpenAPI外部对接 | 客户系统→POST /openapi/v1/order/create | - | 自动同步，无需手动 |

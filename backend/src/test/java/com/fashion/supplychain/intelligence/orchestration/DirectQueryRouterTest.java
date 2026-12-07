@@ -129,7 +129,7 @@ class DirectQueryRouterTest {
     void directQueryIsOptionalAndIsolated() throws Exception {
         String orch = readOrchestrator();
         assertThat(orch)
-                .as("required=false：这是性能优化，Bean 缺失不该让整个小云不可用")
+                .as("required=false：这是性能优化，Bean 缺失不该让整个小织不可用")
                 .contains("@Autowired(required = false)")
                 .contains("DirectQueryRouter directQueryRouter");
         assertThat(orch)

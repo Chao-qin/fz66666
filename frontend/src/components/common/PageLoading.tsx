@@ -5,12 +5,12 @@
  * - 普通数据加载 → `PageLoading`（即本组件，内部已换成品牌统一加载）
  * - 内容区「数据还在、处理中」→ `BrandLoading`（保留 children + 遮罩）
  * - 按钮内联 → 组件自带的 `loading` 属性，样式已由 button-override.css 统一接管
- * - AI 场景（小云回答中）→ `BrandLoader` 加 `mood` / `label`
+ * - AI 场景（小织回答中）→ `BrandLoader` 加 `mood` / `label`
  *
  * <b>禁止</b>：直接 `import { Spin } from 'antd'`。
  * 全站已于 D-702 完成迁移（124 个文件），Spin 用量归零。
  * 按钮 loading 与内容区 loading 的视觉都来自同一套品牌资产，不会再出现
- * 「一个页面转圈、另一个页面转小云」的情况。
+ * 「一个页面转圈、另一个页面转小织」的情况。
  */
 import React from 'react';
 import { BrandLoader } from '@/components/common/loading';
@@ -24,7 +24,7 @@ interface PageLoadingProps {
   /** 自定义 className */
   className?: string;
   /**
-   * 尺寸（像素）。默认 64 —— 页面级有足够空间，用小云吉祥物而非极简云标。
+   * 尺寸（像素）。默认 64 —— 页面级有足够空间，用小织吉祥物而非极简云标。
    * 传 <32 会自动降级为极简云标。
    */
   size?: number;

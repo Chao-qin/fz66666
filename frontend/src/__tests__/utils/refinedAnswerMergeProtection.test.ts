@@ -61,7 +61,7 @@ describe('buildMessageData 合并保护（D-702 补发 answer）', () => {
 });
 
 /**
- * D-702 线上故障：问「你会什么啊」后显示「小云暂时无法给出回答」。
+ * D-702 线上故障：问「你会什么啊」后显示「小织暂时无法给出回答」。
  * 后端补发了清洗后为空的 answer，前端用兜底文案覆盖了正常答案。
  * 这里守护前端那道防线：已显示过有效答案时，空内容不得覆盖。
  */
@@ -74,7 +74,7 @@ describe('空 answer 不得覆盖已显示答案（D-702 线上故障回归）',
     const guard = src.indexOf('if (!parsed.displayText && answerReceived && accumulatedText)');
     expect(guard).toBeGreaterThan(-1);
     // 防线必须在兜底文案赋值之后、写入消息之前
-    const fallback = src.indexOf('小云暂时无法给出回答');
+    const fallback = src.indexOf('小织暂时无法给出回答');
     // setFullMessage(aiMsgId 在重试循环里也有，必须取防线之后的那个
     const setMsg = src.indexOf('setFullMessage(aiMsgId', guard);
     expect(guard).toBeGreaterThan(fallback);

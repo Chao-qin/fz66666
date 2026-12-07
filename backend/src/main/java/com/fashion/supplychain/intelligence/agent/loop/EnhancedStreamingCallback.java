@@ -22,7 +22,7 @@ import java.util.*;
  *   <li><b>tool_executing</b> — 工具执行中动画（图标/消息/并行数）</li>
  *   <li><b>data_card</b> — 结构化数据卡片（图表/操作卡）</li>
  *   <li><b>time_budget</b> — 时间预算（已用/剩余/超时）</li>
- *   <li><b>xiaoyun_mood</b> — 小云表情（思考/搜索/计算/开心/警告/完成）</li>
+ *   <li><b>xiaoyun_mood</b> — 小织表情（思考/搜索/计算/开心/警告/完成）</li>
  * </ul>
  * </p>
  */
@@ -89,7 +89,7 @@ public class EnhancedStreamingCallback extends StreamingAgentLoopCallback {
         emitEnhanced("time_budget", event);
     }
 
-    /** 发送小云表情事件 */
+    /** 发送小织表情事件 */
     public void onXiaoyunMood(String mood, String message) {
         Map<String, Object> event = new LinkedHashMap<>();
         event.put("mood", mood);

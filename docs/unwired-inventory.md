@@ -57,12 +57,12 @@ D-877 复核出的首批真缺口，已全部接到 `WagePaymentOrchestrator` / 
 | `clearRisk` | `POST /api/intelligence/risk-tracking/{id}/clear` | 无任何出口 |
 
 **同时修复的两个结构性问题**（比接线本身更重要）：
-1. **风险表无限膨胀**：原实现每次交期评估都给同一订单插一条新 pending 记录（评估由行动中心/小云/接口随时触发）→ 改为「已有未闭环风险只刷新等级，不重复插入」
+1. **风险表无限膨胀**：原实现每次交期评估都给同一订单插一条新 pending 记录（评估由行动中心/小织/接口随时触发）→ 改为「已有未闭环风险只刷新等级，不重复插入」
 2. **没有出口**：风险写入后全系统无读取路径（`getRiskStats` 因 getter 命名被门禁排除，实际零调用）→ 补 `GET /list` + `GET /stats`
 
 **安全边界**：自动解除只针对**本次评估结果里出现过的订单**——`assess` 支持按工厂/条件过滤，不在结果里 ≠ 风险已解除。
 
-**未做（待产品决定）**：前端入口。当前可通过接口/小云处理；是否在行动中心加「风险处理」按钮需单独排期（避免重犯 D-853「端点有了但人看不到」）。
+**未做（待产品决定）**：前端入口。当前可通过接口/小织处理；是否在行动中心加「风险处理」按钮需单独排期（避免重犯 D-853「端点有了但人看不到」）。
 
 ### 1.4 D-880 AI 任务追踪（3 处，2026-10-25）
 
@@ -106,7 +106,7 @@ D-877 复核出的首批真缺口，已全部接到 `WagePaymentOrchestrator` / 
 |---|---|---|---|
 | `clearWorkingMemory` | 缓存只写不清 | 工作记忆在 **Redis**，`setWorkingMemory` 写入即带 **24h TTL**（`WORKING_MEMORY_TTL_HOURS`），过期自动清，无堆积路径 | **不接**（TTL 自维护） |
 | `deleteCoreMemory` | 记忆只进不出 | `t_agent_memory_core` **0 行**。核心记忆整套只有超管手动端点（`IntelligenceAdminController.setCoreMemory`），主对话链路用的是 `MemoryBankService` 那套。写路径从未被真实使用 | **不接**（整体休眠，删留待业务拍板） |
-| `loadSessionContext` | 会话上下文未加载 | 零调用实锤，但暴露更大的事实：**主对话只写历史（`saveConversationTurn`）不注入 prompt**——读路径只有前端展示（`HyperAdvisorController.listRecent/SessionMessages`）。小云每轮对话对 AI 本身是无记忆的，D-871 修的是「前端看得到历史」不是「AI 有记忆」 | **暂不接**（接它 = 改主对话 prompt 组装，影响每轮 token 成本与回答稳定性，需专项评估 + 用户拍板） |
+| `loadSessionContext` | 会话上下文未加载 | 零调用实锤，但暴露更大的事实：**主对话只写历史（`saveConversationTurn`）不注入 prompt**——读路径只有前端展示（`HyperAdvisorController.listRecent/SessionMessages`）。小织每轮对话对 AI 本身是无记忆的，D-871 修的是「前端看得到历史」不是「AI 有记忆」 | **暂不接**（接它 = 改主对话 prompt 组装，影响每轮 token 成本与回答稳定性，需专项评估 + 用户拍板） |
 | `buildProfilePrompt` | 画像未注入 | 零调用。画像表 3 行历史数据（最近一条 2026-10-01）从未被注入；画像写入走的是另一条路径 `UserProfileEvolutionOrchestrator.evolveProfile`（挂在主对话 postTurnTasks），`appendBehavior` 才是零调用的那个 | **不接**（画像读链路整体未启用） |
 | `acceptNudge`/`dismissNudge` | 用户无法响应提醒 | D-883 时误判（本地库 0 行→「空转」）；**D-884 生产库实锤：功能正常，原判定成立** | **是真缺口**（生产 5 条 PENDING 挂着无人能响应），需前端入口，待排期 |
 | `listPendingTasksBySession` | 任务查不了 | D-880 结论仍成立：Agent 工具执行链路无 sessionId，绑定方法也无调用方 | **不接**（需前置改造） |
@@ -114,7 +114,7 @@ D-877 复核出的首批真缺口，已全部接到 `WagePaymentOrchestrator` / 
 **本轮纠正的归属错误**：D-877 文档写的「`AgentMemoryService.purgeExpired` 在用」——实际 `purgeExpired` 属于 `SharedAgentMemoryService`，且已被 `SharedAgentMemoryCleanupJob`（每日 04:00，带分布式锁）调度。结论（清理在工作）碰巧正确，但归属是错的。
 
 **本轮新发现的待查事项**（非 unwired 范畴，建议单独立项）：
-1. **主对话无 prompt 记忆注入**（loadSessionContext 那条）：影响小云多轮对话体验，属主链路改造，需排期评估。
+1. **主对话无 prompt 记忆注入**（loadSessionContext 那条）：影响小织多轮对话体验，属主链路改造，需排期评估。
 2. **D-882 清理调度生产验证**：`t_quick_answer` 生产现有 485 条软删僵尸 + 0 条过期未清；D-882 的 `@Scheduled(47 分)` 需等今晚生产跑过后验证硬删生效（软删数应下降）。
 
 > 🔴 **D-884 生产库实锤修正（本地库误判教训）**：D-883 据本地库判定「MemoryNudge 整体空转、零产出疑成本浪费」——**上生产库核实后完全推翻**：

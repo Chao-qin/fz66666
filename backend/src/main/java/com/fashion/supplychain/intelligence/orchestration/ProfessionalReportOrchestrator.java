@@ -94,7 +94,7 @@ public class ProfessionalReportOrchestrator {
         int row = 2;
         Row r = sheet.createRow(row);
         Cell c = r.createCell(0);
-        c.setCellValue("云裳智链 · 供应链管理系统");
+        c.setCellValue("织云智造 · 供应链管理系统");
         c.setCellStyle(kit.titleStyle);
         r.setHeight((short) 900);
 
@@ -112,7 +112,7 @@ public class ProfessionalReportOrchestrator {
                 {"生成时间", LocalDateTime.now().format(ReportFormatHelper.DATETIME_FMT)},
                 {"报告人", UserContext.username() != null ? UserContext.username() : "系统自动生成"},
                 {"数据范围", scopeLabel},
-                {"数据来源", "云裳智链生产管理系统（实时数据）"},
+                {"数据来源", "织云智造生产管理系统（实时数据）"},
                 {"密级", "内部资料 · 仅供管理层参阅"}
         };
         for (String[] pair : info) {

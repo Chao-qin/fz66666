@@ -1,5 +1,5 @@
 /**
- * useTriggerDrag — 小云浮标拖拽事件处理
+ * useTriggerDrag — 小织浮标拖拽事件处理
  *
  * 处理浮标 mousedown → mousemove → mouseup 全流程：
  * - 移动超过 5px 判定为拖拽，实时 moveTo

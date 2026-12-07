@@ -10,7 +10,7 @@ import java.util.Set;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * D-855：小云工具裁剪的领域集合。
+ * D-855：小织工具裁剪的领域集合。
  *
  * <p>背景（2026-10-23 核实）：AgentLoopContextBuilder 原先只取
  * `multiDomains.get(0)`——「这批料够不够生产这个单」这类跨域问题

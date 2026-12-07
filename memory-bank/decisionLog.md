@@ -2,7 +2,8 @@
 
 > 记录重要的架构和实现决策，包括上下文、决策、理由
 > ⚠️ **本文件只保留近 30 天**：2026-08-31 及以前的条目已归档到 `archive/decisionLog-202608.md`（首次归档 2026-10-01，归档 200 条 / 本文件留 163 条）
-> 最后更新：2026-12-07（D-927 本地开发端口统一收口到根 .env：**前端 8666 / 后端 8667**（原选 6666/6667 被 Chrome/Firefox 判为 ERR_UNSAFE_PORT）；新增 dev.env.example / docker-compose.dev.yml / scripts/load-dev-env.sh；Compose、启动脚本、Vite、前端业务判断共用一份配置；生产 8088 不变）
+> 最后更新：2026-12-07（D-928 品牌替换为「织云智造 / Zhiyun MES」：fork 后原方品牌/Logo/备案/域名/版权全部去除；AI 助手改名「小织」；新 Logo 为织梭+经纬线纯色标；合规占位符集中在 frontend/src/config/brand.ts；域名统一 your-domain.com，小程序 appid 用 touristappid；Flyway 历史迁移与 archive/memory-bank 不改）
+> 上一版：2026-12-07（D-927 本地开发端口统一收口到根 .env：**前端 8666 / 后端 8667**（原选 6666/6667 被 Chrome/Firefox 判为 ERR_UNSAFE_PORT）；新增 dev.env.example / docker-compose.dev.yml / scripts/load-dev-env.sh；Compose、启动脚本、Vite、前端业务判断共用一份配置；生产 8088 不变）
 > 上一版：2026-12-04（D-926 在途/库存提醒统一 + 「不卡」：**在途口径分散在三处各写一遍**、缺货只看库存不看在途 → 已下单还被催着再买；外发领用申请后采购单被锁死不能继续领；领料量不校验剩余。修法=MaterialInTransitHelper 收口在途口径（含预计到货日）+ 采购列表/智能领取/样衣 BOM/采购详情/领取弹窗全部显示「在途 X · 预计 Y 到货」+ 待出库量占用可领量但不锁状态 + 领料按剩余可领校验）
 > 上一版：2026-12-04（D-925 领取/在途四处「会静默算错」的修正：**在途只减到货量不减已领用量** → 仓库路径已领走的量永远算在途；**确认完成按「到货=0 就回写采购量」** → 领 1 米也记成到货 100 米，成本/到货率虚高；**外发领用建单后采购单仍是 pending** → 仓库确认前可重复领；**领料建单无幂等** → 双击/重试静默二次扣库存。修法=在途用 max(到货,已领用) + 确认完成按实物证据回写 + 外发建单推进 warehouse_pending（取消自动恢复）+ 15 秒同明细幂等复用原单）
 > 上一版：2026-12-02（D-923 已采购在途纳入缺货判定：**预览口径只算库存不算在途** → 已经下过单还会被提示再采购一遍；修法=在途 = Σ(采购量−到货量)（排除 pending/completed/cancelled）+ 净缺口 = 需求−库存−在途 + 智能领取新增「在途」列与「在途已覆盖」态 + 一键智能领取/部分出库的补采量扣掉在途 + 采购详情加在途列）
@@ -38,6 +39,36 @@
 > 上一版：2026-10-21（D-835 详情长图编辑器改烘焙逐页方案：每图一页+html2canvas 烘焙导出，D-834 堆叠三栏被用户否决替换，「85% 侧滑弹窗」旧约束一并推翻；已推送 b08bdfd9c）
 > 上一版：2026-10-19（D-823 裁剪用料台账 + 余料回库闭环：新表五态台账 + 完工自动快照 + 极简登记 + 一键回库 + 全链路穿透；16 文件代码完成待提交）
 > 上一版：2026-10-19（**补记** 门店零售对接线 10-10~10-19：D-817 收银台信封泄漏治理 / D-785+D-811 顾客端 UserContext 空陷阱（第二次同款）/ D-815 AI 不许报「开票成功」/ D-808 编号撞号更正 + D-800 迁移索引超限；代码均已推，本条为事后补记）
+
+---
+
+## D-928 品牌替换为「织云智造 / Zhiyun MES」（2026-12-07）
+
+**背景**：项目 fork 自原仓库，应用内仍使用原方品牌「云裳智链 / 衣智链 / Yizhilian」、
+原方 Logo、ICP/公网安备号、`webyszl.cn` 域名、客服邮箱与微信小程序 appid。
+
+**决策**：
+
+- 品牌名：**织云智造 / Zhiyun MES**；AI 助手：**小织 / Xiaozhi**。
+- 新 Logo：蓝色圆角底 + 白色织梭 + 两条经纬线，纯色无渐变（符合设计系统约束），
+  用于 `frontend/public/favicon.svg`、`h5-web/public/favicon.svg` 与 `BrandMark` 组件。
+- 合规信息集中到 `frontend/src/config/brand.ts`：
+  公司主体、ICP、公网安备、客服邮箱、主域名。**当前全部为占位符**，上线前必须替换。
+- 域名统一为 `your-domain.com`（含 `api/www/h5/db/staging`），涉及
+  `application*.yml`、`cloudbaserc.json`、`deploy/lighthouse/Caddyfile`、小程序 `config.js`。
+- 小程序 appid 改为 `touristappid`，项目名 `zhiyun-mes`。
+- 四语言 i18n 源文件同步替换后运行 `node scripts/sync-locales.js`；
+  小程序改动后运行 `node h5-web/scripts/sync-miniprogram.mjs`，三份副本一致性检查通过。
+
+**刻意不改**：
+
+- `backend/src/main/resources/db/migration/**`：Flyway 已应用脚本改 checksum 会阻断后续迁移，
+  历史 `小云` 文案保留。
+- `docs/archive/**`、`memory-bank/**`、历史审计报告：属于历史记录，不重写。
+- Java 内部标识符（`xiaoyun-*` 配置键、`Xiaoyun*` 类名）：不影响用户可见品牌，暂不重命名。
+
+**验证**：`tsc --noEmit`、ESLint、前端全量测试、小程序 46 用例、后端 `mvn compile`、
+三份小程序副本一致性检查均通过。
 
 ---
 

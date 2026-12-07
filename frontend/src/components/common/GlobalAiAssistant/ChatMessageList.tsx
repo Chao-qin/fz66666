@@ -114,7 +114,7 @@ const ChatMessageList: React.FC<ChatMessageListProps> = ({
             <XiaoyunCloudAvatar size={28} active loading />
           </div>
           <div className={`${msgStyles.messageBubble} ${msgStyles.bubbleAi}`}>
-            <div className={msgStyles.typingText}>小云正在处理，请稍等一下…</div>
+            <div className={msgStyles.typingText}>小织正在处理，请稍等一下…</div>
           </div>
         </div>
       )}

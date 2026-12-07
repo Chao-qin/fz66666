@@ -4,7 +4,7 @@
 	}
 }
 
-api.webyszl.cn {
+api.your-domain.com {
 	reverse_proxy /ws/* backend:8088 {
 		flush_interval -1
 	}
@@ -13,7 +13,7 @@ api.webyszl.cn {
 	}
 }
 
-db.webyszl.cn {
+db.your-domain.com {
 	# D-462 修复后回归 CloudBeaver（D-461 的 phpMyAdmin 留在 compose 里备用）
 	reverse_proxy cloudbeaver:8978
 	# 管理台不在运行时给友好提示而非裸 502
@@ -34,7 +34,7 @@ db.webyszl.cn {
 	}
 }
 
-www.webyszl.cn {
+www.your-domain.com {
 	reverse_proxy /api/* backend:8088 {
 		flush_interval -1
 	}
@@ -46,14 +46,14 @@ www.webyszl.cn {
 
 # D-728：H5 版（浏览器直开，无需微信）。
 # 面向 ① 国内客户/老板手机看进度 ② 海外工人扫码报工（越南/柬埔寨当地不用微信）。
-# 纯静态 nginx，页面内直接调 https://api.webyszl.cn（CORS 白名单已含本域名），
+# 纯静态 nginx，页面内直接调 https://api.your-domain.com（CORS 白名单已含本域名），
 # 故此处只需反代静态资源，不需要 /api 转发。
 # ⚠️ 首次生效需要 DNS 已指向本机（106.55.12.216）——Caddy 靠 ACME 申请证书，
 #    DNS 未切换前该站点无法签发证书（属预期，切换后自动签发）。
-h5.webyszl.cn {
+h5.your-domain.com {
 	reverse_proxy h5:80
 }
 
-webyszl.cn {
-	redir https://www.webyszl.cn{uri} permanent
+your-domain.com {
+	redir https://www.your-domain.com{uri} permanent
 }

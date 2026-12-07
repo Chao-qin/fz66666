@@ -93,12 +93,12 @@ class ShopConsumerOrchestratorTest {
         when(passwordEncoder.encode("abc123")).thenReturn("$2a$hash");
         when(tokenSupport.issue(any(), any())).thenReturn("tok-1");
 
-        Map<String, Object> data = orchestrator.register("13900000000", "abc123", "小云");
+        Map<String, Object> data = orchestrator.register("13900000000", "abc123", "小织");
 
         ArgumentCaptor<ShopConsumer> captor = ArgumentCaptor.forClass(ShopConsumer.class);
         verify(consumerMapper).insert(captor.capture());
         assertEquals("$2a$hash", captor.getValue().getPasswordHash());
-        assertEquals("小云", captor.getValue().getNickname());
+        assertEquals("小织", captor.getValue().getNickname());
         assertEquals("tok-1", data.get("token"));
         @SuppressWarnings("unchecked")
         Map<String, Object> u = (Map<String, Object>) data.get("consumer");

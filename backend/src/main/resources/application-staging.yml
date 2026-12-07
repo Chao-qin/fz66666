@@ -28,7 +28,7 @@ fashion:
 
 app:
   cors:
-    allowed-origin-patterns: ${APP_CORS_ALLOWED_ORIGIN_PATTERNS:https://*.tcloudbase.com,https://*.ap-shanghai.service.tcloudbase.com,https://staging.webyszl.cn,https://staging-api.webyszl.cn}
+    allowed-origin-patterns: ${APP_CORS_ALLOWED_ORIGIN_PATTERNS:https://*.tcloudbase.com,https://*.ap-shanghai.service.tcloudbase.com,https://staging.your-domain.com,https://staging-api.your-domain.com}
   rate-limit:
     enabled: ${APP_RATE_LIMIT_ENABLED:true}
     default-max-requests: ${APP_RATE_LIMIT_DEFAULT_MAX:100}

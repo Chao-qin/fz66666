@@ -41,7 +41,7 @@ export function useOrderFlowData() {
     setSmartError({ title, reason, code });
   };
 
-  // 当 URL 只带 orderNo 不带 orderId 时（小云 AI 跳转场景），先通过 orderNo 查出 orderId
+  // 当 URL 只带 orderNo 不带 orderId 时（小织 AI 跳转场景），先通过 orderNo 查出 orderId
   const [resolvedOrderId, setResolvedOrderId] = useState<string>('');
   useEffect(() => {
     if (query.orderId) {

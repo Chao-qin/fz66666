@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { intelligenceApi } from '../../../../services/intelligence/intelligenceApi';
 import type { ProactiveInsightItem } from '../../../../services/intelligence/intelligenceTypes';
 
-// P1-3: 小云主动洞察 — 拉取 Redis 未读洞察列表，提供标记已读能力
+// P1-3: 小织主动洞察 — 拉取 Redis 未读洞察列表，提供标记已读能力
 // 数据源：ProactivePatrolAgent 每小时巡检写入的 delay_risk / combo_risk 等
 // 用途：在 SmartAlertBell 顶部以红点+列表+已读按钮形式展示
 

@@ -1,5 +1,5 @@
 /**
- * PanelHeader — 小云面板头部（头像 + 标题 + 工具栏）
+ * PanelHeader — 小织面板头部（头像 + 标题 + 工具栏）
  */
 import React from 'react';
 import {
@@ -43,8 +43,8 @@ const PanelHeader: React.FC<PanelHeaderProps> = ({
         <CuteCloudTrigger size={40} active />
       </div>
       <div className={styles.headerText}>
-        <div className={styles.headerTitle}>小云 智慧大脑</div>
-        <div className={styles.headerSubtitle}>云裳智链 · AI协同工作中枢</div>
+        <div className={styles.headerTitle}>小织 智慧大脑</div>
+        <div className={styles.headerSubtitle}>织云智造 · AI协同工作中枢</div>
       </div>
       <div className={styles.headerActions}>
         <span className={styles.headerActionBtn} onClick={cycleSize} title={`当前${size === 'small' ? '小框' : size === 'medium' ? '中框' : '大框'}，点击切换`}>

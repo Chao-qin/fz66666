@@ -15,7 +15,7 @@ Component({
   properties: {
     appName: {
       type: String,
-      value: '衣智链',
+      value: '织云智造',
     },
   },
 

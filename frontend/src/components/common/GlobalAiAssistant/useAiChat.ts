@@ -246,8 +246,8 @@ export function useAiChat(antdMessage: ReturnType<typeof import('antd').App.useA
       const res = await intelligenceApi.getAiAgentRecentTraces({ limit: 8 }) as unknown as { data?: { data?: Array<Record<string, unknown>> } };
       const rows = Array.isArray(res?.data?.data) ? res.data.data : [];
       const text = rows.length
-        ? `最近小云处理记录：\n${rows.map((item, index) => `${index + 1}. ${String(item.status || '已记录')} · ${String(item.createdAt || '时间未记录')}`).join('\n')}`
-        : '最近还没有可用的小云执行记录。';
+        ? `最近小织处理记录：\n${rows.map((item, index) => `${index + 1}. ${String(item.status || '已记录')} · ${String(item.createdAt || '时间未记录')}`).join('\n')}`
+        : '最近还没有可用的小织执行记录。';
       setMessages(prev => [...prev, { id: `recent-traces-${Date.now()}`, role: 'ai' as const, text }]);
     } catch (error) {
       antdMessage.error(error instanceof Error ? error.message : '最近执行记录查询失败');

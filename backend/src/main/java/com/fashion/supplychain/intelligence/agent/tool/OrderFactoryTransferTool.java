@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * AI 小云转厂工具 — tool_order_factory_transfer
+ * AI 小织转厂工具 — tool_order_factory_transfer
  *
  * <p>支持以下指令类型：
  * <ul>

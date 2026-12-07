@@ -10,7 +10,7 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 /**
- * D-360o：小云模型预热保活——消除每次开口前的冷启动 TTFB。
+ * D-360o：小织模型预热保活——消除每次开口前的冷启动 TTFB。
  *
  * <p>serverless 模型空闲一段时间后首次调用要"热启动"（首 token 延迟 2~5 秒），
  * 用户第一句永远最慢。本组件每隔约 90 秒发一次极简探针（1 token 级），

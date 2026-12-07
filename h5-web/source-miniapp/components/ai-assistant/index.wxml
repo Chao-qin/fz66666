@@ -51,7 +51,7 @@
         </view>
       </view>
     </view>
-    <!-- P1-3: 小云主动洞察 + 实时提醒（合并为一块"提醒"，避免顶部两个相似区块堆叠） -->
+    <!-- P1-3: 小织主动洞察 + 实时提醒（合并为一块"提醒"，避免顶部两个相似区块堆叠） -->
     <view class="proactive-insights" wx:if="{{(proactiveInsights.length > 0 || dynamicSuggestions.length > 0) && messages.length <= 1 && !isLoading}}">
       <view class="proactive-insights-label">
         <view class="line-icon line-icon--sm icon-bell"></view><text>{{t.headerRemind}}</text>

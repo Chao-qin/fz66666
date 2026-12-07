@@ -173,7 +173,7 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose }) => {
                 className="cp-ai-fallback"
                 onClick={askAiAssistant}
               >
-                <RobotOutlined /> 问小云AI助手
+                <RobotOutlined /> 问小织AI助手
               </button>
             </div>
           )}

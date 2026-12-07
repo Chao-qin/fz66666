@@ -184,6 +184,6 @@
     <text class="empty-text">{{t.noOrdersW}}</text>
   </view>
 
-  <!-- 小云 AI 助手 -->
+  <!-- 小织 AI 助手 -->
   <ai-assistant id="dashboardAiAssistant" notice-count="{{unreadNoticeCount}}" />
 </view>

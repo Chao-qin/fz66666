@@ -270,13 +270,13 @@ public class MaterialPurchaseDocOrchestrator {
                 params.put("warehouseLocation", warehouseLocation);
                 params.put("operatorId", UserContext.userId());
                 params.put("operatorName", UserContext.username());
-                params.put("remark", "小云根据采购单据识别自动执行");
+                params.put("remark", "小织根据采购单据识别自动执行");
                 Object result = confirmInbound
                         ? procurementOrchestrator.confirmArrivalAndInbound(params)
                         : procurementOrchestrator.updateArrivedQuantity(Map.of(
                                 "id", String.valueOf(item.get("purchaseId")),
                                 "arrivedQuantity", qty,
-                                "remark", "小云根据采购单据识别自动登记到货"));
+                                "remark", "小织根据采购单据识别自动登记到货"));
                 Map<String, Object> row = copyExecutionItem(item, "success", confirmInbound ? "已到货并入库" : "已登记到货");
                 row.put("result", result);
                 executed.add(row);

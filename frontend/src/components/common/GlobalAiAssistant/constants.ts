@@ -6,14 +6,14 @@ export { getPageSuggestions } from '@/routeConfig';
 export const INITIAL_MSG: Message = {
   id: 'init-msg',
   role: 'ai',
-  text: '你好呀～我是小云 🌤️ 你的服装供应链智能助手。我可以帮你查订单进度、分析生产异常、核算工资成本、管理库存物料、查看数据报表等。直接用自然语言跟我说就行！',
+  text: '你好呀～我是小织 🌤️ 你的服装供应链智能助手。我可以帮你查订单进度、分析生产异常、核算工资成本、管理库存物料、查看数据报表等。直接用自然语言跟我说就行！',
 };
 
 /** 业务实体识别正则 */
 export const ENTITY_PATTERNS = {
   ORDER_NO: /([A-Z]{2,}\d{6,}|\d{10,}|订单[：:]?[A-Z0-9]+)/g,
   STYLE_NO: /(款号[：:]?[A-Z0-9-]+|[A-Z]{2,}[-]?\d{3,}[-]?\w*)/g,
-  FACTORY_NAME: /(东方制衣|云裳|智联|锦和|恒润|华鑫)/g,
+  FACTORY_NAME: /(东方制衣|织云|智联|锦和|恒润|华鑫)/g,
   PHONE: /(1[3-9]\d{9}|\d{3,4}[-]?\d{7,8})/g,
 };
 

@@ -1,8 +1,8 @@
-# A 子项目：小云核心智能化升级 — 实施计划
+# A 子项目：小织核心智能化升级 — 实施计划
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** 把小云从"能回答"升级为"会思考+会执行+会感知" — 三大引擎（认知/执行/感知）全面升级，**严格向后兼容** + **双跑安全网** + **三大命根不动**。
+**Goal:** 把小织从"能回答"升级为"会思考+会执行+会感知" — 三大引擎（认知/执行/感知）全面升级，**严格向后兼容** + **双跑安全网** + **三大命根不动**。
 
 **Architecture:**
 - 3 大引擎接口 + 各自实现，老路径保留走 Feature Flag 灰度
@@ -2251,7 +2251,7 @@ cd frontend && npx tsc --noEmit 2>&1 | tail -10
 
 ```markdown
 # .trae/rules/optimization-log-20260601.md
-# A 子项目：小云核心智能化升级 — 实施记录
+# A 子项目：小织核心智能化升级 — 实施记录
 
 > 日期：2026-06-01
 > 范围：认知/执行/感知 3 大引擎

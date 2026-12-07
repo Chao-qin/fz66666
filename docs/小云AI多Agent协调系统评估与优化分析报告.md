@@ -1,4 +1,4 @@
-# 小云AI 多Agent协调系统 — 全面评估与优化分析报告
+# 小织AI 多Agent协调系统 — 全面评估与优化分析报告
 
 > 生成时间：2026-05-02
 > **核实状态：逐行验证源码，2 轮修正完成**
@@ -28,7 +28,7 @@
                      │
                      ▼
 ┌────────────────────────────────────────────────────┐
-│ AgentLoopEngine.run() ← 小云核心执行循环            │
+│ AgentLoopEngine.run() ← 小织核心执行循环            │
 │ while (iter < maxIterations) {                     │
 │   ① 取消/超时检查 (deadlineMs)                      │
 │   ② LLM推理 → AiInferenceRouter                    │
@@ -229,7 +229,7 @@ Skill 新增 `is_writing_skill` + `writing_template_id` + `tool_chain` 字段，
 |------|---------|------|
 | [application.yml](file:///Volumes/macoo2/Users/guojunmini4/Documents/服装66666/backend/src/main/resources/application.yml#L370) | 修改 | `reasoning: deepseek-v4-flash` → `deepseek-v4-pro` |
 | [MultiAgentDebateTool.java](file:///Volumes/macoo2/Users/guojunmini4/Documents/服装66666/backend/src/main/java/com/fashion/supplychain/intelligence/agent/tool/MultiAgentDebateTool.java) | 新建 | 多Agent辩论工具，聊天窗口可用 |
-| [小云AI多Agent协调系统评估与优化分析报告.md](file:///Volumes/macoo2/Users/guojunmini4/Documents/服装66666/docs/小云AI多Agent协调系统评估与优化分析报告.md) | 更新 | 修正全部错误，同步修复方案 |
+| [小织AI多Agent协调系统评估与优化分析报告.md](file:///Volumes/macoo2/Users/guojunmini4/Documents/服装66666/docs/小织AI多Agent协调系统评估与优化分析报告.md) | 更新 | 修正全部错误，同步修复方案 |
 
 ---
 

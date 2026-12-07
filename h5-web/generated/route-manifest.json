@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-15T10:02:34.387Z",
+  "generatedAt": "2026-12-07T03:09:01.444Z",
   "tabBar": {
     "color": "#8e8e93",
     "selectedColor": "#007aff",
@@ -33,8 +33,8 @@
     ]
   },
   "window": {
-    "navigationBarTitleText": "衣智链",
-    "navigationBarBackgroundColor": "#f2f2f7",
+    "navigationBarTitleText": "织云智造",
+    "navigationBarBackgroundColor": "#ffffff",
     "navigationBarTextStyle": "black",
     "backgroundColor": "#f2f2f7",
     "backgroundTextStyle": "light"
@@ -56,7 +56,8 @@
         "pkg-factory",
         "pkg-sample-dev",
         "pkg-sales",
-        "pkg-return"
+        "pkg-return",
+        "pkg-attendance"
       ]
     },
     "pages/defect/index": {
@@ -117,6 +118,11 @@
       "type": "tab"
     },
     {
+      "source": "pages/admin/menu-role-config/index",
+      "h5Path": "/admin/menu-role-config",
+      "type": "page"
+    },
+    {
       "source": "pages/register/index",
       "h5Path": "/register",
       "type": "subpackage",
@@ -165,6 +171,66 @@
       "packageName": "pkg-warehouse"
     },
     {
+      "source": "pages/warehouse/finished-inventory/index",
+      "h5Path": "/warehouse/finished-inventory",
+      "type": "subpackage",
+      "packageName": "pkg-warehouse"
+    },
+    {
+      "source": "pages/warehouse/finished-inventory/detail/index",
+      "h5Path": "/warehouse/finished-inventory/detail",
+      "type": "subpackage",
+      "packageName": "pkg-warehouse"
+    },
+    {
+      "source": "pages/warehouse/material-database/index",
+      "h5Path": "/warehouse/material-database",
+      "type": "subpackage",
+      "packageName": "pkg-warehouse"
+    },
+    {
+      "source": "pages/warehouse/finished-outbound/index",
+      "h5Path": "/warehouse/finished-outbound",
+      "type": "subpackage",
+      "packageName": "pkg-warehouse"
+    },
+    {
+      "source": "pages/warehouse/finished-inbound/index",
+      "h5Path": "/warehouse/finished-inbound",
+      "type": "subpackage",
+      "packageName": "pkg-warehouse"
+    },
+    {
+      "source": "pages/warehouse/material-inbound/index",
+      "h5Path": "/warehouse/material-inbound",
+      "type": "subpackage",
+      "packageName": "pkg-warehouse"
+    },
+    {
+      "source": "pages/warehouse/material-outbound/index",
+      "h5Path": "/warehouse/material-outbound",
+      "type": "subpackage",
+      "packageName": "pkg-warehouse"
+    },
+    {
+      "source": "pages/warehouse/material-inventory/detail/index",
+      "h5Path": "/warehouse/material-inventory/detail",
+      "type": "subpackage",
+      "packageName": "pkg-warehouse"
+    },
+    {
+      "source": "pages/warehouse/material-picking/index",
+      "h5Path": "/warehouse/material-picking",
+      "type": "subpackage",
+      "packageName": "pkg-warehouse"
+    },
+    {
+      "source": "pages/warehouse/material-center/index",
+      "h5Path": "/warehouse/material-center",
+      "type": "subpackage",
+      "packageName": "pkg-warehouse"
+    },
+    {
       "source": "pages/privacy/index",
       "h5Path": "/privacy",
       "type": "subpackage",
@@ -191,6 +257,18 @@
     {
       "source": "pages/admin/misc/invite/index",
       "h5Path": "/admin/misc/invite",
+      "type": "subpackage",
+      "packageName": "pkg-admin-misc"
+    },
+    {
+      "source": "pages/admin/misc/about/index",
+      "h5Path": "/admin/misc/about",
+      "type": "subpackage",
+      "packageName": "pkg-admin-misc"
+    },
+    {
+      "source": "pages/admin/misc/edit-profile/index",
+      "h5Path": "/admin/misc/edit-profile",
       "type": "subpackage",
       "packageName": "pkg-admin-misc"
     },
@@ -285,6 +363,12 @@
       "packageName": "pkg-smart-ops"
     },
     {
+      "source": "pages/smart-ops/exception-detail/index",
+      "h5Path": "/smart-ops/exception-detail",
+      "type": "subpackage",
+      "packageName": "pkg-smart-ops"
+    },
+    {
       "source": "pages/order/create/index",
       "h5Path": "/order/create",
       "type": "subpackage",
@@ -327,8 +411,50 @@
       "packageName": "pkg-factory"
     },
     {
+      "source": "pages/factory/shipment-detail/index",
+      "h5Path": "/factory/shipment-detail",
+      "type": "subpackage",
+      "packageName": "pkg-factory"
+    },
+    {
+      "source": "pages/basic/unit-price/index",
+      "h5Path": "/basic/unit-price",
+      "type": "subpackage",
+      "packageName": "pkg-basic"
+    },
+    {
       "source": "pages/finance/payment/index",
       "h5Path": "/finance/payment",
+      "type": "subpackage",
+      "packageName": "pkg-finance"
+    },
+    {
+      "source": "pages/finance/reconciliation/index",
+      "h5Path": "/finance/reconciliation",
+      "type": "subpackage",
+      "packageName": "pkg-finance"
+    },
+    {
+      "source": "pages/finance/reconciliation/detail/index",
+      "h5Path": "/finance/reconciliation/detail",
+      "type": "subpackage",
+      "packageName": "pkg-finance"
+    },
+    {
+      "source": "pages/finance/reimbursement/index",
+      "h5Path": "/finance/reimbursement",
+      "type": "subpackage",
+      "packageName": "pkg-finance"
+    },
+    {
+      "source": "pages/finance/payroll-approval/index",
+      "h5Path": "/finance/payroll-approval",
+      "type": "subpackage",
+      "packageName": "pkg-finance"
+    },
+    {
+      "source": "pages/finance/payroll-approval/detail/index",
+      "h5Path": "/finance/payroll-approval/detail",
       "type": "subpackage",
       "packageName": "pkg-finance"
     },
@@ -347,6 +473,12 @@
     {
       "source": "pages/sample-development/stage-detail/index",
       "h5Path": "/sample-development/stage-detail",
+      "type": "subpackage",
+      "packageName": "pkg-sample-dev"
+    },
+    {
+      "source": "pages/sample-development/review/index",
+      "h5Path": "/sample-development/review",
       "type": "subpackage",
       "packageName": "pkg-sample-dev"
     },
@@ -373,6 +505,30 @@
       "h5Path": "/return/detail",
       "type": "subpackage",
       "packageName": "pkg-return"
+    },
+    {
+      "source": "pages/attendance/detail/index",
+      "h5Path": "/attendance/detail",
+      "type": "subpackage",
+      "packageName": "pkg-attendance"
+    },
+    {
+      "source": "pages/todo-detail/index",
+      "h5Path": "/todo-detail",
+      "type": "subpackage",
+      "packageName": "pkg-todo-detail"
+    },
+    {
+      "source": "pages/collab-task/list/index",
+      "h5Path": "/collab-task/list",
+      "type": "subpackage",
+      "packageName": "pkg-collab-task"
+    },
+    {
+      "source": "pages/collab-task/detail/index",
+      "h5Path": "/collab-task/detail",
+      "type": "subpackage",
+      "packageName": "pkg-collab-task"
     }
   ]
 }

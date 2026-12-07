@@ -22,7 +22,7 @@
 
 ### 1.1 定位
 
-小云智能助手是服装供应链系统的 AI 对话入口，用户可以通过自然语言与系统交互，完成：
+小织智能助手是服装供应链系统的 AI 对话入口，用户可以通过自然语言与系统交互，完成：
 
 - **数据查询**：查询订单、库存、生产进度等
 - **智能分析**：订单健康度、交付风险、成本偏差分析
@@ -33,7 +33,7 @@
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                    小云智能助手核心能力                          │
+│                    小织智能助手核心能力                          │
 ├─────────────────────────────────────────────────────────────────┤
 │                                                                 │
 │   🎯 意图识别                                                   │
@@ -582,7 +582,7 @@ public class ResponseGenerator {
     
     private String buildSystemPrompt(GenerationContext context) {
         return String.format("""
-            你是服装供应链智能助手小云。
+            你是服装供应链智能助手小织。
             
             当前时间：%s
             当前租户：%s
@@ -864,7 +864,7 @@ export const AiAssistant: React.FC<AiAssistantProps> = ({
       title={
         <div className="assistant-header">
           <Avatar style={{ background: '#1890ff' }}>云</Avatar>
-          <span className="assistant-title">小云智能助手</span>
+          <span className="assistant-title">小织智能助手</span>
         </div>
       }
       placement="right"
@@ -902,7 +902,7 @@ export const AiAssistant: React.FC<AiAssistantProps> = ({
           {isLoading && (
             <div className="loading-indicator">
               <Spin size="small" />
-              <span>小云正在思考...</span>
+              <span>小织正在思考...</span>
             </div>
           )}
           

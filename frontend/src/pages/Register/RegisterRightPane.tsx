@@ -43,7 +43,7 @@ const RegisterRightPane: React.FC<RegisterRightPaneProps> = ({
           <div className="login-card-accent login-card-accent-bottom" aria-hidden="true" />
           <div className="login-header">
             <Title level={2} className="login-title">
-              云裳智链
+              织云智造
             </Title>
             <p className="u-ta-center u-mt-8 u-fs-13" style={{ color: 'var(--color-slate-600)' }}>
               {isWorkerInvite

@@ -1228,7 +1228,7 @@ public class AiPatrolJob {
                     dispatchReq.setInstruction(instruction);
                     dispatchReq.setTargetRole(targetRole);
                     dispatchReq.setOrderNo(action.getTargetId());
-                    dispatchReq.setTitle("小云巡检告警 — " + action.getIssueType());
+                    dispatchReq.setTitle("小织巡检告警 — " + action.getIssueType());
 
                     collaborationDispatchOrchestrator.dispatch(dispatchReq);
                     processedTenants.add(tenantId);

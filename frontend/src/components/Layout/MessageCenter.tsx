@@ -44,7 +44,7 @@ const MessageCenter: React.FC = () => {
     return () => window.clearInterval(aiTimer);
   }, [loadAiCount]);
 
-  // 通知/预警 = 面板可见项（已扣 dismissed）+ 小云主动洞察；点 × 即时扣减
+  // 通知/预警 = 面板可见项（已扣 dismissed）+ 小织主动洞察；点 × 即时扣减
   const alertsCount = alertData.panelAlertCount + insightsState.insights.length;
   const total = alertsCount + aiCount;
 

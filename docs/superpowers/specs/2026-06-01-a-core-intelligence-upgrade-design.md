@@ -1,6 +1,6 @@
-# A 子项目：小云核心智能化升级 — 设计文档
+# A 子项目：小织核心智能化升级 — 设计文档
 
-> 项目：服装供应链生产管理平台 — 智能化小云
+> 项目：服装供应链生产管理平台 — 智能化小织
 > 文档日期：2026-06-01
 > 文档类型：Brainstorming 设计文档（已获用户批准）
 > 后续实施：调用 writing-plans skill 产出实施计划
@@ -43,7 +43,7 @@
 
 ### 1.1 一句话目标
 
-> **让小云从"能回答"升级到"会思考+会执行+会感知"**
+> **让小织从"能回答"升级到"会思考+会执行+会感知"**
 
 ### 1.2 验收指标（量化）
 
@@ -57,7 +57,7 @@
 | ⚙️ 执行 | 故障恢复 | 不可恢复 | 100% 可恢复 | `t_agent_checkpoint` |
 | 👁️ 感知 | 推送噪声 | 24 条/日 | 3 条/日 | `t_push_history` |
 | 👁️ 感知 | 推送时机 | 固定 | 智能 | `t_push_timing_pattern` |
-| 通用 | 小云采纳率 | 基线建立中 | +30% | `t_ai_execution_feedback` |
+| 通用 | 小织采纳率 | 基线建立中 | +30% | `t_ai_execution_feedback` |
 | 通用 | 复杂查询成功率 | 30% | 85% | 多意图组合测试集 |
 | 代码 | Orchestrator 行数 | 平均 180 行 | 平均 80 行 | `wc -l` |
 | 代码 | Service 层 @Transactional 违规 | 62 处 | 0 处 | 静态扫描 |
@@ -425,7 +425,7 @@ git diff --name-only HEAD~1 | grep -E "(ScanRecord|wage|payable|Finance|Settleme
 - [ ] 5.1 5 个业务演示场景（订单查询/扫码分析/工资查询/风险预警/报表生成）
 - [ ] 5.2 端到端验证（双跑灰度）
 - [ ] 5.3 性能基准测试（重构前 vs 后）
-- [ ] 5.4 用户验收（演示给小云使用方）
+- [ ] 5.4 用户验收（演示给小织使用方）
 - [ ] 5.5 老路径下线（灰度 100% 后）
 
 **总计 12 周（含演示和验收）**
@@ -506,7 +506,7 @@ A 子项目完成后，**剩余 4 个子项目**按以下顺序串行：
 
 ## 10. 参考资料
 
-- [docs/AI小云迭代升级方案-v1.0.md](file:///Volumes/macoo2/Users/guojunmini4/Documents/服装66666/docs/AI小云迭代升级方案-v1.0.md)（2026-04-30 既有方案）
+- [docs/AI小织迭代升级方案-v1.0.md](file:///Volumes/macoo2/Users/guojunmini4/Documents/服装66666/docs/AI小织迭代升级方案-v1.0.md)（2026-04-30 既有方案）
 - [docs/AI升级路线图-v1-20260311.md](file:///Volumes/macoo2/Users/guojunmini4/Documents/服装66666/docs/AI升级路线图-v1-20260311.md)（v1 路线图）
 - [.trae/rules/DATA_SAFETY_CHECKLIST.md](file:///Volumes/macoo2/Users/guojunmini4/Documents/服装66666/.trae/rules/DATA_SAFETY_CHECKLIST.md)（多租户数据安全）
 - [.trae/rules/optimization-log-20260528.md](file:///Volumes/macoo2/Users/guojunmini4/Documents/服装66666/.trae/rules/optimization-log-20260528.md)（9大Agent升级记录）

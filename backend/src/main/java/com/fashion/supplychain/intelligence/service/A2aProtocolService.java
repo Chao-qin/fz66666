@@ -21,7 +21,7 @@ import java.util.stream.Collectors;
  *
  * <p>实现 A2A 标准三大能力：
  * <ol>
- *   <li><b>AgentCard 发现</b>：{@code GET /.well-known/agent.json} 返回小云能力卡片，
+ *   <li><b>AgentCard 发现</b>：{@code GET /.well-known/agent.json} 返回小织能力卡片，
  *       外部 Agent（Claude / Cursor / Copilot）可自动发现并委托任务。</li>
  *   <li><b>任务委托（同步）</b>：{@code POST /tasks/send}，JSON-RPC 2.0 格式，
  *       接收外部 Agent 的任务请求，路由到本地 AgentTool 执行并返回。</li>
@@ -44,7 +44,7 @@ public class A2aProtocolService {
     @Value("${server.port:8088}")
     private int serverPort;
 
-    @Value("${a2a.agent.name:小云供应链AI助手}")
+    @Value("${a2a.agent.name:小织供应链AI助手}")
     private String agentName;
 
     @Value("${a2a.agent.description:服装供应链智能AI助手，支持生产订单管理、扫码追踪、质检入库、财务结算等68+供应链工具}")
@@ -142,7 +142,7 @@ public class A2aProtocolService {
 
     /**
      * 生成 AgentCard（符合 A2A 标准格式）。
-     * 外部 AI 系统调用 GET /.well-known/agent.json 即可获得小云的能力清单。
+     * 外部 AI 系统调用 GET /.well-known/agent.json 即可获得小织的能力清单。
      */
     public AgentCard buildAgentCard(String baseUrl) {
         AgentCard card = new AgentCard();

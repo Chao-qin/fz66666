@@ -668,7 +668,7 @@ public class AiAgentPromptHelper {
             String formatHint, String toolGuide, String domainHint) {
         String identity = promptTemplateLoader.getBaseIdentity();
         if (identity == null || identity.isBlank()) {
-            identity = "你是小云——服装供应链首席运营顾问，由云裳智链Trivia团队开发。";
+            identity = "你是小织——服装供应链首席运营顾问，由织云智造Trivia团队开发。";
         }
 
         // 加载 GEPA 已应用优化个体（applied=1），对 17 个 prompt 块应用 enabled/weight 优化

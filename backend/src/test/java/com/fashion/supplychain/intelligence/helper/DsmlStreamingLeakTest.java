@@ -99,7 +99,7 @@ class DsmlStreamingLeakTest {
         // 逐字复刻线上事故：标记与 invoke/parameter 续行分属不同 delta
         List<String> deltas = List.of(
                 "晚上好",                                  // 正常回答前半
-                "\n我是小云",
+                "\n我是小织",
                 "\n<" + MARK + " ",                       // 标记单独一片（旧实现在此侥幸清掉）
                 "calls>\n",                               // 续行：不含 DSML → 旧实现从这里开始泄漏
                 "<" + MARK + " invoke name=\"tool_monthly_report\">\n",
@@ -122,7 +122,7 @@ class DsmlStreamingLeakTest {
 
         assertThat(all)
                 .as("协议前后的正常回答都要完整送达")
-                .isEqualTo("晚上好\n我是小云\n本月月报已生成，请查收。");
+                .isEqualTo("晚上好\n我是小织\n本月月报已生成，请查收。");
     }
 
     @Test

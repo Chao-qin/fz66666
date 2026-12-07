@@ -53,10 +53,10 @@ const Login: React.FC = () => {
           <div className="login-form-card">
             <div className="login-header">
               <Title level={2} className="login-title">
-                云裳智链
+                织云智造
               </Title>
               <div className="login-subtitle">
-                云裳智链｜多端协同智能提醒平台
+                织云智造｜多端协同智能制造平台
               </div>
             </div>
             <LoginForm

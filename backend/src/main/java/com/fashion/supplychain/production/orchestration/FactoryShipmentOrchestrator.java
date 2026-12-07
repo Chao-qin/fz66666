@@ -63,7 +63,7 @@ public class FactoryShipmentOrchestrator {
     @Autowired(required = false)
     private BillAggregationOrchestrator billAggregationOrchestrator;
 
-    // ===== 发货/收货通知（D-309 小云待办数据源） =====
+    // ===== 发货/收货通知（D-309 小织待办数据源） =====
 
     /**
      * D-310 订单级发货限制切换：仅租户管理方（租户主/dataScope=all）可操作；工厂账号拒绝。

@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * 平台级 AI 数据 Controller（仅云裳智链超管可见）
+ * 平台级 AI 数据 Controller（仅织云智造超管可见）
  * <p>提供跨租户聚合视图：工具命中率、决策采纳率、巡检 MTTR、平台级度量。
  * <br>普通租户与租户主账号均无权访问；本接口供平台运营/训练数据采集使用。</p>
  */

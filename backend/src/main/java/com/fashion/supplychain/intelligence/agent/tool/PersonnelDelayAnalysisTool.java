@@ -10,7 +10,7 @@ import org.springframework.context.annotation.Lazy;
 import java.util.*;
 
 /**
- * 人员延期分析工具 — 通过小云AI对话分析跟单员/纸样师/工厂的延期情况。
+ * 人员延期分析工具 — 通过小织AI对话分析跟单员/纸样师/工厂的延期情况。
  */
 @Slf4j
 @Component

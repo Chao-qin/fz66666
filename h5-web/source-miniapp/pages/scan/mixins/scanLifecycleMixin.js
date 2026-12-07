@@ -169,7 +169,7 @@ const scanLifecycleMixin = Behavior({
         console.error('[scanLifecycleMixin] onShow 数据加载异常（不影响待办弹窗）:', err);
       }
 
-      // [OK] 无论数据加载成功与否，都检查待处理任务（从铃铛/小云点击过来）
+      // [OK] 无论数据加载成功与否，都检查待处理任务（从铃铛/小织点击过来）
       this.checkPendingTasks();
       // 检查离线队列，有项目就尝试同步（切回此页时网络可能已恢复）
       const offlineCount = ScanOfflineQueue.count();

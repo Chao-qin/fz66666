@@ -425,7 +425,7 @@ public class DashboardOrderQueryHelper {
 
     /**
      * 根据订单状态推断当前所在环节。
-     * D-320: 开放为 public，供小云AI工具（系统概要/NL逾期查询）复用，
+     * D-320: 开放为 public，供小织AI工具（系统概要/NL逾期查询）复用，
      * 让"卡在哪个阶段"能直接从工具结果里读出来。
      */
     public String resolveBulkCurrentStage(ProductionOrder order) {

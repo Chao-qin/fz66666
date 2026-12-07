@@ -704,7 +704,7 @@ public class DataTruthGuard {
      *
      * <p>输出格式：
      * <pre>
-     * 【数据来源】：小云AI分析 + 业务数据库查询
+     * 【数据来源】：小织AI分析 + 业务数据库查询
      * 【数据时效性】：实时查询（当前时间）
      * 【置信度】：高（综合评分 85/100）
      * 【数据范围】：您的工厂（tenantId=xxx）
@@ -769,7 +769,7 @@ public class DataTruthGuard {
      */
     public String buildNoDataResponse() {
         return """
-                【数据来源】：小云AI查询
+                【数据来源】：小织AI查询
                 【数据状态】：未找到相关数据
 
                 ───
@@ -795,7 +795,7 @@ public class DataTruthGuard {
     private String buildDataSourceTag(String toolEvidence) {
         if (toolEvidence == null || toolEvidence.isBlank() ||
                 toolEvidence.contains("未找到") || toolEvidence.contains("null")) {
-            return "【数据来源】：小云AI分析（无直接工具数据支撑，请谨慎参考）";
+            return "【数据来源】：小织AI分析（无直接工具数据支撑，请谨慎参考）";
         }
 
         // 检测数据源类型
@@ -804,11 +804,11 @@ public class DataTruthGuard {
         boolean hasAiAnalysis = toolEvidence.contains("分析") || toolEvidence.contains("预测");
 
         if (hasDbData && hasAiAnalysis) {
-            return "【数据来源】：小云AI分析 + 业务数据库查询（已交叉验证）";
+            return "【数据来源】：小织AI分析 + 业务数据库查询（已交叉验证）";
         } else if (hasDbData) {
-            return "【数据来源】：小云AI + 业务数据库实时查询";
+            return "【数据来源】：小织AI + 业务数据库实时查询";
         } else {
-            return "【数据来源】：小云AI分析结果";
+            return "【数据来源】：小织AI分析结果";
         }
     }
 
@@ -926,7 +926,7 @@ public class DataTruthGuard {
      * 为"工具找不到数据"的情况生成降级回答。
      */
     public String buildSoftFailureResponse(String userQuery, String toolName, String reason) {
-        return "【数据来源】：小云AI查询（未找到可用数据）\n\n"
+        return "【数据来源】：小织AI查询（未找到可用数据）\n\n"
                 + "───\n\n"
                 + "关于\"" + (userQuery != null ? userQuery.substring(0, Math.min(userQuery.length(), 30)) : "您的查询")
                 + "\"，我尝试调用" + (toolName != null ? toolName : "查询工具")

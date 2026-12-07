@@ -126,7 +126,7 @@ public class GitHubResearchJob {
     }
 
     private String analyzeResearchResult(String topic, String githubJson) {
-        String systemPrompt = "你是小云AI技术调研分析师。分析GitHub搜索结果，提取对服装供应链AI系统有用的技术方向。\n"
+        String systemPrompt = "你是小织AI技术调研分析师。分析GitHub搜索结果，提取对服装供应链AI系统有用的技术方向。\n"
                 + "要求：\n"
                 + "1. 只关注可直接落地的技术（不要纯学术研究）\n"
                 + "2. 重点关注：减少幻觉、提高数据准确性、自动化运维、智能推荐\n"

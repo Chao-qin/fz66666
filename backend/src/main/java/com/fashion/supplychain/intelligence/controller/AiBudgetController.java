@@ -15,10 +15,10 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * 租户 AI 日配额管理接口（小云"今日回答次数用完"的查看与恢复入口）。
+ * 租户 AI 日配额管理接口（小织"今日回答次数用完"的查看与恢复入口）。
  *
  * <p>背景：租户级日 token 配额（Redis key ai:budget:{tenantId}:{date}:tokens）用完时，
- * 小云所有 AI 场景被拦截且此前无任何自助恢复手段（只能等次日 0 点自动重置）。
+ * 小织所有 AI 场景被拦截且此前无任何自助恢复手段（只能等次日 0 点自动重置）。
  *
  * <p>权限：租户主账号（isTopAdmin，含租户老板）或平台超管。仅能查看/重置**自己租户**的配额。
  */
@@ -49,7 +49,7 @@ public class AiBudgetController {
         return Result.success(data);
     }
 
-    /** 重置当前租户今日配额（立即恢复小云可用），返回释放的 token 数 */
+    /** 重置当前租户今日配额（立即恢复小织可用），返回释放的 token 数 */
     @PostMapping("/reset")
     public Result<Map<String, Object>> reset() {
         Long tenantId = UserContext.tenantId();

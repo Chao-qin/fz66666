@@ -10,7 +10,7 @@ import org.springframework.context.annotation.Lazy;
 import java.util.*;
 
 /**
- * 延期趋势分析工具 — 通过小云AI对话查看延期趋势走向。
+ * 延期趋势分析工具 — 通过小织AI对话查看延期趋势走向。
  */
 @Slf4j
 @Component

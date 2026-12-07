@@ -42,12 +42,12 @@ services:
 
   # ── H5 版（浏览器直开，不依赖微信）──
   # D-728：h5-web/ 代码早已完成（65 页面，含扫码全流程）但从未部署；
-  # 旧的 CloudBase 承载（h5.webyszl.cn → 106.55.89.12）已失效，改由本机承载。
+  # 旧的 CloudBase 承载（h5.your-domain.com → 106.55.89.12）已失效，改由本机承载。
   # 用途：① 国内客户/老板手机浏览器直接看进度（发链接即可，免装小程序）
   #       ② 海外工人（越南 Zalo / 柬埔寨 Facebook 生态）扫码报工
-  # 纯静态 nginx，不含业务进程，故不依赖 backend（浏览器直接调 api.webyszl.cn，
-  # CORS 白名单已含 https://h5.webyszl.cn）。API 地址在构建期由 Dockerfile 的
-  # ARG VITE_API_BASE_URL 注入（默认 https://api.webyszl.cn）。
+  # 纯静态 nginx，不含业务进程，故不依赖 backend（浏览器直接调 api.your-domain.com，
+  # CORS 白名单已含 https://h5.your-domain.com）。API 地址在构建期由 Dockerfile 的
+  # ARG VITE_API_BASE_URL 注入（默认 https://api.your-domain.com）。
   h5:
     build:
       context: ../../h5-web
@@ -146,7 +146,7 @@ services:
     # D-465：查库工具不在业务链路上，却常驻吃掉几百 MB。改为按需：
     #   启动：sudo docker compose --profile dbtools up -d cloudbeaver
     #   用完：sudo docker compose stop cloudbeaver
-    # 未运行时 db.webyszl.cn 由 Caddy 返回友好提示页（不是裸 502）。
+    # 未运行时 db.your-domain.com 由 Caddy 返回友好提示页（不是裸 502）。
     profiles: ["dbtools"]
     mem_limit: 768m
     restart: unless-stopped

@@ -117,7 +117,7 @@ const DashboardAiInsight: React.FC = () => {
           icon: <RobotOutlined />,
           title: '一切正常',
           description: '系统运行平稳，暂无风险预警',
-          action: '和小云聊聊',
+          action: '和小织聊聊',
           onClick: () => window.dispatchEvent(new CustomEvent('openAiChat')),
         });
       }
@@ -126,7 +126,7 @@ const DashboardAiInsight: React.FC = () => {
         items.push({
           type: 'suggestion',
           icon: <RobotOutlined />,
-          title: '小云AI助手',
+          title: '小织AI助手',
           description: '随时问我任何业务问题，如订单进度、物料状态、风险预警等',
           action: '开始对话',
           onClick: () => window.dispatchEvent(new CustomEvent('openAiChat')),
@@ -138,7 +138,7 @@ const DashboardAiInsight: React.FC = () => {
       setInsights([{
         type: 'suggestion',
         icon: <RobotOutlined />,
-        title: '小云AI助手',
+        title: '小织AI助手',
         description: '随时问我任何业务问题',
         action: '开始对话',
         onClick: () => window.dispatchEvent(new CustomEvent('openAiChat')),

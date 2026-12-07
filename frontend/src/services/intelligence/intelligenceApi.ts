@@ -621,7 +621,7 @@ export const intelligenceApi = {
           for (const line of lines) {
             if (line.startsWith(':')) {
               // D-861：后端心跳是 SSE comment（": heartbeat <ts>"），此前直接 continue 丢弃，
-              // 前端的 inactivity 计时器永远得不到重置 → 长回答被误判为「小云思考时间较长」。
+              // 前端的 inactivity 计时器永远得不到重置 → 长回答被误判为「小织思考时间较长」。
               if (line.includes('heartbeat')) {
                 onEvent({ type: 'heartbeat', data: {} });
               }
@@ -846,7 +846,7 @@ export const intelligenceApi = {
   /**
    * D-871：按当前用户拉最近对话（不限 sessionId，后端返回时间倒序）。
    * 主对话历史此前按 localStorage sessionId 查，换 session/清缓存就全空——
-   * 打开小云看到「新界面」的真因就在这里，与后端是否存了历史是两件事。
+   * 打开小织看到「新界面」的真因就在这里，与后端是否存了历史是两件事。
    */
   recentAdvisorHistory: async (limit = 60): Promise<ChatHistoryMessage[]> => {
     const resp = await api.get<ApiResult<ChatHistoryMessage[]>>('/hyper-advisor/history/recent', { params: { limit } });
@@ -855,7 +855,7 @@ export const intelligenceApi = {
     return list.slice().reverse();
   },
 
-  /** 小云全域待办任务聚合：裁剪/质检/返修/物料/逾期订单/异常/样衣/工资/对账/报销 */
+  /** 小织全域待办任务聚合：裁剪/质检/返修/物料/逾期订单/异常/样衣/工资/对账/报销 */
   getMyPendingTasks: async () =>
     unwrapApiData<import('./intelligenceTypes').PendingTaskDTO[]>(await api.get('/intelligence/pending-tasks/my', { retry: 0 } as ApiRequestConfig), '智能服务请求失败'),
 
@@ -1214,7 +1214,7 @@ export const intelligenceApi = {
         `/intelligence/background-task/${taskId}/cancel`,
       ), '智能服务请求失败') ?? false,
 
-  // ── P1-3: 小云主动洞察（Redis 未读列表 + 标记已读） ──
+  // ── P1-3: 小织主动洞察（Redis 未读列表 + 标记已读） ──
   getProactiveInsights: async (): Promise<ProactiveInsightItem[]> =>
     unwrapApiData<ProactiveInsightItem[]>(await api.get('/intelligence/insights', { retry: 0 } as ApiRequestConfig), '智能服务请求失败') ?? [],
 

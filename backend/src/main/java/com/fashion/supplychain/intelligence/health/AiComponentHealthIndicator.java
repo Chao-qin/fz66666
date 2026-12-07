@@ -49,7 +49,7 @@ import java.util.Map;
  *
  * <p>查看方式：
  * <pre>
- *   curl -H "Authorization: Bearer {jwt}" https://api.webyszl.cn/actuator/health
+ *   curl -H "Authorization: Bearer {jwt}" https://api.your-domain.com/actuator/health
  *   → response.components.ai.components.deepSeek.status = "UP"
  * </pre>
  */

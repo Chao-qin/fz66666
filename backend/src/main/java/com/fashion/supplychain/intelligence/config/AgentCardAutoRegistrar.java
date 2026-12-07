@@ -24,7 +24,7 @@ public class AgentCardAutoRegistrar {
     }
 
     private void registerBuiltinAgents() {
-        agentCardService.registerAgent(0L, "xiaoyun-main", "AI小云主控",
+        agentCardService.registerAgent(0L, "xiaoyun-main", "AI小织主控",
                 "服装供应链智能助手，负责理解用户意图、调度专家Agent、整合分析结果",
                 List.of("intent_analysis", "task_dispatch", "result_synthesis", "natural_language_qa"),
                 List.of("text", "voice"),

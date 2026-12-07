@@ -12,7 +12,7 @@ import org.springframework.test.util.ReflectionTestUtils;
  * <p>为什么这条防线必须存在：反思是异步后处理，**不参与已经发给用户的回答**，
  * 所以它是最安全的提速点——但正因为它不影响正确性，一旦有人把节流间隔改坏
  * （比如改成 0 或极小值），生产不会报错、只会悄悄把 fashion-async 线程池占满，
- * 表现为「小云整体变慢」，很难回溯。这里把它钉死。
+ * 表现为「小织整体变慢」，很难回溯。这里把它钉死。
  */
 class ConversationReflectionThrottleTest {
 

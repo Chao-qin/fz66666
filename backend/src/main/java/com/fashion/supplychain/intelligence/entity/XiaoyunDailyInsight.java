@@ -6,10 +6,10 @@ import java.time.LocalDateTime;
 import lombok.Data;
 
 /**
- * 小云每日洞察卡片（feature B + J）
+ * 小织每日洞察卡片（feature B + J）
  * 对应 t_xiaoyun_daily_insight（V202611020000 新建）。
  * 由 XiaoyunDailyInsightJob 每天早上 6:30 按租户生成，
- * 前端小程序 / PC 主页的"小云待办"模块拉取展示。
+ * 前端小程序 / PC 主页的"小织待办"模块拉取展示。
  */
 @Data
 @TableName("t_xiaoyun_daily_insight")

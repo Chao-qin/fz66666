@@ -139,7 +139,7 @@ public class SmartReplenishmentAdvisor {
         return hasBom ? TYPE_PRODUCTION : TYPE_PURCHASE;
     }
 
-    /** AI 增强决策：调用小云AI，返回 type/confidence/reason；失败返回 null 走规则兜底 */
+    /** AI 增强决策：调用小织AI，返回 type/confidence/reason；失败返回 null 走规则兜底 */
     private AiVerdict callAiForVerdict(EcStockAlert alert, StyleInfo style, ProductSku sku,
                                        String tenantType, boolean hasBom,
                                        Integer onWayProduction, Integer targetQty,

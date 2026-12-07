@@ -152,7 +152,7 @@ Page({
       });
       return;
     }
-    // D-430：小云待办直达参数（待办 id "MRC_{reconciliationId}"，见 bellTaskActions）
+    // D-430：小织待办直达参数（待办 id "MRC_{reconciliationId}"，见 bellTaskActions）
     // ⚠️ 发送方用的是 encodeURIComponent（bellTaskActions 第 378-379 行），
     //    小程序不会自动解码，这里必须 decodeParam。
     this._incoming = {
@@ -200,7 +200,7 @@ Page({
     return api.materialReconciliation.list(params).then(function (res) {
       var records = (res && res.records) || [];
       var total = (res && res.total) || 0;
-      // D-430：来自小云待办的精确筛选（reconciliationId 优先，orderNo 兜底）
+      // D-430：来自小织待办的精确筛选（reconciliationId 优先，orderNo 兜底）
       var inc = that._incoming || {};
       if (inc.reconciliationId) {
         var byId = records.filter(function (r) {

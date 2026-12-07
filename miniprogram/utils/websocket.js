@@ -13,7 +13,7 @@ const { eventBus, Events } = require('./eventBus');
  * 连接策略（按优先级）：
  * 1. wx.cloud.connectContainer — 微信云托管专用通道，走微信私有协议，
  *    无需域名白名单，无需 wss，最稳定可靠
- * 2. wx.connectSocket — 标准WebSocket，走自定义域名 wss://api.webyszl.cn
+ * 2. wx.connectSocket — 标准WebSocket，走自定义域名 wss://api.your-domain.com
  *
  * 端点契约（与后端 OrderProgressWebSocketServer.java、PC 端 useWebSocket.ts 保持一致）：
  *   wss://host/ws/order-progress/{tenantId}?token=xxx&clientType=miniprogram

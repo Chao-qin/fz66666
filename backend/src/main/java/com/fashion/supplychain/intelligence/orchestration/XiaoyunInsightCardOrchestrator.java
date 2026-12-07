@@ -376,7 +376,7 @@ public class XiaoyunInsightCardOrchestrator {
             card.put("level", "success");
             card.put("title", "审批动作完成");
             card.put("summary", root.path("message").asText());
-            card.put("execute", "如需继续处理，可继续让小云列出剩余待审批。");
+            card.put("execute", "如需继续处理，可继续让小织列出剩余待审批。");
             card.put("confidence", "执行完成");
             card.put("source", "审批中心");
             return card;

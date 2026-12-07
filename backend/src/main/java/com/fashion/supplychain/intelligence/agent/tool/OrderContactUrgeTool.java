@@ -156,7 +156,7 @@ public class OrderContactUrgeTool extends AbstractAgentTool {
         SysNotice notice = new SysNotice();
         notice.setTenantId(tenantId);
         notice.setToName(toName);
-        notice.setFromName("小云AI助手");
+        notice.setFromName("小织AI助手");
         notice.setOrderNo(orderNo);
         notice.setTitle(title);
         notice.setContent(content);

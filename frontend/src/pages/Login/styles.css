@@ -332,7 +332,7 @@
   animation: haloBreath 7s ease-in-out infinite;
 }
 
-/* ---------- Cloud (小云 — 不改) ---------- */
+/* ---------- Cloud (小织 — 不改) ---------- */
 .tech-core {
   position: relative;
   width: clamp(76px, 7.6vw, 130px);
@@ -778,7 +778,7 @@
   .login-form-card { background: transparent; }
 }
 
-/* ── D-534 补回丢失的小云关键帧（此前规则引用了不存在的 keyframes，眨眼微笑因此失效） ── */
+/* ── D-534 补回丢失的小织关键帧（此前规则引用了不存在的 keyframes，眨眼微笑因此失效） ── */
 @keyframes cloudBlink {
   0%, 91%, 96%, 100% { transform: scaleY(1); }
   93.5% { transform: scaleY(0.08); }

@@ -12,7 +12,7 @@ import org.springframework.context.annotation.Lazy;
 import java.util.*;
 
 /**
- * 管理层经营仪表盘 AgentTool —— 老板/管理人员通过小云直接查询经营数据。
+ * 管理层经营仪表盘 AgentTool —— 老板/管理人员通过小织直接查询经营数据。
  *
  * 典型对话：
  *   "利润最高的款是哪个？"  → section=profitability

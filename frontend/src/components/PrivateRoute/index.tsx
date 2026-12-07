@@ -26,7 +26,7 @@ const PrivateRoute: React.FC = () => {
   const location = useLocation();
 
   if (loading) {
-    return <XiaoyunPageLoader message="小云正在核对登录状态，请稍等一下…" />;
+    return <XiaoyunPageLoader message="小织正在核对登录状态，请稍等一下…" />;
   }
 
   if (!isAuthenticated) {

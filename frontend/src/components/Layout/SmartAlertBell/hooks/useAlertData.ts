@@ -34,7 +34,7 @@ export interface UseAlertDataReturn {
   /** 首要关注订单是否可见（未被 dismiss） */
   topPriorityVisible: boolean;
   /**
-   * 面板可计数项（不含小云主动洞察，洞察由调用方加上）：
+   * 面板可计数项（不含小织主动洞察，洞察由调用方加上）：
    * alertCount + 可见未读通知 + 可见提醒建议 + 可见首要关注。
    */
   panelAlertCount: number;

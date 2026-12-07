@@ -18,7 +18,7 @@ import java.util.regex.Pattern;
 
 /**
  * P1升级: Golden Test Dataset + 持续在线评估。
- * 内置标准问答对，用于回归测试小云AI质量。
+ * 内置标准问答对，用于回归测试小织AI质量。
  * 前端可通过 /api/intelligence/golden-eval 触发评估。
  */
 @Service
@@ -106,7 +106,7 @@ public class GoldenEvalService {
             GoldenQA qa = goldenQAs.get(i);
             try {
                 IntelligenceInferenceResult result = inferenceOrchestrator.chat("golden_eval",
-                        "你是小云——服装供应链AI助手。请简洁回答以下问题（不超过200字）：\n\n" + qa.question,
+                        "你是小织——服装供应链AI助手。请简洁回答以下问题（不超过200字）：\n\n" + qa.question,
                         "");
                 boolean match = result.isSuccess() && Pattern.compile(qa.expectPattern, Pattern.DOTALL)
                         .matcher(result.getContent()).find();

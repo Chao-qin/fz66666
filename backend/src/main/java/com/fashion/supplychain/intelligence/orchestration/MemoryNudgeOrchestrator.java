@@ -120,7 +120,7 @@ public class MemoryNudgeOrchestrator {
     private String buildNudgePrompt(String userMessage, String assistantResponse,
                                      List<String> toolNames) {
         return String.format("""
-                你是小云的记忆审查器。分析以下对话，判断是否有值得主动保存的知识。
+                你是小织的记忆审查器。分析以下对话，判断是否有值得主动保存的知识。
                 
                 ## 用户问题
                 %s
