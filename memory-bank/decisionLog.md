@@ -2,7 +2,8 @@
 
 > 记录重要的架构和实现决策，包括上下文、决策、理由
 > ⚠️ **本文件只保留近 30 天**：2026-08-31 及以前的条目已归档到 `archive/decisionLog-202608.md`（首次归档 2026-10-01，归档 200 条 / 本文件留 163 条）
-> 最后更新：2026-12-07（D-930 顶栏页签溢出 + 首页工具栏位置：**页签栏在窄窗口/放大后把最后一个页签硬切，紧贴「消息中心」按钮，看起来像只剩一个孤立的 ×**；**首页搜索/刷新放在 PageLayout 的 children 里，随内容滚动，滚一下就不见了**，与全站「筛选栏固定头部」不一致。修法=页签栏按可滚动方向加左右渐隐遮罩 + header-user 预留 12px 间隔；Dashboard 改用 PageLayout 的 filterLeft/filterRight，工具栏回到固定头部）
+> 最后更新：2026-12-07（D-931 工具栏右侧按钮贴在一起：**`StandardToolbar`/`StyleFilterPanel` 用 AntD `Space` 包调用方传入的 `<>多个按钮</>` 片段，Space 把整个片段当成单个子项** → 片段内部按钮之间拿不到 gap，表现为贴在一起、边框重叠；`Space` 的 size 只作用在片段与外层兄弟之间。修法=右侧容器改为 flex `gap:8px; flex-wrap:wrap` 直接渲染片段，不再套 `Space`）
+> 上一版：2026-12-07（D-930 顶栏页签溢出 + 首页工具栏位置：**页签栏在窄窗口/放大后把最后一个页签硬切，紧贴「消息中心」按钮，看起来像只剩一个孤立的 ×**；**首页搜索/刷新放在 PageLayout 的 children 里，随内容滚动，滚一下就不见了**，与全站「筛选栏固定头部」不一致。修法=页签栏按可滚动方向加左右渐隐遮罩 + header-user 预留 12px 间隔；Dashboard 改用 PageLayout 的 filterLeft/filterRight，工具栏回到固定头部）
 > 上一版：2026-12-07（D-929 应用商店图标映射：**电商 app_icon 存的是 tb/tm/jd 短代码，前端直接当文本渲染** → 卡片出现裸代码；顶部「我的已开通应用」读空的 MODULE_CONFIG.icon → 只剩标题；AntD `.ant-card-cover > *` 的 `display:block` 又覆盖了 flex 居中 → 图标顶到左上角。修法=AppIcon 映射**官方品牌图**（本地 128px PNG）+ myApps 回查 appIcon + 提高容器选择器优先级 + 5 个单测）
 > 上一版：2026-12-07（D-928 品牌替换为「织云智造 / Zhiyun MES」：fork 后原方品牌/Logo/备案/域名/版权全部去除；AI 助手改名「小织」；新 Logo 为织梭+经纬线纯色标；合规占位符集中在 frontend/src/config/brand.ts；域名统一 your-domain.com，小程序 appid 用 touristappid；Flyway 历史迁移与 archive/memory-bank 不改）
 > 上一版：2026-12-07（D-927 本地开发端口统一收口到根 .env：**前端 8666 / 后端 8667**（原选 6666/6667 被 Chrome/Firefox 判为 ERR_UNSAFE_PORT）；新增 dev.env.example / docker-compose.dev.yml / scripts/load-dev-env.sh；Compose、启动脚本、Vite、前端业务判断共用一份配置；生产 8088 不变）
@@ -41,6 +42,27 @@
 > 上一版：2026-10-21（D-835 详情长图编辑器改烘焙逐页方案：每图一页+html2canvas 烘焙导出，D-834 堆叠三栏被用户否决替换，「85% 侧滑弹窗」旧约束一并推翻；已推送 b08bdfd9c）
 > 上一版：2026-10-19（D-823 裁剪用料台账 + 余料回库闭环：新表五态台账 + 完工自动快照 + 极简登记 + 一键回库 + 全链路穿透；16 文件代码完成待提交）
 > 上一版：2026-10-19（**补记** 门店零售对接线 10-10~10-19：D-817 收银台信封泄漏治理 / D-785+D-811 顾客端 UserContext 空陷阱（第二次同款）/ D-815 AI 不许报「开票成功」/ D-808 编号撞号更正 + D-800 迁移索引超限；代码均已推，本条为事后补记）
+
+---
+
+## D-931 工具栏右侧按钮贴在一起（2026-12-07）
+
+**问题**：款式列表筛选栏和多个页面的工具栏，右侧按钮**彼此贴在一起、边框互相压住**。
+根因不是 CSS 没写 gap，而是 AntD `<Space wrap>{extra}</Space>` 把调用方传入的
+`<>多个按钮</>` **片段当成一个子项** —— `Space` 只在「该片段」与外部兄弟之间插间距，
+片段内部的按钮完全没有间距。`StyleFilterBarExtra` 正好返回 fragment，
+`Production/List` 的 `filterRight` 也是 fragment，因此同时中招。
+
+**修法**：
+
+- `StandardToolbar`：去掉 `<Space wrap>`，右侧容器直接渲染 `right`；
+  `.standard-toolbar-right` 补 `gap: 8px; flex-wrap: wrap`（与 Space 原默认间距一致）。
+- `StyleFilterPanel`：`extra` 同样不再套 `Space`，改用
+  `u-d-flex u-ai-center u-gap-8 u-fwrap-wrap` 工具类。
+- 左侧容器此前已有 `gap: 8px; flex-wrap: wrap`，fragment 场景本来就正常。
+
+**验证**：`tsc --noEmit` 0 错误；`eslint` 全量 0 error（20 个存量 warning）；
+片段内按钮间距恢复为 8px，且窄屏可换行。
 
 ---
 

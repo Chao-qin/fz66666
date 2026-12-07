@@ -113,7 +113,9 @@ const StyleFilterPanel: React.FC<StyleFilterPanelProps> = ({
         </Space>
 
         {/* 右侧：额外的操作按钮（如新建、切换视图） */}
-        {extra && <Space wrap>{extra}</Space>}
+        {/* 直接渲染片段：AntD Space 会把 <>多个按钮</> 当成单个子项，
+            内部按钮之间的 gap 全部丢失（表现为按钮贴在一起、边框重叠）。 */}
+        {extra && <div className="u-d-flex u-ai-center u-gap-8 u-fwrap-wrap">{extra}</div>}
       </div>
 
     </div>
