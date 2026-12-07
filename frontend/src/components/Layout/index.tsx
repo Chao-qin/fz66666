@@ -1,4 +1,4 @@
-import React, { ReactNode, useEffect, useMemo, useState } from 'react';
+import React, { ReactNode, useCallback, useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { App, Avatar, Button, Dropdown, Tag, Image } from 'antd';
 import { CloseOutlined, DownOutlined, LogoutOutlined, PushpinFilled, PushpinOutlined, SettingOutlined } from '@ant-design/icons';
@@ -117,6 +117,41 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
     String((user as any)?.id || '').trim(),
   );
 
+  /**
+   * 页签栏溢出提示（D-929）：窗口拉窄或浏览器放大后，页签会超出可视宽度。
+   * 这里只在真正可滚动的一侧加渐隐遮罩，让用户知道「后面还有页签」，
+   * 同时避免最后一个页签被硬切、看起来像被右侧按钮压住。
+   */
+  const [recentsScroll, setRecentsScroll] = useState({ left: false, right: false });
+  const updateRecentsScroll = useCallback(() => {
+    const el = recentsContainerRef.current;
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth;
+    const left = el.scrollLeft > 2;
+    const right = max > 2 && el.scrollLeft < max - 2;
+    setRecentsScroll((prev) => (prev.left === left && prev.right === right ? prev : { left, right }));
+  }, [recentsContainerRef]);
+
+  useEffect(() => {
+    const el = recentsContainerRef.current;
+    if (!el) return undefined;
+    updateRecentsScroll();
+    el.addEventListener('scroll', updateRecentsScroll, { passive: true });
+    window.addEventListener('resize', updateRecentsScroll);
+    const observer = new ResizeObserver(updateRecentsScroll);
+    observer.observe(el);
+    return () => {
+      el.removeEventListener('scroll', updateRecentsScroll);
+      window.removeEventListener('resize', updateRecentsScroll);
+      observer.disconnect();
+    };
+  }, [recentsContainerRef, updateRecentsScroll]);
+
+  // 页签数量/标题变化时 scrollWidth 会变，重新计算一次（state 相同则不会触发渲染）
+  useEffect(() => {
+    updateRecentsScroll();
+  }, [recentPages, updateRecentsScroll]);
+
   const selectedKeys = useMemo(() => {
     return getActivePath ? [getActivePath] : [];
   }, [getActivePath]);
@@ -205,7 +240,14 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
             </h1>
             {/* D-663c：工厂名已在右上角用户显示（工厂-岗位 姓名）里带出，这里不再重复展示 */}
             {recentPages.length ? (
-              <div className="header-recents" role="tablist" aria-label={t('layout.recentPages', language)} ref={recentsContainerRef}>
+              <div
+                className="header-recents"
+                role="tablist"
+                aria-label={t('layout.recentPages', language)}
+                ref={recentsContainerRef}
+                data-can-scroll-left={recentsScroll.left ? 'true' : undefined}
+                data-can-scroll-right={recentsScroll.right ? 'true' : undefined}
+              >
                 {recentPages.map((p) => {
                   const isCurrent = p.basePath === (getActivePath || normalizePath(effectivePathname));
                   const pinLabel = p.pinned ? t('layout.unpinTab', language) : t('layout.pinTab', language);

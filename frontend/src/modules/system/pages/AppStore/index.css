@@ -4,7 +4,10 @@
   min-height: calc(100vh - 64px);
 }
 
+/* 全局 `.page-header` 是 flex（justify-content: space-between），本页只有标题块一个子项，
+   不改回 block 会被压缩成内容宽度、贴在左侧。必须显式覆盖 display。 */
 .app-store-container .page-header {
+  display: block;
   margin-bottom: 32px;
   text-align: center;
 }
@@ -31,10 +34,17 @@
 
 .app-store-card:hover {
   transform: translateY(-8px);
-  box-shadow: var(--shadow-lg);
 }
 
-.app-icon-container {
+/* 悬停浮起但不加阴影：lightSense 的 `.ant-card-hoverable:hover` 会加 shadow-xl，
+   这里用更高优先级取消。 */
+.app-store-card.ant-card-hoverable:hover {
+  box-shadow: none;
+}
+
+/* 提高优先级：AntD 的 `.ant-card-cover > * { display: block }` 会覆盖单类选择器，
+   导致图标被顶到卡片左上角。这里用双类选择器保证 flex 居中生效。 */
+.app-store-card .app-icon-container {
   height: 72px;
   display: flex;
   align-items: center;
@@ -46,6 +56,39 @@
 .app-icon {
   font-size: 18px;
   filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.08));
+}
+
+/* D-929：品牌官方图标（本地静态资源），统一裁剪成 iOS 风格圆角 */
+.app-icon-logo {
+  display: block;
+  flex: none;
+  object-fit: contain;
+  border-radius: 22%;
+}
+
+/* D-929：无品牌图时短代码（tb/tm/jd…）→ 彩色字标；emoji 原样展示 */
+.app-icon-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  border-radius: 26%;
+  color: #fff;
+  font-weight: 600;
+  line-height: 1;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.app-icon-badge-neutral {
+  background: var(--color-slate-500, #64748b);
+}
+
+.app-icon-emoji {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  line-height: 1;
 }
 
 .app-title {

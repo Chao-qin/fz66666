@@ -60,6 +60,38 @@ export const MODULE_CONFIG: Record<string, { icon: string; color: string; urlHin
   PROCUREMENT: { icon: '', color: 'var(--color-warning)', urlHint: '' },
 };
 
+/**
+ * D-929：`t_app_store.app_icon` 短代码 → 官方品牌图标（本地静态资源）。
+ * 图标取自各平台在应用商店（App Store / Google Play / 小米应用商店）发布的
+ * 512×512 应用图标，仅用于识别第三方平台；已裁掉季节促销（如 12.12）横幅。
+ */
+export const APP_LOGO_MAP: Record<string, string> = {
+  tb:    '/brand/apps/taobao.png',
+  tm:    '/brand/apps/tmall.png',
+  jd:    '/brand/apps/jd.png',
+  dy:    '/brand/apps/douyin.png',
+  pdd:   '/brand/apps/pinduoduo.png',
+  xhs:   '/brand/apps/xiaohongshu.png',
+  wx:    '/brand/apps/wechat.png',
+  sf:    '/brand/apps/shopify.png',
+};
+
+/**
+ * D-929：短代码 → 彩色字标，作为没有品牌图资源时的兜底。
+ */
+export const APP_ICON_MAP: Record<string, { label: string; color: string }> = {
+  tb:    { label: '淘', color: '#FF5000' },
+  tm:    { label: '天', color: '#FF0036' },
+  jd:    { label: '京', color: '#E1251B' },
+  dy:    { label: '抖', color: '#111111' },
+  pdd:   { label: '拼', color: '#E02E24' },
+  xhs:   { label: '红', color: '#FF2442' },
+  wx:    { label: '微', color: '#07C160' },
+  sf:    { label: 'S',  color: '#7AB55C' },
+  jst:   { label: '聚', color: '#FF6A00' },
+  shein: { label: '希', color: '#111111' },
+};
+
 export const CATEGORY_LABEL_MAP: Record<string, string> = {
   ECOMMERCE: '电商对接',
   CRM: '客户管理',

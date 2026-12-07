@@ -1,10 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { AutoComplete, Button, Space } from 'antd';
+import { AutoComplete, Button } from 'antd';
 import { DownOutlined, UpOutlined, WarningOutlined, ReloadOutlined } from '@ant-design/icons';
 import PageLayout from '@/components/common/PageLayout';
 import TopStats from '../../components/TopStats';
 import DashboardAiInsight from '../../components/DashboardAiInsight';
-import StandardToolbar from '@/components/common/StandardToolbar';
 import OrderCuttingChart from '../../components/OrderCuttingChart';
 import ScanCountChart from '../../components/ScanCountChart';
 import OverdueOrderTable from '../../components/OverdueOrderTable';
@@ -58,7 +57,37 @@ const Dashboard: React.FC = () => {
   return (
     <>
       <div className="dashboard-container">
-        <PageLayout title="首页">
+        <PageLayout
+          title="首页"
+          filterLeft={(
+            <div className="dashboard-search-inline" style={{ width: 'min(420px, 100%)' }}>
+              <AutoComplete
+                value={searchKeyword}
+                options={searchOptions}
+                onChange={handleSearchChange}
+                onSelect={handleSearchSelect}
+                placeholder="搜索订单号/款号/工厂名"
+                allowClear
+                notFoundContent={searchLoading ? '搜索中...' : null}
+                optionRender={(opt: any) => (
+                  <div>
+                    <div className="u-fw-500">{opt.label}</div>
+                    <div className="u-fs-14" style={{ color: 'var(--color-text-tertiary)' }}>{opt.desc}</div>
+                  </div>
+                )}
+              />
+            </div>
+          )}
+          filterRight={(
+            <Button
+              icon={<ReloadOutlined />}
+              onClick={handleRetry}
+              loading={retryCount > 0 && hasError}
+            >
+              刷新数据
+            </Button>
+          )}
+        >
 
         {hasError && (
           <div className="dashboard-error-alert">
@@ -84,38 +113,6 @@ const Dashboard: React.FC = () => {
           </div>
         )}
 
-        <StandardToolbar
-          left={(
-            <div className="dashboard-search-inline" style={{ width: 'min(420px, 100%)' }}>
-              <AutoComplete
-                value={searchKeyword}
-                options={searchOptions}
-                onChange={handleSearchChange}
-                onSelect={handleSearchSelect}
-                placeholder="搜索订单号/款号/工厂名"
-                allowClear
-                notFoundContent={searchLoading ? '搜索中...' : null}
-                optionRender={(opt: any) => (
-                  <div>
-                    <div className="u-fw-500">{opt.label}</div>
-                    <div className="u-fs-14" style={{ color: 'var(--color-text-tertiary)' }}>{opt.desc}</div>
-                  </div>
-                )}
-              />
-            </div>
-          )}
-          right={(
-            <Space>
-              <Button
-                icon={<ReloadOutlined />}
-                onClick={handleRetry}
-                loading={retryCount > 0 && hasError}
-              >
-                刷新数据
-              </Button>
-            </Space>
-          )}
-        />
 
         {/*
          * D-530 首页定版：主栏 = 流程引导面板（可配置添加全系统模块，

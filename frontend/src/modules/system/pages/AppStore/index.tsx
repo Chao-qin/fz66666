@@ -5,6 +5,7 @@ import ResizableModal from '@/components/common/ResizableModal';
 import { ShoppingCartOutlined, CheckCircleOutlined, FireOutlined, RocketOutlined, GiftOutlined, SettingOutlined, ApiOutlined, CopyOutlined, LinkOutlined } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
 import { useAppStore } from './useAppStore';
+import AppIcon from './AppIcon';
 import { EC_PLATFORM_MAP, MODULE_CONFIG, CATEGORY_LABEL_MAP, isEcApp, parseFeatures } from './appStoreConstants';
 import type { AppStoreItem } from './appStoreConstants';
 import './index.css';
@@ -28,7 +29,7 @@ const AppStore: React.FC = () => {
     return (
       <Col xs={24} sm={12} md={8} lg={6} xl={6} key={app.id}>
         <Badge.Ribbon text={activated ? '已开通' : app.isNew ? '新应用' : app.isHot ? '热门' : ''} color={activated ? 'green' : app.isNew ? 'blue' : 'red'} style={{ display: activated || app.isNew || app.isHot ? 'block' : 'none' }}>
-          <Card hoverable className="app-store-card" onClick={() => handleAppClick(app)} cover={<div className="app-icon-container"><span className="app-icon">{app.appIcon}</span></div>}>
+          <Card hoverable className="app-store-card" onClick={() => handleAppClick(app)} cover={<div className="app-icon-container"><AppIcon icon={app.appIcon} size={44} /></div>}>
             <Card.Meta title={<div className="app-title">{app.appName}{app.isHot && <FireOutlined style={{ color: 'var(--color-danger)', marginLeft: 8 }} />}</div>} description={
               <div className="app-desc">
                 <div className="desc-text">{app.appDesc}</div>
@@ -61,14 +62,21 @@ const AppStore: React.FC = () => {
         <Row gutter={[16, 16]}>
           {myApps.map(app => {
             const cfg = MODULE_CONFIG[app.appCode] || { icon: '', color: 'var(--color-text-tertiary)', urlHint: '' };
+            // D-929：myApps 不直接带 appIcon，从全部应用里按 appCode 取（电商平台是 tb/tm 短代码）
+            const sourceApp = appList.find(a => a.appCode === app.appCode);
+            const icon = sourceApp?.appIcon || cfg.icon;
             return (
               <Col xs={24} sm={12} md={6} key={app.appCode}>
                 <Card hoverable style={{ borderTop: `3px solid ${cfg.color}`, background: app.isExpired ? 'var(--color-bg-container)' : 'var(--color-bg-base)' }} onClick={() => navigate('/system/tenant?tab=apps')}>
                   <div className="u-d-flex u-ai-center u-gap-8 u-mb-8">
-                    <span className="u-fs-16">{cfg.icon}</span>
+                    <AppIcon icon={icon} size={36} />
                     <div><div className="u-fw-600 u-fs-14">{app.appName}</div><Tag color={app.isExpired ? 'default' : app.configured ? 'success' : 'warning'} style={{ fontSize: 15 }}>{app.isExpired ? '已过期' : app.configured ? ' 运行中' : ' 待配置'}</Tag></div>
                   </div>
-                  {app.appKey && <div className="u-fs-14" style={{ color: 'var(--color-text-tertiary)', fontFamily: 'monospace' }}>Key: {app.appKey.substring(0, 16)}...</div>}
+                  {app.appKey ? (
+                    <div className="u-fs-14" style={{ color: 'var(--color-text-tertiary)', fontFamily: 'monospace' }}>Key: {app.appKey.substring(0, 16)}...</div>
+                  ) : (
+                    <div className="u-fs-14" style={{ color: 'var(--color-text-tertiary)' }}>已开通 · 点击管理配置</div>
+                  )}
                   {app.totalCalls != null && <div className="u-fs-14 u-mt-2" style={{ color: 'var(--color-text-secondary)' }}>累计调用 {app.totalCalls} 次{app.dailyQuota ? ` · 今日 ${app.dailyUsed || 0}/${app.dailyQuota}` : ''}</div>}
                 </Card>
               </Col>
@@ -96,7 +104,7 @@ const AppStore: React.FC = () => {
       <BrandLoading spinning={loading}><Row gutter={[24, 24]}>{(Array.isArray(appList) ? appList : []).map(renderAppCard)}</Row></BrandLoading>
 
       {/* 应用详情弹窗 */}
-      <ResizableModal title={<div className="u-d-flex u-ai-center u-gap-8"><span className="u-fs-15">{selectedApp?.appIcon}</span><span className="u-fs-15">{selectedApp?.appName}</span>{isAppActivated(selectedApp?.appCode || '') && <Tag color="green">已开通</Tag>}</div>}
+      <ResizableModal title={<div className="u-d-flex u-ai-center u-gap-8"><AppIcon icon={selectedApp?.appIcon} size={20} /><span className="u-fs-15">{selectedApp?.appName}</span>{isAppActivated(selectedApp?.appCode || '') && <Tag color="green">已开通</Tag>}</div>}
         open={detailVisible} onCancel={() => setDetailVisible(false)} width="40vw"
         footer={isAppActivated(selectedApp?.appCode || '') ? [<Button key="manage" type="primary" icon={<SettingOutlined />} onClick={() => { setDetailVisible(false); navigate(isEcApp(selectedApp?.appCode || '') ? '/ecommerce/center' : '/system/tenant?tab=apps'); }}>管理配置</Button>] : [
           <Button key="cancel" onClick={() => setDetailVisible(false)}>取消</Button>,

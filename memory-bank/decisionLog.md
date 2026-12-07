@@ -2,7 +2,11 @@
 
 > 记录重要的架构和实现决策，包括上下文、决策、理由
 > ⚠️ **本文件只保留近 30 天**：2026-08-31 及以前的条目已归档到 `archive/decisionLog-202608.md`（首次归档 2026-10-01，归档 200 条 / 本文件留 163 条）
-> 最后更新：2026-12-07（D-928 品牌替换为「织云智造 / Zhiyun MES」：fork 后原方品牌/Logo/备案/域名/版权全部去除；AI 助手改名「小织」；新 Logo 为织梭+经纬线纯色标；合规占位符集中在 frontend/src/config/brand.ts；域名统一 your-domain.com，小程序 appid 用 touristappid；Flyway 历史迁移与 archive/memory-bank 不改）
+> 最后更新：2026-12-07（D-932 折叠侧边栏弹层左侧多出白色实心边：**弹层「根元素」被刷了不透明白底，而 antd 给 rightTop 弹层根加了 `padding-inline-start:8px`（本意是卡片与侧栏间留透明空隙）** → 那 8px 变成实心白条，从菜单卡片左侧伸出来盖住侧边栏右缘，像弹层外套了第二层白框；深色主题同病。修法=只刷内层 `.ant-menu`，弹层根一律 `background: transparent`）
+> 上一版：2026-12-07（D-931 工具栏右侧按钮贴在一起：**`StandardToolbar`/`StyleFilterPanel` 用 AntD `Space` 包调用方传入的 `<>多个按钮</>` 片段，Space 把整个片段当成单个子项** → 片段内部按钮之间拿不到 gap，表现为贴在一起、边框重叠；`Space` 的 size 只作用在片段与外层兄弟之间。修法=右侧容器改为 flex `gap:8px; flex-wrap:wrap` 直接渲染片段，不再套 `Space`）
+> 上一版：2026-12-07（D-930 顶栏页签溢出 + 首页工具栏位置：**页签栏在窄窗口/放大后把最后一个页签硬切，紧贴「消息中心」按钮，看起来像只剩一个孤立的 ×**；**首页搜索/刷新放在 PageLayout 的 children 里，随内容滚动，滚一下就不见了**，与全站「筛选栏固定头部」不一致。修法=页签栏按可滚动方向加左右渐隐遮罩 + header-user 预留 12px 间隔；Dashboard 改用 PageLayout 的 filterLeft/filterRight，工具栏回到固定头部）
+> 上一版：2026-12-07（D-929 应用商店图标映射：**电商 app_icon 存的是 tb/tm/jd 短代码，前端直接当文本渲染** → 卡片出现裸代码；顶部「我的已开通应用」读空的 MODULE_CONFIG.icon → 只剩标题；AntD `.ant-card-cover > *` 的 `display:block` 又覆盖了 flex 居中 → 图标顶到左上角。修法=AppIcon 映射**官方品牌图**（本地 128px PNG）+ myApps 回查 appIcon + 提高容器选择器优先级 + 5 个单测）
+> 上一版：2026-12-07（D-928 品牌替换为「织云智造 / Zhiyun MES」：fork 后原方品牌/Logo/备案/域名/版权全部去除；AI 助手改名「小织」；新 Logo 为织梭+经纬线纯色标；合规占位符集中在 frontend/src/config/brand.ts；域名统一 your-domain.com，小程序 appid 用 touristappid；Flyway 历史迁移与 archive/memory-bank 不改）
 > 上一版：2026-12-07（D-927 本地开发端口统一收口到根 .env：**前端 8666 / 后端 8667**（原选 6666/6667 被 Chrome/Firefox 判为 ERR_UNSAFE_PORT）；新增 dev.env.example / docker-compose.dev.yml / scripts/load-dev-env.sh；Compose、启动脚本、Vite、前端业务判断共用一份配置；生产 8088 不变）
 > 上一版：2026-12-04（D-926 在途/库存提醒统一 + 「不卡」：**在途口径分散在三处各写一遍**、缺货只看库存不看在途 → 已下单还被催着再买；外发领用申请后采购单被锁死不能继续领；领料量不校验剩余。修法=MaterialInTransitHelper 收口在途口径（含预计到货日）+ 采购列表/智能领取/样衣 BOM/采购详情/领取弹窗全部显示「在途 X · 预计 Y 到货」+ 待出库量占用可领量但不锁状态 + 领料按剩余可领校验）
 > 上一版：2026-12-04（D-925 领取/在途四处「会静默算错」的修正：**在途只减到货量不减已领用量** → 仓库路径已领走的量永远算在途；**确认完成按「到货=0 就回写采购量」** → 领 1 米也记成到货 100 米，成本/到货率虚高；**外发领用建单后采购单仍是 pending** → 仓库确认前可重复领；**领料建单无幂等** → 双击/重试静默二次扣库存。修法=在途用 max(到货,已领用) + 确认完成按实物证据回写 + 外发建单推进 warehouse_pending（取消自动恢复）+ 15 秒同明细幂等复用原单）
@@ -39,6 +43,108 @@
 > 上一版：2026-10-21（D-835 详情长图编辑器改烘焙逐页方案：每图一页+html2canvas 烘焙导出，D-834 堆叠三栏被用户否决替换，「85% 侧滑弹窗」旧约束一并推翻；已推送 b08bdfd9c）
 > 上一版：2026-10-19（D-823 裁剪用料台账 + 余料回库闭环：新表五态台账 + 完工自动快照 + 极简登记 + 一键回库 + 全链路穿透；16 文件代码完成待提交）
 > 上一版：2026-10-19（**补记** 门店零售对接线 10-10~10-19：D-817 收银台信封泄漏治理 / D-785+D-811 顾客端 UserContext 空陷阱（第二次同款）/ D-815 AI 不许报「开票成功」/ D-808 编号撞号更正 + D-800 迁移索引超限；代码均已推，本条为事后补记）
+
+---
+
+## D-932 折叠侧边栏弹层左侧多出白色实心边（2026-12-07）
+
+**问题**：折叠侧边栏悬停弹出子菜单时，菜单卡片左侧多出一条**实心白边**，
+从卡片一直伸到侧边栏内，把侧边栏右缘盖住；视觉上像弹层外面套了第二个白框。
+
+**根因**：我们给弹层**根元素** `.ant-menu-submenu-popup` 刷了不透明白底（D-544 为防
+「白底白字」加的），而 antd 对 `-placement-rightTop` 的弹层根默认带
+`padding-inline-start: 8px`（`antd/es/menu/style/index.js`：
+`placement-rightTop → paddingInlineStart: paddingXS`）——这 8px 本意是让菜单卡片与
+侧边栏之间留一段**透明**空隙，根一旦有底色，空隙就变成实心色块。
+深色主题 `dark-theme-global.css` 同样把根刷成 `--color-bg-dark`，问题一致。
+
+**修法**：
+
+- 白底只刷内层 `.ant-menu`（卡片本身）；
+- `.layout-sidebar-submenu-popup` / `.ant-menu-submenu-popup` 根一律
+  `background: transparent !important`；
+- 深色主题同步改为根透明、内层深色。
+
+**验证**：`tsc --noEmit` 0 错误。截图取证：弹层卡片左边界 x≈130，白色底从 x≈114
+就开始（正好多出 8px 的 `padding-inline-start`），与源码行为一致。
+
+---
+
+## D-931 工具栏右侧按钮贴在一起（2026-12-07）
+
+**问题**：款式列表筛选栏和多个页面的工具栏，右侧按钮**彼此贴在一起、边框互相压住**。
+根因不是 CSS 没写 gap，而是 AntD `<Space wrap>{extra}</Space>` 把调用方传入的
+`<>多个按钮</>` **片段当成一个子项** —— `Space` 只在「该片段」与外部兄弟之间插间距，
+片段内部的按钮完全没有间距。`StyleFilterBarExtra` 正好返回 fragment，
+`Production/List` 的 `filterRight` 也是 fragment，因此同时中招。
+
+**修法**：
+
+- `StandardToolbar`：去掉 `<Space wrap>`，右侧容器直接渲染 `right`；
+  `.standard-toolbar-right` 补 `gap: 8px; flex-wrap: wrap`（与 Space 原默认间距一致）。
+- `StyleFilterPanel`：`extra` 同样不再套 `Space`，改用
+  `u-d-flex u-ai-center u-gap-8 u-fwrap-wrap` 工具类。
+- 左侧容器此前已有 `gap: 8px; flex-wrap: wrap`，fragment 场景本来就正常。
+
+**验证**：`tsc --noEmit` 0 错误；`eslint` 全量 0 error（20 个存量 warning）；
+片段内按钮间距恢复为 8px，且窄屏可换行。
+
+---
+
+## D-930 顶栏页签溢出与首页工具栏位置（2026-12-07）
+
+**问题**：
+
+1. 顶栏最近页签 `.header-recents` 是横向滚动容器。窗口拉窄或浏览器放大（截图环境约 125%）后，
+   页签总宽超出可视宽度，最后一个页签被**硬切**在滚动容器右边界，紧贴右侧「消息中心」按钮，
+   视觉上像一个孤立的 `×` 被按钮压住。
+2. 首页的搜索框 + 刷新按钮直接放在 `<PageLayout>` 的 children 里，没有走 `filterLeft/filterRight`。
+   结果它落在 `.page-layout-body`（滚动区）内，向下滚动 300px 后工具栏跟着滚走（实测 y 122 → -178），
+   与全站其他页面「筛选栏固定在头部」的行为不一致。
+
+**修法**：
+
+- 页签栏增加左右可滚动状态（scroll/resize/ResizeObserver 计算 `scrollLeft` 与 `scrollWidth`），
+  只在真正可滚动的一侧加 28px 渐隐遮罩（`mask-image`，不是颜色渐变），提示「后面还有页签」，
+  同时避免页签被硬切；
+- `.header-user` 加 `flex: 0 0 auto; margin-left: 12px`，页签栏与右侧按钮之间留出明确间隔；
+- Dashboard 改用 `PageLayout` 的 `filterLeft/filterRight`，工具栏回到 `.page-layout-header`（固定区）；
+- 去掉 `.home-layout` 的 16px 水平内边距，让页头（标题/搜索/刷新）与下方卡片左边线统一对齐；
+- 去掉首页卡片 / 快捷入口 / 应用商店卡片的 hover 阴影（保留 hover 浮起与底色变化），
+  并覆盖 lightSense 全局 `.ant-card-hoverable:hover` 的 shadow-xl。
+
+**验证**：1600px 宽、11 个页签时 `data-can-scroll-right=true` 且遮罩生效；
+`.page-layout-body` 滚动 300px 后工具栏 y 仍为 122，确认不再随内容滚动；
+标题/搜索/流程引导卡片 `x=243`，工具栏与右栏右边界同为 `right=1567`。
+
+---
+
+## D-929 应用商店图标映射（2026-12-07）
+
+**问题**：应用商店「全部应用」卡片把后端 `t_app_store.app_icon` 的短代码（`tb/tm/jd/dy/pdd/xhs/wx/sf`）
+直接当文本渲染，界面上出现 `tb` 这类裸代码；「我的已开通应用」读的是 `MODULE_CONFIG[appCode].icon`（全为空字符串），
+卡片只剩标题 + 运行中。另：AntD 的 `.ant-card-cover > * { display: block }` 覆盖了单类选择器
+`.app-icon-container { display: flex }`，图标/代码被顶到卡片左上角，看起来更像样式错乱。
+
+**修法**：
+
+- 新增 `AppIcon` 组件：
+  - 已知短代码 → 彩色圆角字标（淘/天/京/抖/拼/红/微/S）
+  - emoji（👥/📊/🏭）原样展示
+  - 未知短代码 → 首字符中性字标；空值 → 📦
+- 「我的已开通应用」不再依赖空的 `MODULE_CONFIG.icon`，改为从 `appList` 按 `appCode` 回查 `appIcon`；
+  没有 appKey 时补「已开通 · 点击管理配置」，避免空卡片。
+- CSS 用 `.app-store-card .app-icon-container` 提高优先级，保证 AntD 卡片封面内居中。
+- 新增 `AppIcon` 5 个单测（品牌图/全代码映射/emoji/未知代码/空值）。
+- 图标改为**官方品牌图**：取自各平台在 App Store / Google Play / 小米应用商店发布的
+  512×512 应用图标，存于 `frontend/public/brand/apps/`（128×128 PNG，8 个）。
+  小米商店的天猫/拼多多图标底部带 12.12 促销横幅，已按原背景色裁补成正方形；
+  字标 `APP_ICON_MAP` 仅作为无图资源的兜底。品牌图仅用于识别第三方平台。
+- 标题区恢复通栏居中：全局 `.page-header` 是 `display:flex; justify-content:space-between`，
+  本页只有标题块一个子项，局部样式若只改 `text-align` 会被压成内容宽度贴在左侧；
+  必须在 `.app-store-container .page-header` 显式 `display:block`。
+
+**验证**：`tsc` / ESLint / AppIcon 单测通过；Playwright 登录后截图确认卡片无裸代码、图标居中。
 
 ---
 
