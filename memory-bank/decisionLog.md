@@ -2,7 +2,8 @@
 
 > 记录重要的架构和实现决策，包括上下文、决策、理由
 > ⚠️ **本文件只保留近 30 天**：2026-08-31 及以前的条目已归档到 `archive/decisionLog-202608.md`（首次归档 2026-10-01，归档 200 条 / 本文件留 163 条）
-> 最后更新：2026-12-07（D-929 应用商店图标映射：**电商 app_icon 存的是 tb/tm/jd 短代码，前端直接当文本渲染** → 卡片出现裸代码；顶部「我的已开通应用」读空的 MODULE_CONFIG.icon → 只剩标题；AntD `.ant-card-cover > *` 的 `display:block` 又覆盖了 flex 居中 → 图标顶到左上角。修法=AppIcon 映射**官方品牌图**（本地 128px PNG）+ myApps 回查 appIcon + 提高容器选择器优先级 + 5 个单测）
+> 最后更新：2026-12-07（D-930 顶栏页签溢出 + 首页工具栏位置：**页签栏在窄窗口/放大后把最后一个页签硬切，紧贴「消息中心」按钮，看起来像只剩一个孤立的 ×**；**首页搜索/刷新放在 PageLayout 的 children 里，随内容滚动，滚一下就不见了**，与全站「筛选栏固定头部」不一致。修法=页签栏按可滚动方向加左右渐隐遮罩 + header-user 预留 12px 间隔；Dashboard 改用 PageLayout 的 filterLeft/filterRight，工具栏回到固定头部）
+> 上一版：2026-12-07（D-929 应用商店图标映射：**电商 app_icon 存的是 tb/tm/jd 短代码，前端直接当文本渲染** → 卡片出现裸代码；顶部「我的已开通应用」读空的 MODULE_CONFIG.icon → 只剩标题；AntD `.ant-card-cover > *` 的 `display:block` 又覆盖了 flex 居中 → 图标顶到左上角。修法=AppIcon 映射**官方品牌图**（本地 128px PNG）+ myApps 回查 appIcon + 提高容器选择器优先级 + 5 个单测）
 > 上一版：2026-12-07（D-928 品牌替换为「织云智造 / Zhiyun MES」：fork 后原方品牌/Logo/备案/域名/版权全部去除；AI 助手改名「小织」；新 Logo 为织梭+经纬线纯色标；合规占位符集中在 frontend/src/config/brand.ts；域名统一 your-domain.com，小程序 appid 用 touristappid；Flyway 历史迁移与 archive/memory-bank 不改）
 > 上一版：2026-12-07（D-927 本地开发端口统一收口到根 .env：**前端 8666 / 后端 8667**（原选 6666/6667 被 Chrome/Firefox 判为 ERR_UNSAFE_PORT）；新增 dev.env.example / docker-compose.dev.yml / scripts/load-dev-env.sh；Compose、启动脚本、Vite、前端业务判断共用一份配置；生产 8088 不变）
 > 上一版：2026-12-04（D-926 在途/库存提醒统一 + 「不卡」：**在途口径分散在三处各写一遍**、缺货只看库存不看在途 → 已下单还被催着再买；外发领用申请后采购单被锁死不能继续领；领料量不校验剩余。修法=MaterialInTransitHelper 收口在途口径（含预计到货日）+ 采购列表/智能领取/样衣 BOM/采购详情/领取弹窗全部显示「在途 X · 预计 Y 到货」+ 待出库量占用可领量但不锁状态 + 领料按剩余可领校验）
@@ -40,6 +41,30 @@
 > 上一版：2026-10-21（D-835 详情长图编辑器改烘焙逐页方案：每图一页+html2canvas 烘焙导出，D-834 堆叠三栏被用户否决替换，「85% 侧滑弹窗」旧约束一并推翻；已推送 b08bdfd9c）
 > 上一版：2026-10-19（D-823 裁剪用料台账 + 余料回库闭环：新表五态台账 + 完工自动快照 + 极简登记 + 一键回库 + 全链路穿透；16 文件代码完成待提交）
 > 上一版：2026-10-19（**补记** 门店零售对接线 10-10~10-19：D-817 收银台信封泄漏治理 / D-785+D-811 顾客端 UserContext 空陷阱（第二次同款）/ D-815 AI 不许报「开票成功」/ D-808 编号撞号更正 + D-800 迁移索引超限；代码均已推，本条为事后补记）
+
+---
+
+## D-930 顶栏页签溢出与首页工具栏位置（2026-12-07）
+
+**问题**：
+
+1. 顶栏最近页签 `.header-recents` 是横向滚动容器。窗口拉窄或浏览器放大（截图环境约 125%）后，
+   页签总宽超出可视宽度，最后一个页签被**硬切**在滚动容器右边界，紧贴右侧「消息中心」按钮，
+   视觉上像一个孤立的 `×` 被按钮压住。
+2. 首页的搜索框 + 刷新按钮直接放在 `<PageLayout>` 的 children 里，没有走 `filterLeft/filterRight`。
+   结果它落在 `.page-layout-body`（滚动区）内，向下滚动 300px 后工具栏跟着滚走（实测 y 122 → -178），
+   与全站其他页面「筛选栏固定在头部」的行为不一致。
+
+**修法**：
+
+- 页签栏增加左右可滚动状态（scroll/resize/ResizeObserver 计算 `scrollLeft` 与 `scrollWidth`），
+  只在真正可滚动的一侧加 28px 渐隐遮罩（`mask-image`，不是颜色渐变），提示「后面还有页签」，
+  同时避免页签被硬切；
+- `.header-user` 加 `flex: 0 0 auto; margin-left: 12px`，页签栏与右侧按钮之间留出明确间隔；
+- Dashboard 改用 `PageLayout` 的 `filterLeft/filterRight`，工具栏回到 `.page-layout-header`（固定区）。
+
+**验证**：1600px 宽、11 个页签时 `data-can-scroll-right=true` 且遮罩生效；
+`.page-layout-body` 滚动 300px 后工具栏 y 仍为 122，确认不再随内容滚动。
 
 ---
 

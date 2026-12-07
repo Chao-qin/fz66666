@@ -219,6 +219,22 @@
   background: rgba(0, 0, 0, 0.2);
 }
 
+/* 页签溢出提示：只在可滚动的一侧渐隐，避免最后一个页签被硬切、像是被右侧按钮压住 */
+.header-recents[data-can-scroll-right='true'] {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent 100%);
+}
+
+.header-recents[data-can-scroll-left='true'] {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 28px);
+  mask-image: linear-gradient(to right, transparent 0, #000 28px);
+}
+
+.header-recents[data-can-scroll-left='true'][data-can-scroll-right='true'] {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
+}
+
 .recent-tab {
   display: inline-flex;
   align-items: center;
@@ -332,6 +348,9 @@
   gap: 12px;
   flex-wrap: nowrap;
   white-space: nowrap;
+  /* 页签栏溢出时，避免最后一个页签紧贴「消息中心」按钮，像是被按钮压住 */
+  flex: 0 0 auto;
+  margin-left: 12px;
 }
 
 .user-name {
