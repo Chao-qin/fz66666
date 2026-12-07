@@ -517,7 +517,9 @@ body.dashboard-page {
   grid-template-columns: minmax(0, 1fr) 272px;
   gap: 16px;
   align-items: start;
-  padding: 0 16px 16px;
+  /* 水平方向不再额外缩进：页头（标题/搜索/刷新）从 .page-layout-body 左边线开始，
+     内容卡片必须与它对齐，否则搜索框会比下方「流程引导」卡片靠左 16px。 */
+  padding: 0 0 16px;
 }
 
 .home-main {

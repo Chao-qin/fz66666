@@ -61,10 +61,12 @@
   只在真正可滚动的一侧加 28px 渐隐遮罩（`mask-image`，不是颜色渐变），提示「后面还有页签」，
   同时避免页签被硬切；
 - `.header-user` 加 `flex: 0 0 auto; margin-left: 12px`，页签栏与右侧按钮之间留出明确间隔；
-- Dashboard 改用 `PageLayout` 的 `filterLeft/filterRight`，工具栏回到 `.page-layout-header`（固定区）。
+- Dashboard 改用 `PageLayout` 的 `filterLeft/filterRight`，工具栏回到 `.page-layout-header`（固定区）；
+- 去掉 `.home-layout` 的 16px 水平内边距，让页头（标题/搜索/刷新）与下方卡片左边线统一对齐。
 
 **验证**：1600px 宽、11 个页签时 `data-can-scroll-right=true` 且遮罩生效；
-`.page-layout-body` 滚动 300px 后工具栏 y 仍为 122，确认不再随内容滚动。
+`.page-layout-body` 滚动 300px 后工具栏 y 仍为 122，确认不再随内容滚动；
+标题/搜索/流程引导卡片 `x=243`，工具栏与右栏右边界同为 `right=1567`。
 
 ---
 
