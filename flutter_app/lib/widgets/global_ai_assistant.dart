@@ -187,7 +187,7 @@ class _GlobalAiAssistantState extends State<GlobalAiAssistant> with TickerProvid
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('☁️ 小云帮助中心', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: AppColors.textPrimary)),
+                        Text('☁️ 小织帮助中心', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: AppColors.textPrimary)),
                         Text('随时为你解答生产管理问题', style: TextStyle(fontSize: 11, color: AppColors.textTertiary)),
                       ],
                     ),

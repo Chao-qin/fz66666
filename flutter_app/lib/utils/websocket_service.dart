@@ -41,7 +41,7 @@ class WebSocketService extends GetxService {
     try {
       final baseUrl = _storage.getBaseUrl().isNotEmpty
           ? _storage.getBaseUrl()
-          : 'https://api.webyszl.cn';
+          : 'https://api.your-domain.com';
       final wsUrl = baseUrl.replaceFirst('https://', 'wss://').replaceFirst('http://', 'ws://');
       final uri = Uri.parse('$wsUrl/ws/realtime?token=$token&clientType=flutter');
 

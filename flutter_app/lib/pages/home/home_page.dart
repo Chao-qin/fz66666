@@ -51,7 +51,7 @@ class HomePage extends GetView<HomeController> {
         Text('${controller.userName.value}，${controller.greeting.value}',
           style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
         const SizedBox(height: 4),
-        const Text('欢迎使用衣智链', style: TextStyle(fontSize: 14, color: AppColors.textSecondary)),
+        const Text('欢迎使用织云智造', style: TextStyle(fontSize: 14, color: AppColors.textSecondary)),
       ],
     );
   }

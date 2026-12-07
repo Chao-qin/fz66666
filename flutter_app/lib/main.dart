@@ -26,7 +26,7 @@ class MyApp extends StatelessWidget {
     final initialRoute = storage.getToken().isNotEmpty ? AppRoutes.home : AppRoutes.login;
 
     return GetMaterialApp(
-      title: '衣智链',
+      title: '织云智造',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
       initialRoute: initialRoute,

@@ -60,6 +60,8 @@ docker compose -f docker-compose.dev.yml up -d --build
 | `miniprogram/config.js` | `DEFAULT_BASE_URL` / `ALLOWED_DOMAINS` | 小程序 API 域名 |
 | `miniprogram/project.config.json` | `appid` | 微信小程序 appid（当前 `touristappid`） |
 | `backend/src/main/resources/application*.yml`、`deploy/lighthouse/Caddyfile`、`cloudbaserc.json` | `your-domain.com` | 生产域名占位符 |
+| `flutter_app/lib/config/app_config.dart` | `defaultBaseUrl` / `fallbackBaseUrl` | Flutter 独立 App 的 API 域名 |
+| `flutter_app` iOS/Android 启动图标 | — | 已替换为新品牌 Logo；后续改 Logo 需重新生成 |
 
 > `XXXX` 与 `your-domain.com` 不代表任何真实备案号、公司或域名；请勿沿用原项目信息。
 

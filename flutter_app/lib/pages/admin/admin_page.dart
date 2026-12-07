@@ -200,7 +200,7 @@ class AdminPage extends GetView<AdminController> {
   Widget _buildVersionInfo() {
     return Center(
       child: Obx(() => Text(
-        '衣智链 ${controller.appVersion.value}',
+        '织云智造 ${controller.appVersion.value}',
         style: const TextStyle(fontSize: 12, color: AppColors.textTertiary),
       )),
     );

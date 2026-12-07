@@ -29,7 +29,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
 
-    expect(find.text('衣智链'), findsOneWidget);
-    expect(find.text('有问题找小云｜多端协同更轻松'), findsOneWidget);
+    expect(find.text('织云智造'), findsOneWidget);
+    expect(find.text('有问题找小织｜多端协同更轻松'), findsOneWidget);
   });
 }
