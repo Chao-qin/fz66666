@@ -60,6 +60,9 @@
   没有 appKey 时补「已开通 · 点击管理配置」，避免空卡片。
 - CSS 用 `.app-store-card .app-icon-container` 提高优先级，保证 AntD 卡片封面内居中。
 - 新增 `AppIcon` 4 个单测（短代码/emoji/未知代码/空值）。
+- 标题区恢复通栏居中：全局 `.page-header` 是 `display:flex; justify-content:space-between`，
+  本页只有标题块一个子项，局部样式若只改 `text-align` 会被压成内容宽度贴在左侧；
+  必须在 `.app-store-container .page-header` 显式 `display:block`。
 
 **验证**：`tsc` / ESLint / AppIcon 单测通过；Playwright 登录后截图确认卡片无裸代码、图标居中。
 

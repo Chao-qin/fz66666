@@ -4,7 +4,10 @@
   min-height: calc(100vh - 64px);
 }
 
+/* 全局 `.page-header` 是 flex（justify-content: space-between），本页只有标题块一个子项，
+   不改回 block 会被压缩成内容宽度、贴在左侧。必须显式覆盖 display。 */
 .app-store-container .page-header {
+  display: block;
   margin-bottom: 32px;
   text-align: center;
 }
