@@ -62,7 +62,9 @@
   同时避免页签被硬切；
 - `.header-user` 加 `flex: 0 0 auto; margin-left: 12px`，页签栏与右侧按钮之间留出明确间隔；
 - Dashboard 改用 `PageLayout` 的 `filterLeft/filterRight`，工具栏回到 `.page-layout-header`（固定区）；
-- 去掉 `.home-layout` 的 16px 水平内边距，让页头（标题/搜索/刷新）与下方卡片左边线统一对齐。
+- 去掉 `.home-layout` 的 16px 水平内边距，让页头（标题/搜索/刷新）与下方卡片左边线统一对齐；
+- 去掉首页卡片 / 快捷入口 / 应用商店卡片的 hover 阴影（保留 hover 浮起与底色变化），
+  并覆盖 lightSense 全局 `.ant-card-hoverable:hover` 的 shadow-xl。
 
 **验证**：1600px 宽、11 个页签时 `data-can-scroll-right=true` 且遮罩生效；
 `.page-layout-body` 滚动 300px 后工具栏 y 仍为 122，确认不再随内容滚动；

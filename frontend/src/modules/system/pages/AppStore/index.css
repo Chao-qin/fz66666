@@ -34,7 +34,12 @@
 
 .app-store-card:hover {
   transform: translateY(-8px);
-  box-shadow: var(--shadow-lg);
+}
+
+/* 悬停浮起但不加阴影：lightSense 的 `.ant-card-hoverable:hover` 会加 shadow-xl，
+   这里用更高优先级取消。 */
+.app-store-card.ant-card-hoverable:hover {
+  box-shadow: none;
 }
 
 /* 提高优先级：AntD 的 `.ant-card-cover > * { display: block }` 会覆盖单类选择器，
