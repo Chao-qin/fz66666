@@ -7,8 +7,8 @@
 ROOT_DIR="$(cd "$(dirname "$0")" && pwd)"
 . "$ROOT_DIR/scripts/load-dev-env.sh"
 
-API_HOST="http://localhost:${FRONTEND_PORT:-6666}"
-BACKEND_HOST="http://localhost:${BACKEND_PORT:-6667}"
+API_HOST="http://localhost:${FRONTEND_PORT:-8666}"
+BACKEND_HOST="http://localhost:${BACKEND_PORT:-8667}"
 LOGIN_USER="admin"
 LOGIN_PASS="admin123"
 

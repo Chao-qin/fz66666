@@ -8,7 +8,7 @@
 
 set -e
 
-BASE_URL="${BASE_URL:-http://localhost:${BACKEND_PORT:-6667}}"
+BASE_URL="${BASE_URL:-http://localhost:${BACKEND_PORT:-8667}}"
 TIMESTAMP=$(date +%Y%m%d%H%M%S)
 
 echo "============================================="

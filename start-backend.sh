@@ -42,7 +42,7 @@ sleep 5
 # 检查是否成功
 if ps aux | grep -v grep | grep "spring-boot:run" > /dev/null; then
     echo "✅ 后端服务启动成功！"
-    echo "📊 服务地址: http://localhost:${BACKEND_PORT:-6667}"
+    echo "📊 服务地址: http://localhost:${BACKEND_PORT:-8667}"
     echo "📄 日志文件: backend/logs/backend.log"
     echo ""
     echo "💡 查看日志: tail -f backend/logs/backend.log"

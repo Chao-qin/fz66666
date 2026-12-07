@@ -8,7 +8,7 @@
 #################################################################
 
 # 配置
-BACKEND_URL="http://localhost:${BACKEND_PORT:-6667}"
+BACKEND_URL="http://localhost:${BACKEND_PORT:-8667}"
 TENANT_ID=1
 TEST_PREFIX="E2E_$(date +%s)_$((RANDOM % 9000 + 1000))"
 

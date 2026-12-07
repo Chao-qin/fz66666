@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// 前端端口来自仓库根目录 .env（FRONTEND_PORT），默认 6666
-const frontendPort = process.env.FRONTEND_PORT || process.env.VITE_DEV_PORT || '6666';
+// 前端端口来自仓库根目录 .env（FRONTEND_PORT），默认 8666
+const frontendPort = process.env.FRONTEND_PORT || process.env.VITE_DEV_PORT || '8666';
 const frontendUrl = process.env.E2E_BASE_URL || `http://localhost:${frontendPort}`;
 
 export default defineConfig({

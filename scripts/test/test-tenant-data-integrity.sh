@@ -5,7 +5,7 @@
 # ==========================================================================
 set -e
 
-API="http://localhost:${BACKEND_PORT:-6667}"
+API="http://localhost:${BACKEND_PORT:-8667}"
 PASS=0
 FAIL=0
 TOTAL=0

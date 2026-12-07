@@ -74,7 +74,7 @@ get_token() {
     local username=$1
     local password=$2
     
-    local response=$(curl -s -X POST http://localhost:${BACKEND_PORT:-6667}/api/system/user/login \
+    local response=$(curl -s -X POST http://localhost:${BACKEND_PORT:-8667}/api/system/user/login \
         -H "Content-Type: application/json" \
         -d "{\"username\":\"$username\",\"password\":\"$password\"}" 2>/dev/null)
     
@@ -95,7 +95,7 @@ api_query() {
 # 检查后端服务
 log_section "第一步：环境检查"
 log_test "检查后端服务"
-HEALTH=$(curl -s http://localhost:${BACKEND_PORT:-6667}/actuator/health 2>/dev/null | grep -o '"status":"UP"')
+HEALTH=$(curl -s http://localhost:${BACKEND_PORT:-8667}/actuator/health 2>/dev/null | grep -o '"status":"UP"')
 if [ -z "$HEALTH" ]; then
     log_fail "后端服务未运行"
     exit 1
@@ -126,7 +126,7 @@ for tenant_id in 1 2; do
     
     # 获取用户信息
     log_test "获取 $username 的权限信息"
-    USER_INFO=$(curl -s http://localhost:${BACKEND_PORT:-6667}/api/system/user/me \
+    USER_INFO=$(curl -s http://localhost:${BACKEND_PORT:-8667}/api/system/user/me \
         -H "Authorization: Bearer $TOKEN" 2>/dev/null)
     
     PERM_COUNT=$(echo "$USER_INFO" | python3 -c "import sys,json; print(len(json.load(sys.stdin).get('data',{}).get('permissions',[])))" 2>/dev/null)
@@ -162,7 +162,7 @@ for tenant_id in 1 2; do
     
     # 3.1 样衣开发阶段
     log_test "样衣开发 (Style Info)"
-    STYLE_API=$(api_query "$TOKEN" "http://localhost:${BACKEND_PORT:-6667}/api/style/info/list")
+    STYLE_API=$(api_query "$TOKEN" "http://localhost:${BACKEND_PORT:-8667}/api/style/info/list")
     STYLE_COUNT=$(echo "$STYLE_API" | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('data',{}).get('total', 0))" 2>/dev/null || echo "0")
     
     log_info "API返回样衣数: $STYLE_COUNT"
@@ -180,7 +180,7 @@ for tenant_id in 1 2; do
     
     # 3.2 生产订单
     log_test "生产订单 (Production Order)"
-    ORDER_API=$(api_query "$TOKEN" "http://localhost:${BACKEND_PORT:-6667}/api/production/order/list")
+    ORDER_API=$(api_query "$TOKEN" "http://localhost:${BACKEND_PORT:-8667}/api/production/order/list")
     ORDER_COUNT=$(echo "$ORDER_API" | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('data',{}).get('total', 0))" 2>/dev/null || echo "0")
     
     log_info "API返回订单数: $ORDER_COUNT"
@@ -198,7 +198,7 @@ for tenant_id in 1 2; do
     
     # 3.3 物料入库
     log_test "物料入库 (Material Inbound)"
-    INBOUND_API=$(api_query "$TOKEN" "http://localhost:${BACKEND_PORT:-6667}/api/production/material/inbound/list")
+    INBOUND_API=$(api_query "$TOKEN" "http://localhost:${BACKEND_PORT:-8667}/api/production/material/inbound/list")
     INBOUND_COUNT=$(echo "$INBOUND_API" | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('data',{}).get('total', 0))" 2>/dev/null || echo "0")
     
     log_info "API返回入库数: $INBOUND_COUNT"
@@ -216,7 +216,7 @@ for tenant_id in 1 2; do
     
     # 3.4 库存管理
     log_test "库存管理 (Material Stock)"
-    STOCK_API=$(api_query "$TOKEN" "http://localhost:${BACKEND_PORT:-6667}/api/production/material/stock/list")
+    STOCK_API=$(api_query "$TOKEN" "http://localhost:${BACKEND_PORT:-8667}/api/production/material/stock/list")
     STOCK_COUNT=$(echo "$STOCK_API" | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('data',{}).get('total', 0))" 2>/dev/null || echo "0")
     
     log_info "API返回库存数: $STOCK_COUNT"
@@ -234,7 +234,7 @@ for tenant_id in 1 2; do
     
     # 3.5 扫码记录
     log_test "扫码记录 (Scan Record)"
-    SCAN_API=$(api_query "$TOKEN" "http://localhost:${BACKEND_PORT:-6667}/api/production/scan/list")
+    SCAN_API=$(api_query "$TOKEN" "http://localhost:${BACKEND_PORT:-8667}/api/production/scan/list")
     SCAN_COUNT=$(echo "$SCAN_API" | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('data',{}).get('total', 0))" 2>/dev/null || echo "0")
     
     log_info "API返回扫码数: $SCAN_COUNT"
@@ -291,7 +291,7 @@ log_section "第四步：跨租户数据隔离验证"
 # 验证租户1的用户无法看到租户2的数据
 log_test "租户隔离 - 租户1用户不能看到租户2的数据"
 
-TENANT1_ORDERS=$(api_query "${TOKENS[1]}" "http://localhost:${BACKEND_PORT:-6667}/api/production/order/list" 1 100 | \
+TENANT1_ORDERS=$(api_query "${TOKENS[1]}" "http://localhost:${BACKEND_PORT:-8667}/api/production/order/list" 1 100 | \
     python3 -c "import sys,json; d=json.load(sys.stdin); print(len(d.get('data',{}).get('records',[])))" 2>/dev/null || echo "0")
 
 # 在API层面检查是否有跨租户污染
@@ -309,7 +309,7 @@ log_info "租户2订单数: $DB_T2"
 # 验证租户2用户也无法看到租户1的数据
 log_test "租户隔离 - 租户2用户不能看到租户1的数据"
 
-TENANT2_ORDERS=$(api_query "${TOKENS[2]}" "http://localhost:${BACKEND_PORT:-6667}/api/production/order/list" 1 100 | \
+TENANT2_ORDERS=$(api_query "${TOKENS[2]}" "http://localhost:${BACKEND_PORT:-8667}/api/production/order/list" 1 100 | \
     python3 -c "import sys,json; d=json.load(sys.stdin); print(len(d.get('data',{}).get('records',[])))" 2>/dev/null || echo "0")
 
 log_info "租户2用户查询的订单数: $TENANT2_ORDERS"
@@ -385,7 +385,7 @@ log_test "用户表数据验证"
 
 # API获取用户数
 TOKEN=${TOKENS[1]}
-API_USERS=$(api_query "$TOKEN" "http://localhost:${BACKEND_PORT:-6667}/api/system/user/list" 1 100 | \
+API_USERS=$(api_query "$TOKEN" "http://localhost:${BACKEND_PORT:-8667}/api/system/user/list" 1 100 | \
     python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('data',{}).get('total', 0))" 2>/dev/null || echo "0")
 
 # 数据库获取用户数

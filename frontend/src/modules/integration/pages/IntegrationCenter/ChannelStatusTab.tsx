@@ -58,7 +58,7 @@ const MODE_CONFIG = {
   NOT_CONFIGURED:  { color: 'warning', icon: <WarningOutlined />,     text: '未配置密钥',        tagColor: 'orange' },
 } as const;
 
-const BACKEND_PORT = typeof __BACKEND_PORT__ === 'string' ? __BACKEND_PORT__ : '6667';
+const BACKEND_PORT = typeof __BACKEND_PORT__ === 'string' ? __BACKEND_PORT__ : '8667';
 const WEBHOOK_BASE = typeof window !== 'undefined' ? `${window.location.protocol}//${window.location.hostname}:${BACKEND_PORT}` : '';
 
 const ChannelStatusTab: React.FC<Props> = ({ active }) => {

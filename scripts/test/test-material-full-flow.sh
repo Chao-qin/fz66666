@@ -6,7 +6,7 @@
 ###############################################################################
 
 # 不使用 set -e，允许部分步骤失败继续执行
-BASE_URL="http://localhost:${BACKEND_PORT:-6667}"
+BASE_URL="http://localhost:${BACKEND_PORT:-8667}"
 TIMESTAMP=$(date +%Y%m%d%H%M%S)
 
 # 颜色输出

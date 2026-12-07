@@ -14,7 +14,7 @@ RUN npm config set registry https://registry.npmmirror.com
 COPY package.json package-lock.json* ./
 RUN npm ci --legacy-peer-deps
 
-EXPOSE 6666
+EXPOSE 8666
 
 # VITE_DEV_PORT 由 docker-compose.dev.yml 注入
-CMD ["sh", "-c", "npm run dev -- --host 0.0.0.0 --port ${VITE_DEV_PORT:-6666}"]
+CMD ["sh", "-c", "npm run dev -- --host 0.0.0.0 --port ${VITE_DEV_PORT:-8666}"]

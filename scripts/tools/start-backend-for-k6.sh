@@ -37,7 +37,7 @@ sleep 30
 
 # 检查健康状态
 echo "检查后端健康状态..."
-if curl -s http://localhost:${BACKEND_PORT:-6667}/actuator/health | grep -q "UP"; then
+if curl -s http://localhost:${BACKEND_PORT:-8667}/actuator/health | grep -q "UP"; then
     echo "✅ 后端启动成功！"
 else
     echo "❌ 后端健康检查失败"
@@ -49,7 +49,7 @@ fi
 # 测试登录
 echo ""
 echo "测试登录接口..."
-RESPONSE=$(curl -s -X POST http://localhost:${BACKEND_PORT:-6667}/api/system/auth/login \
+RESPONSE=$(curl -s -X POST http://localhost:${BACKEND_PORT:-8667}/api/system/auth/login \
   -H "Content-Type: application/json" \
   -d '{"username":"admin","password":"admin123","tenantId":1}')
 
